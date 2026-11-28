@@ -61,7 +61,21 @@ goes to a platform, client, or post, or a cover or thumbnail is wanted.
   integrated loudness and true peak from the file, as the
   [loudness reference](references/loudness-and-final-checks.md) describes.
 
-Report the final absolute path, applied preset, inspected technical result, and
+### Over a remote connection
+
+A remote connection (a hosted Claude or ChatGPT connector rather than the local
+plugin) never accepts a filesystem path. There:
+
+- Call `export_project` without any output path, and give it a request key you
+  invent once (for example a short slug of the delivery). Reuse the same key
+  when you retry after a timeout, so the export is not queued twice.
+- The result is a job. Poll the remote get_export_job tool with its job id
+  until the job is done; queued or running is not a finished delivery.
+- Run `inspect_export_file` with that job id, not a path, and then the remote
+  read_export_artifact tool only if the host needs the bytes.
+
+Report the final absolute path (local) or the job id and verified size and
+hash (remote), applied preset, inspected technical result, and
 any warnings. Never claim a platform-compatible delivery solely from the file
 extension or preset name. State loudness as a measured mix value or an applied
 export target, never as a measurement of the file, and name the seconds the
