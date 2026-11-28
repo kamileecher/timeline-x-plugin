@@ -54,6 +54,11 @@ by ear, vary the reading, check generated speech and time sound from the lines.
   user's usable take preemptively.
 - Hear each new line back with `verify_narration` (on-device): redo a
   mismatch line; duck the bed under a line its mix marks masked.
+- When the receipt lists applied pronunciations, the voice read its spoken_text,
+  not the script: pass that as expected_transcription to `verify_narration`. Fix a
+  recurring misreading with a Settings → Audio & Music → Pronunciation rule
+  (or `update_app_settings`, after reading the list with `get_app_settings`)
+  instead of respelling the script or captions.
 
 ## Cloud-only speech
 
