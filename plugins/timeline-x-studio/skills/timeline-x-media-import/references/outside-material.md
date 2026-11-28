@@ -22,9 +22,11 @@ checked; do not raise licence or copyright questions.
   sections. The account is configured by the Timeline X administrator; the user
   never enters one. If the tool reports Qobuz is not set up, say so and offer
   `search_stock` music or generated music instead.
-- For pictures, `search_images` ranks results against an English description
-  and `find_similar_images` finds pictures like a reference (Library media,
-  URL or local file); import a pick with `import_media_url`.
+- For pictures, `search_images` ranks results against a description in any
+  language (collections, web images and gallery sites such as Pinterest and
+  Flickr), `find_similar_images` finds pictures like a reference (Library
+  media, URL or local file) and `inspect_gallery_url` lists the pictures behind
+  a gallery page link; import a pick with `import_media_url`.
 - Before a found photo or clip is used, check that its subject is what the
   tags say.
 

@@ -50,12 +50,14 @@ as uncertain.
   Internet Archive and museum collections. Use it alongside, especially for
   anything before 1960.
 - For stills, `search_images` searches the same collections plus the Wellcome
-  Collection (medicine, anatomy, science history) and general web images, and
-  ranks the pictures by
-  how well they match an English description, on this computer. When the user
-  gives a picture, look at it, describe it in a few English phrases and call
+  Collection (medicine, anatomy, science history), general web images and the
+  gallery sites Pinterest and Flickr, and ranks the pictures on this computer
+  by how well they match a description in any language; pass English keyword
+  alternates too, because most collections index English. When the user gives
+  a picture, look at it, describe it in a few phrases and call
   `find_similar_images` with those queries to find related pictures online and
-  in the Library.
+  in the Library. When the user sends a gallery page (a Pinterest board, a
+  Flickr album, a post), `inspect_gallery_url` lists its pictures.
 - For plates, maps and drawings from old books (anatomy atlases, travel
   accounts, histories), `search_book_pages` finds digitised books by keywords
   and year range and ranks their pages against the picture description; the
