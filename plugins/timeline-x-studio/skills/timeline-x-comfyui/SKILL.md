@@ -1,16 +1,16 @@
 ---
 name: timeline-x-comfyui
-description: "Run the person's own ComfyUI workflows from Timeline X Studio: connect to ComfyUI on this computer, save API-format workflows with their inputs, report missing custom nodes and model files, run a workflow on prompts, Library files or a timeline clip's frame or footage, and verify the outputs it adds to the Library or over the clip."
+description: "Run the person's own ComfyUI workflows from Timeline X Studio: connect to ComfyUI on this computer, on their network or on Comfy Cloud, save API-format workflows with their inputs, report missing custom nodes and model files, run a workflow on prompts, Library files or a timeline clip's frame or footage, and verify the outputs it adds to the Library or over the clip."
 ---
 
 # Timeline X Studio ComfyUI workflows
 
 Use this skill when the person mentions ComfyUI, wants to run a Stable
 Diffusion, Flux, upscaling or other node workflow on their own computer, or
-asks to process a timeline clip or frame "with ComfyUI". Do not use it for the
-hosted image or video models (those have their own skills) or for Comfy Cloud:
-only a ComfyUI server on this computer (127.0.0.1, localhost or [::1]) is
-supported. Local runs spend no credits.
+asks to process a timeline clip or frame "with ComfyUI" or on Comfy Cloud. Do
+not use it for the hosted image or video models (those have their own skills).
+Runs on this computer or the person's network spend no credits; runs on Comfy
+Cloud spend the person's Comfy credits.
 
 Read [Workflows, inputs and outputs](references/workflows-and-inputs.md) before
 saving a workflow, changing its inputs or reading an unexpected result.
@@ -20,8 +20,16 @@ saving a workflow, changing its inputs or reading an unexpected result.
 Call `comfyui_connect`. Without an address it looks on the usual ports and
 keeps the first ComfyUI that answers. If reachable is false, ask the person to
 start ComfyUI or ComfyUI Desktop, or to tell you the address ComfyUI shows;
-never guess a remote host. The answer lists the GPU or Apple device and the
-saved workflows.
+never guess a remote host. The answer lists the device, server_kind (local,
+network or cloud) and the saved workflows.
+
+- Comfy Cloud: connect with https://cloud.comfy.org only when the person asks
+  for it. It needs their Comfy Cloud key in Settings → API Keys and a paid
+  plan; a refused key, missing credits or an inactive plan come back as named
+  errors. Its models and custom nodes are Comfy Cloud's, so check the saved
+  workflow's missing nodes and files there too.
+- Another computer on their network can only be chosen by the person in
+  Settings → ComfyUI, after they confirm they trust it. Never try to set one.
 
 ## 2. Choose or save a workflow
 
@@ -62,6 +70,10 @@ Take the layer id and time from `get_editor_context` when the person says
 "this clip" or "here". Without source, outputs only enter the Library unless a
 timeline placement is asked for.
 
+On Comfy Cloud every run spends the person's Comfy credits: before each run
+(or batch of runs) tell them it runs on Comfy Cloud and get their go-ahead. The
+answer of a cloud run carries server_kind cloud and a billing note.
+
 Runs of a few seconds return delivered at once. A longer run returns its job
 id: follow it with `comfyui_get_job` and a wait, and stop it with
 `comfyui_cancel_job` when the person asks. A run nobody collected is added
@@ -83,7 +95,7 @@ means someone stopped it there, unknown means ComfyUI restarted.
 - The hosted Timeline X connection (Claude chat) can use these tools when the
   person granted provider and import access, but it cannot read a local file:
   pass the workflow JSON inline there.
-- Never point ComfyUI at another computer or a cloud address; only this
-  computer's ComfyUI is supported.
+- Never point ComfyUI at another computer, and connect to Comfy Cloud only
+  when the person chose it.
 - A workflow's models and custom nodes are the person's. Explain what is
   missing; do not substitute another model or silently change the graph.
