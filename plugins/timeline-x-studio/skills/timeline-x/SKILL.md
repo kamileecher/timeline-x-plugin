@@ -149,7 +149,10 @@ descriptions:
   person's niche (recent results first for news or trends), `web_scrape` the
   public pages the person names, and return hooks, angles, common hashtags
   and the source links. Pages behind a login (most Instagram and TikTok
-  profiles) usually cannot be read; say so and use search results instead.
+  profiles) cannot be scraped; on the local Desktop, open them with
+  `browser_open` in the built-in Browser panel, ask the person to sign in
+  there if needed, then `browser_read` them. Otherwise say so and use search
+  results instead.
   Product or brand sites: `web_map` to find the page, `web_scrape` for facts
   and branding; see the web-browser skill.
 - Make a short clip last longer: `loop_layer` with the Timeline time where it
