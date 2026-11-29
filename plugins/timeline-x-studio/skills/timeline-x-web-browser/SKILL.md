@@ -56,7 +56,9 @@ These tools are free and exist only on the local Desktop MCP endpoint.
    outcome is waiting, and read the page after done.
 6. `browser_import_media` takes a picture, video or sound file from the page
    into the open Project's Library with the Browser's own sign-ins: pass an
-   image src from include_images, a media link, or an element ref. A video the
+   image src from include_images, a media link, or an element ref; for "all
+   the pictures", scroll to the end first (pages load images as they scroll)
+   and pass the content images together as urls, leaving out logos and icons. A video the
    page streams (blob:) is not a file; use `import_online_video` with the page
    URL instead. The person can also right-click media in the panel and choose
    Add to Library, and a site's own download of a media file lands there too.
