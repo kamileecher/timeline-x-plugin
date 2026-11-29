@@ -125,6 +125,22 @@ generations.
 
 For Kling-specific advanced recipes, read [direct Kling advanced recipes](references/kling-advanced-recipes.md).
 
+## Produce Film shots through an external MCP connection
+
+When the built-in provider route cannot run (for example the direct Kling API
+has no resource pack) and the user has an enabled Kling AI MCP connection,
+start the queue with `start_scene_queue` and a provider_route (kind
+external-mcp, the connection's server id, adapter kling-omni-ref). Shots must
+use a Kling strategy without an explicit seed. The queue uploads the approved
+inputs, submits once, reconnects to a submitted task on resume and records an
+external receipt; web credits are not priced.
+
+If a shot was already produced by hand through `call_external_mcp_tool`, record
+it with `attach_external_film_output` (shot, connection, tool, generation id,
+the prompt and the Library inputs actually sent with their slots, and the
+output URL or Library video) instead of leaving the shot pending. Never import
+such a video only with `import_media` for a FilmManifest shot.
+
 ## Run a full-film scene queue
 
 Use Scene Manager when the user explicitly authorizes production of a full
