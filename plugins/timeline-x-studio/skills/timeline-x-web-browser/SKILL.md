@@ -50,7 +50,13 @@ These tools are free and exist only on the local Desktop MCP endpoint.
    `browser_click` a ref, `browser_type` into a field (submit to press Enter),
    `browser_select` a list option, `browser_scroll` for more of a feed or a
    long list, and `browser_press` for a key such as Escape. Read the page again
-   after each step; refs stop working when the page navigates.
+   after each step; refs stop working when the page navigates. A yellow pointer
+   shows the person where you act.
+   Where there is no ref (a map, a player, a canvas, a picture), take a
+   `browser_screenshot` and `browser_click` at x and y of that picture;
+   `browser_hover` opens menus that appear on hover, and `browser_type` without
+   a ref types into the field the click focused. Take a new screenshot after
+   scrolling or when the page changes.
 5. `browser_handoff` hands the page to the person for a sign-in, a code, a
    payment, a CAPTCHA or a choice that is theirs; call it again while the
    outcome is waiting, and read the page after done.
