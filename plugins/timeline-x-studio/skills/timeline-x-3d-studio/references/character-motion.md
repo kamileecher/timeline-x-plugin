@@ -179,6 +179,37 @@ arbitrary backward seeks. Cloth pinned to bones, sewn garments, soft bodies, mes
 crushing/knockback character responses are not implemented. Require engine contract agreement, persisted actor reread and real
 PNG/video frame comparisons; tool visibility alone does not prove installation.
 
+## Motion from video (ADR 0300)
+
+To make a rigged character perform what one person does in a Library video:
+
+1. Call `studio_motion_capture_media`. It lists the capturable videos and the
+   model pack state. If the pack is not installed or the SMPL-X body model is
+   not imported, stop and ask the user to install both in Settings → Models;
+   capture runs only on Apple Silicon.
+2. Call `studio_motion_capture_start` with the media_id and a range of at most
+   60 s (source_in_s/source_out_s). Keep camera static unless the shot pans or
+   is hand-held. When several people are visible, pick one with person: a frame
+   index at 30 fps within the range and a pixel box around that person.
+   foot_lock is on by default: it removes the slow floating or sinking of the
+   whole body and pins planted feet, and the job's correction field reports the
+   stances found and the ankle slide before and after. The asset keeps the
+   uncorrected motion as clip capture_raw.
+3. Poll `studio_motion_capture_get` (or `studio_motion_capture_list`) until the
+   job is completed and has an asset_key; a failed job reports its error. Use
+   `studio_motion_capture_cancel` to stop a wrong range.
+4. Read the sources again with `studio_read`, then call `studio_motion_apply`
+   with the document, the rigged character object and the asset_key, and an
+   optional start_frame. It adds a hidden source object that plays the capture
+   and retargets it onto the character by humanoid bone names; the character's
+   own clip is replaced. Remove locomotion clips first, they are refused. Read
+   mapped_bones and unmapped in the result: a rig with fewer than ten matched
+   bones is refused.
+5. Check the take with `studio_motion_check` and inspect `studio_render` frames
+   at the start, middle and end. Captured motion is body only: fingers and face
+   keep their pose, and feet can still slide a little on a character whose
+   proportions differ from the captured person.
+
 ## Measuring a take (ADR 0270)
 
 Before a video render or a paid generation from a Studio take, run
