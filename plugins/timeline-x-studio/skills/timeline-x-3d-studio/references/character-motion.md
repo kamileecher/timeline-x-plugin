@@ -184,9 +184,9 @@ PNG/video frame comparisons; tool visibility alone does not prove installation.
 To make a rigged character perform what one person does in a Library video:
 
 1. Call `studio_motion_capture_media`. It lists the capturable videos and the
-   model pack state. If the pack is not installed or the SMPL-X body model is
-   not imported, stop and ask the user to install both in Settings → Models;
-   capture runs only on Apple Silicon.
+   model pack state. If the pack is not installed, stop and ask the user to
+   press Download in Settings → Models (it installs the runtime, the weights
+   and the SMPL-X body model in one step); capture runs only on Apple Silicon.
 2. Call `studio_motion_capture_start` with the media_id and a range of at most
    60 s (source_in_s/source_out_s). Keep camera static unless the shot pans or
    is hand-held. When several people are visible, pick one with person: a frame
@@ -209,6 +209,14 @@ To make a rigged character perform what one person does in a Library video:
    at the start, middle and end. Captured motion is body only: fingers and face
    keep their pose, and feet can still slide a little on a character whose
    proportions differ from the captured person.
+6. If feet still slide, pin at the wrong moment or float, read the motion with
+   `studio_motion_inspect` (contacts are the stance intervals per foot in
+   inclusive clip frames; characters lists who it drives). Read the sources
+   again, then call `studio_motion_correct` with the edited contacts (or none
+   for automatic stances) and update_characters true. It writes a new
+   "(corrected)" motion asset from the raw clip, keeps the original, and
+   re-applies it at the same start frame; compare slide_before and slide_after,
+   then verify again as in step 5.
 
 ## Measuring a take (ADR 0270)
 
