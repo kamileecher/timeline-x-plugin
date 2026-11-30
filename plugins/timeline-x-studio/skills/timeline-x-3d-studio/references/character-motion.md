@@ -181,7 +181,8 @@ PNG/video frame comparisons; tool visibility alone does not prove installation.
 
 ## Motion from video (ADR 0300)
 
-To make a rigged character perform what one person does in a Library video:
+To make rigged characters perform what people do in a Library video (up to four
+people per capture, each from one continuous shot):
 
 1. Call `studio_motion_capture_media`. It lists the capturable videos and the
    model pack state. If the pack is not installed, stop and ask the user to
@@ -189,14 +190,19 @@ To make a rigged character perform what one person does in a Library video:
    and the SMPL-X body model in one step); capture runs only on Apple Silicon.
 2. Call `studio_motion_capture_start` with the media_id and a range of at most
    60 s (source_in_s/source_out_s). Keep camera static unless the shot pans or
-   is hand-held. When several people are visible, pick one with person: a frame
-   index at 30 fps within the range and a pixel box around that person.
+   is hand-held. When several people are visible, first start a job with
+   find_people true on the same media and range; once completed it lists people
+   (largest first) with a frame and a pixel box each. Pass the chosen ones as
+   people [{frame, box}] (at most four) to the capture job; the tracking is
+   reused. A single pick can also go in person. A capture with a film cut inside
+   its range is not valid: capture each shot on its own.
    foot_lock is on by default: it removes the slow floating or sinking of the
    whole body and pins planted feet, and the job's correction field reports the
    stances found and the ankle slide before and after. The asset keeps the
    uncorrected motion as clip capture_raw.
 3. Poll `studio_motion_capture_get` (or `studio_motion_capture_list`) until the
-   job is completed and has an asset_key; a failed job reports its error. Use
+   job is completed and has asset_keys (one motion asset per person, in pick
+   order); a failed job reports its error. Use
    `studio_motion_capture_cancel` to stop a wrong range.
 4. Read the sources again with `studio_read`, then call `studio_motion_apply`
    with the document, the rigged character object and the asset_key, and an
@@ -204,10 +210,15 @@ To make a rigged character perform what one person does in a Library video:
    and retargets it onto the character by humanoid bone names; the character's
    own clip is replaced. Remove locomotion clips first, they are refused. Read
    mapped_bones and unmapped in the result: a rig with fewer than ten matched
-   bones is refused.
+   bones is refused. For several people, apply each asset to its own character
+   and keep those characters at one shared transform: root travel then puts
+   each where its person stood. Pass camera_id (a scene camera without
+   transform keys) on one of the applies to replay the filmed camera; spacing
+   and depth between people are approximate.
 5. Check the take with `studio_motion_check` and inspect `studio_render` frames
-   at the start, middle and end. Captured motion is body only: fingers and face
-   keep their pose, and feet can still slide a little on a character whose
+   at the start, middle and end. Fingers are captured only when the pack's
+   finger model is installed and move only on rigs with finger bones; the face
+   keeps its pose, and feet can still slide a little on a character whose
    proportions differ from the captured person.
 6. If feet still slide, pin at the wrong moment or float, read the motion with
    `studio_motion_inspect` (contacts are the stance intervals per foot in
