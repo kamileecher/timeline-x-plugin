@@ -195,7 +195,16 @@ people per capture, each from one continuous shot):
    (largest first) with a frame and a pixel box each. Pass the chosen ones as
    people [{frame, box}] (at most four) to the capture job; the tracking is
    reused. A single pick can also go in person. A capture with a film cut inside
-   its range is not valid: capture each shot on its own.
+   its range is not valid. For a film scene with cuts (up to 300 s), start a job
+   with find_shots true on the media and range: it needs no model pack and lists
+   shots [{index, source_in_s, source_out_s, capturable}] split at the cuts
+   (shots under 0.8 s are not capturable, takes over 60 s come in parts). Then
+   start again with shots [{source_in_s, source_out_s}] of the chosen shots (or
+   split_shots true with the range, to detect and capture in one call) and
+   max_people per shot. That queues one capture job per shot (at most 24),
+   returned as {batch_id, jobs, skipped}; each job has batch {id, index, count,
+   shot_index} and its own people, assets (named ... shot N) and camera. A shot
+   with nobody in it fails on its own; the rest go on.
    foot_lock is on by default: it removes the slow floating or sinking of the
    whole body and pins planted feet, and the job's correction field reports the
    stances found and the ankle slide before and after. The asset keeps the
