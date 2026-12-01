@@ -27,6 +27,11 @@ user listens. Delivery targets and file checks live in the
   -12 dB suits it. A stretch that is mostly talk takes a shallow duck of about
   6 dB, or a cut of the music's speech band (roughly 1–4 kHz) with
   `set_audio_eq` or `set_track_eq`, so the music is not buried for minutes.
+- Before ducking, fix any music that mixes as dialogue. A video's paired sound
+  is filed as music only when its source was measured as music; a source that
+  is not measured yet stays dialogue. `check_project_health` lists each
+  role_content_mismatch with its `set_clip_role` fix. Apply the fix, or music
+  on the Dialogue bus is never ducked.
 - Prefer `analyze_speech_ducking` and `apply_speech_ducking` when cached
   transcripts exist: they reduce music only during measured spoken words. Use
   `auto_duck_audio` otherwise. Both protect existing gain automation.
