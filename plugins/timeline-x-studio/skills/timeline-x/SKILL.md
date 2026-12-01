@@ -119,6 +119,22 @@ Name what you create by its content; an id, a file stem or a bare kind word
 
 ## Working rhythm
 
+Plan → approve → build: before the first mutation of a creative edit
+(building or restructuring a cut from footage, choosing and ordering moments,
+assembling a promo, ad, reel, explainer or documentary, or a talking-head cut
+that removes more than pauses and filler), show the user a short edit plan and
+wait for their answer. In about ten lines: target length and format, the
+one-line thesis, the ordered moments or scenes with source, approximate time
+and why each was chosen, tone and pace (music, graphics density, caption
+style, voice), and what will be left out. Skip it when the user already gave a
+detailed plan, script or shot list, asked for a narrow precise edit (trim,
+split, move, a color, caption or single-effect fix), said to proceed without
+asking, or the run is an unattended goal; then record the plan with
+`set_scene_plan` and continue. After approval, write the approved plan with
+`set_scene_plan` and build exactly that. If the work must depart from it
+(another order, a dropped scene, a different style), say so instead of
+changing it silently.
+
 Read → analyze → mutate → **verify**: after mutating, re-read the narrow resource
 you changed (`project://tracks`, `project://media`, or another relevant view),
 and read `project://current` again only when whole-project state is needed.

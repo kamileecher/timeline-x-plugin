@@ -36,13 +36,17 @@ a second script-editing or Project-state path.
    any required span is incomplete, retain the text for review but do not apply
    a word cut. Captions still require valid cue timing; follow the transcription
    skill's timing rules.
-3. Build the speech cut before adding B-roll, Motion Graphics, captions, or
+3. Unless the cut only tightens pauses and removes filler words, show the
+   user the edit plan from the base skill's Working rhythm (what survives, in
+   what order, target length, pace and finishing) and wait for approval
+   before the first cut.
+4. Build the speech cut before adding B-roll, Motion Graphics, captions, or
    music. Preview every batch with `preview_transcript_cut`; apply the accepted
    ranges once with `apply_transcript_cut`, normally using the default
    `linked_av` ripple scope.
-4. Re-read `project://tracks` and transcribe again if the layer was trimmed,
+5. Re-read `project://tracks` and transcribe again if the layer was trimmed,
    moved, split, or retimed. Never apply stale word ids or stale guards.
-5. After speech timing is stable, write or update `project://scene-plan` with
+6. After speech timing is stable, write or update `project://scene-plan` with
    ordered narrative beats. Add only B-roll and overlays that support a named
    beat. Mark speaker footage as A-roll and cutaways as B-roll with
    `set_clip_role`; use `set_shot_treatment` for punch-ins, picture-in-picture,
@@ -50,12 +54,12 @@ a second script-editing or Project-state path.
    sentence, `assemble_from_script` with the narration layer and one picture
    description per sentence proposes a whole cutaway track; stage it in an
    edit session (`begin_edit_session`) so the user reviews it before it lands.
-6. Create captions last: use the final transcript `srt` with
+7. Create captions last: use the final transcript `srt` with
    `apply_subtitles`, then `list_caption_templates` and
    `apply_caption_template`. Use `update_caption` for factual or timing fixes.
-7. Verify the timeline state and call `capture_canvas_frame` at the opening, a
+8. Verify the timeline state and call `capture_canvas_frame` at the opening, a
    typical middle beat, every layout change, and the final beat.
-8. Run `audit_timeline_quality` over the finished range. Treat missing cached
+9. Run `audit_timeline_quality` over the finished range. Treat missing cached
    transcript/waveform evidence as incomplete QA, fix every blocking caption,
    layer, A/V or audio issue, and inspect all returned composed frames before
    calling the talking-head edit complete. Then run `review_content_draft` and
