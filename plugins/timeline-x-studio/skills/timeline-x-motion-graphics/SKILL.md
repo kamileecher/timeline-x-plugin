@@ -216,6 +216,7 @@ get them into a graphic: bind Library images instead (below).
   with `"image:<mediaId>"` (see Pictures in motion-craft.md).
 - Ready-made vector animations: a `lottie` property and `<Lottie>` (motion-craft.md).
 - Split text, draw-on, path motion, morph: `SplitText`, `drawPath`, `followPath`, `morph`.
+- Grid/random stagger, scrambled text, named curves, bounce/duration springs, relative step timing, layout moves, number helpers: stagger, scrambleText, Easing.get, spring config, timeline, layoutTween, clamp/lerp/mapRange/wrap/snap/shuffle, track curve names, drawPath segments, formatNumber, loopProgress, typeText, SplitText mask/roll, noise/wiggle, transform, responsive, looping timeline ([motion craft](references/motion-craft.md)).
 - When several assets of one piece share components (browser frame, cursor,
   easing helpers, brand colours), do not paste them into every source. On a
   local MCP connection keep them in a module (`create_motion_graphic_module`;

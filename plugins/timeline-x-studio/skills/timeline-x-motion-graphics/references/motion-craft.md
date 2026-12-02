@@ -313,14 +313,67 @@ graphic times its parts the same way:
 - <SplitText text="..." by="word" preset="rise" start={12} /> reveals parts
   one after another. by: char (letters a frame apart), word (0.067 s apart),
   line (0.12 s apart; pass maxWidth and fontSize). preset: rise (fade and
-  lift), blur (blur 6 px to 0 with a fade, the per-word title entrance), fade,
+  lift), mask, roll, blur (blur 6 px to 0 with a fade, the per-word title entrance), fade,
   ink (dim to full), pop (scale in), none. Override with each, duration (in
   frames), from (start, end, center, edges or an index) and partStyle
   ((progress, part) => style) for your own look. Use char for a short name or
   hero word, word for titles, line for a paragraph.
 - splitText(text, by) returns the parts ({text, space, index, count}) and
   stagger(index, {each, count, from}) the frame offset, for layouts
-  SplitText does not cover.
+  SplitText does not cover. For tiles use grid: [columns, rows] (from center
+  ripples outwards; axis: 'x' or 'y' sweeps one direction), from: 'random'
+  with a seed for a shuffled reveal, ease: 'inQuad' to make the gaps grow,
+  and range: [a, b] to spread a value (scale, hue) over the items instead of
+  a delay.
+- scrambleText(text, progress, {chars, from, seed}) cycles letters through
+  random glyphs and settles them one by one: a decoding title or a counter
+  locking in. Keep it under a second and on short words.
+- Curves by name: Easing.get('outQuint'), or easing: 'inOutCubic' in
+  interpolate. Easing.steps(n) for ticking or stop-motion moves,
+  Easing.rough({seed}) for a hand-made jitter, Easing.piecewise([0, 0.8, 1])
+  for a curve given as points.
+- spring({config: {bounce, duration}}) is the readable spring: duration is
+  the felt length in seconds, bounce 0 settles without overshoot, 0.2-0.4 a
+  lively arrival.
+- timeline([['title', 20], ['sub', 12, '<+6'], ['logo', 24, 'title>']])
+  places steps relative to each other ('<' previous start, '>' previous end,
+  '+=n' after a pause, a step name or 'name>' with an optional +n/-n); read
+  tl.progress('sub', {easing: 'outCubic'}) inside the Component. Prefer it to
+  hand-computed frame numbers: changing one length moves everything after
+  it.
+- layoutTween(fromBox, toBox, progress) moves a card between two layouts
+  (reorder, list to grid, tile to full frame); spread .style on an absolutely
+  positioned element. mode: 'transform' keeps text from reflowing while it
+  travels; a null box makes the element grow in or shrink out in place.
+- Number helpers: clamp, lerp, mapRange (with {clamp: true}), wrap (angles,
+  looping offsets), snap (to a step or a list), shuffle(list, seed) and
+  randomPick(list, seed) for seeded variety.
+- track keys take any curve name: '0:0, 20:100:outBack(1.8), 40:0:steps(4)'.
+  Keep in, out, inOut, hold and linear when the user will retime the keys in
+  the Inspector; other names show there as plain text.
+- drawPath([start, end]) draws one segment of a path: drawPath([p - 0.15, p])
+  is a comet running along a route, drawPath([p, p + 0.25]) on a circle a
+  loader arc.
+- formatNumber(v, {decimals, pad, prefix, suffix}) formats for tr-TR by
+  default (1.234,5); write Turkish percentages with prefix: '%'.
+- loopProgress({duration, alternate: true, delay}) drives breathing, pulsing
+  and nudging loops; times stops after that many cycles.
+- typeText(text, progress, {cursor: '|', natural: true}) is a typewriter with
+  a blinking cursor and an uneven human rhythm.
+- SplitText preset mask lets words or lines rise out of their own clip box
+  (the classic title reveal); roll slides each part up while a copy follows.
+- wiggle({freq, amp, seed}) drifts a value smoothly: give each axis its own
+  seed (seed: 'x' + i, seed: 'y' + i) for floating particles, 2-4 px at
+  freq 1-2 for a hand-held camera, a small rotate wiggle for a living logo.
+  noise(x, y, {seed, octaves}) is the field behind it (-1..1) for textures
+  and flow.
+- transform({x, y, rotate, scale}) builds the transform string; prefer it
+  to concatenating 'translate(' + x + 'px)'.
+- responsive({landscape, portrait, square}) picks values by the asset
+  shape, so one source serves 16:9, 9:16 and 1:1 assets.
+- timeline(steps, {loop: true}) repeats a whole sequence for seamless
+  backgrounds and holding screens; playbackEase: 'inOutSine' eases the
+  sequence as a whole.
 - drawPath(progress) returns the stroke props that draw an SVG path, circle,
   line or rect from 0 (hidden) to 1 (whole): <path d={d} {...drawPath(p)} />.
 - followPath(d, progress, {rotate: true}) places something along a path:
