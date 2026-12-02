@@ -8,7 +8,12 @@ accept scatter with clip=null and no character/strip program. A rigged or morphe
 model (a generated figure for a crowd) is baked into its bind pose, or into up to
 four clip poses with scatter.poses [{clip, time}] that instances take in turn, and
 scatter.face [x, z] turns every copy toward a point such as an arena centre
-(ADR 0170). For a crowd, first reduce the figure with `studio_asset_simplify`
+(ADR 0170). To make the crowd move instead, set scatter.animation
+{clips: [{clip, weight, speed}] (1-4), phases 1-16 (default 8), loop} in place of
+poses: each copy plays one clip, picked by weight, offset by one of the phase
+groups, and copies in one group move in unison (ADR 0317). Clips x phases x the
+model's vertices must stay within 1,000,000 per frame, so reduce the figure
+first. For a crowd, first reduce the figure with `studio_asset_simplify`
 distant true and max_error 0.1-0.25 (a few hundred triangles each) and keep the
 scene under the triangle budget. Referenced terrain and scatter
 must share their coordinate space; linked scatter uses an identity transform and
