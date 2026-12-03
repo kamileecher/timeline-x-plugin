@@ -165,6 +165,24 @@ with a prompt sentence. Reuse that sentence in video or image prompts so the
 generated shot keeps the Studio blocking; confirm unusual poses in a render,
 because the reading uses a standing proxy for imported models.
 
+When the user names a real camera or lens ("Alexa 35 with Cooke primes",
+"16mm documentary", "anamorphic"), give the camera optics with the
+`studio_camera_edit` set_optics edit (body, lens set, optional focal length)
+instead of guessing a FOV. The sensor is then cropped to the output frame,
+primes snap to their set and zoom moves need the Optimo zoom. The shot reading
+names the real lens and body and adds a lens character sentence for prompts.
+
+For a shallow, lens-specific look set a stop on that camera (set_optics with
+optics.t_stop) and choose what it focuses on with set_focus; the shot reading
+then reports the measured near and far focus limits and says how soft the
+background is. A rack focus between two subjects is the rack_focus move
+(amount = the new focus distance in metres), the vertigo effect is dolly_zoom
+(amount = metres of travel; the angle widens so the subject keeps its size; it
+needs a zoom set when optics are present), and operation handheld adds an
+operator's float to any move. For a one-click combination use set_optics with
+look (for example anamorphic_night or seventies_grit): it sets body, lens set
+and stop, and the scene's render.film_look period grade.
+
 For an AI video reference pack (ADR 0271), render the opening and closing frames
 with `studio_render` look greybox and the motion clip with `studio_video_start`
 look greybox, then read the move with `studio_scene_inspect` section shot and
