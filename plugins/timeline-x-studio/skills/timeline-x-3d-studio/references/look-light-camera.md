@@ -179,9 +179,35 @@ background is. A rack focus between two subjects is the rack_focus move
 (amount = the new focus distance in metres), the vertigo effect is dolly_zoom
 (amount = metres of travel; the angle widens so the subject keeps its size; it
 needs a zoom set when optics are present), and operation handheld adds an
-operator's float to any move. For a one-click combination use set_optics with
+operator's float to any move. To stand a camera at a common height (floor, seated,
+eye or high) or aim it at a character's eye, use the set_stand edit; on a
+camera with a path it keys the pose at that frame. For a one-click combination use set_optics with
 look (for example anamorphic_night or seventies_grit): it sets body, lens set
 and stop, and the scene's render.film_look period grade.
+
+The prompt card in the camera inspector shows each shot's prompt exactly as
+plan_film_from_studio sends it: action, frame, cast, light, camera body, glass,
+era, dialogue and the reference note. Write what happens in a shot with the
+set_shot_action edit (one note per shot, kept at the shot's first frame); it
+opens that shot's prompt. Changing it changes the prompt of a re-planned shot.
+
+For a dialogue scene, the cover edit of studio_camera_edit sets up the
+coverage in one step: a master, over-the-shoulder shots for the two people who
+speak most and a single on each character, all on the side of the line the
+scene camera already looks from. With cut true it rewrites the cut list to
+follow the speaker (master at the open and close, a reaction shot inside long
+lines, no shot under a second) and notes each new shot's action. Style tension
+adds close-ups and ends on them; documentary makes the new cameras handheld.
+Cameras are placed at the first frame, so a character who walks away is not
+followed; check the warnings and the frames before planning the film.
+
+For a quick lighting setup, the set_light_rig edit of `studio_scene_edit`
+places a named rig (soft_daylight, golden_hour, overcast, soft_window, night,
+noir, neon, silhouette) around the subject as seen from the program camera at
+the given frame, and sets exposure, ambient, sky, fog and background to match.
+A new rig replaces the previous one; the scene's own unlocked lights are hidden
+unless keep_lights is true. Each rig is a starting point: render a frame and
+adjust the rig_ lights like any other light.
 
 For an AI video reference pack (ADR 0271), render the opening and closing frames
 with `studio_render` look greybox and the motion clip with `studio_video_start`
