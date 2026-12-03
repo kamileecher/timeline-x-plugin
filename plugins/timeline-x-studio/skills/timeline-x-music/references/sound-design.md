@@ -94,6 +94,9 @@ or music with nothing else, is still a draft.
 - When `generate_sound_effect` is advertised and the user has approved the
   provider spend, describe the sound physically: material, how it is struck or
   played, what rattles, and the recording distance (close, dry, outdoor field).
+  It returns a job: wait on it with `get_generation_job`, add the finished
+  take to the Library with `import_generation_result`, then place it with
+  `add_audio_layer` as role sfx.
   Generated files often arrive quiet; measure them with `analyze_audio_level`
   or `analyze_audio_loudness` before judging them.
 - Authentic first: find out how an instrument, ritual or place actually

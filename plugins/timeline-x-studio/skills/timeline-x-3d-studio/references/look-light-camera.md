@@ -85,6 +85,17 @@ believable source. The words are in [look and light](../../timeline-x-image-gene
 | Practicals | point or area lights at the fixture, with the fixture's material emissive |
 | Soft studio | the built-in studio light or an HDRI environment, with soft variance shadows |
 
+Light that changes over time is keyed, not faked with transforms. A
+set_property_track edit in `studio_scene_edit` keys light.intensity and
+light.color on a light, and emission.intensity, emission.color,
+material.color and material.opacity on a primitive with its own material.
+The authored value is the rest value. Hold curves give an on/off flicker or a
+lightning flash, and a cycle repeats it. A lamp that ignites keys its light's
+intensity and its globe's emission.intensity together. Keep a flash brief,
+one to three frames, and modest, because a whole-frame white-out reads as a
+broken render. Emission intensity needs an authored material.emission, and
+opacity needs alpha mode blend.
+
 Fog is one even density. Light shafts, volumetric beams, and height or ground
 mist are not native; do not promise them, and keep fog low, because a thick even
 haze reads as CG.
