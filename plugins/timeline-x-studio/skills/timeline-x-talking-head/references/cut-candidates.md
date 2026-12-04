@@ -22,14 +22,27 @@ span under 0.05 s, as part of the gap rather than as speech.
   When this footage opens the piece, remove the lead-in silence entirely so
   the first frame already speaks or moves.
 
-`apply_silence_cut` uses one gap threshold and one padding for every gap and
-commits at once, with no preview. Use it only when the user accepts a uniform
-tighten. For sentence-aware breaths, compute the gap ranges from the word
-spans, send them to `preview_transcript_cut`, check the removed duration and
-resulting length, then apply the same request with `apply_transcript_cut`.
-A raw single take often loses 15–20 percent at this step; report the actual
-figure from the preview. Because the ranges are derived from word timing, not
-from audio level, background noise or a music bed leaves them unchanged.
+Before choosing a pace, read the take with `inspect_recording_profile`. It
+gives each speaker's measured pauses (the quiet the waveform finds, usually
+shorter than the transcript's gaps), their words per minute, and how far the
+voice stands above the room. A leave_us near the speaker's measured median
+keeps their natural rhythm; a smaller one tightens it. When the voice is only
+about 10 dB above the room, or many pauses have sound in them, a music bed or
+a noisy room is under the voice and pauses will not cut cleanly: say so
+before cutting.
+
+`apply_silence_cut` commits every cut at once, with no preview. It places
+each cut in the quiet the waveform measures, not at the word times, which run
+0.1 to 0.6 s off the sound: leave_us of the pause remains (default 0.3 s), of
+which voice_in_us (default 0.1 s) sits before the next sound, so the rest
+falls after the previous word as the 55 to 45 rule asks. A transcript pause
+the waveform hears sound in (a music bed, a word the transcript missed) is not
+cut; the result lists those under pacing. Use it when the user accepts one
+pause length for the whole take. For sentence-aware breaths, compute the gap
+ranges from the word spans, send them to `preview_transcript_cut`, check the
+removed duration and resulting length, then apply the same request with
+`apply_transcript_cut`. A raw single take often loses 15–20 percent at this
+step; report the actual figure from the preview.
 
 ## Candidates for the user's approval
 
@@ -38,6 +51,13 @@ Find the candidates below in the transcript and add the hits from
 text of both passages, a confidence, and the exact range you would remove.
 Nothing on it is cut until the user picks it, and a clean take with no
 candidates is a normal result.
+
+`detect_fillers` also listens to the source sound by default. Its acoustic
+hits are held hesitations (ııı, eee, mmm) in the speaker's own voice that the
+transcript has no word for: list them like the transcript hits. Its acoustic
+review items are held word ends and held sounds that are not the speaker's
+voice, usually a music bed note in a pause: list them only as low-confidence
+candidates, and never cut them without the user.
 
 | Candidate | Signal | Proposed range |
 | --- | --- | --- |

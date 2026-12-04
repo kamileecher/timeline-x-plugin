@@ -48,7 +48,9 @@ start and end from the result instead of assuming the request landed.
    inside a sentence, 200–350 ms at its end. Run `preview_transcript_cut`
    with the revision and expected layer, then the identical
    `apply_transcript_cut`. `apply_silence_cut` tightens every long pause
-   uniformly with no preview; use it only when the user accepts that.
+   to one length with no preview, cutting inside the quiet the waveform
+   measures and leaving pauses with sound in them; use it only when the
+   user accepts that.
    `detect_silences` finds silent ranges by level when there is no
    transcript; remove them with a rippling delete, never a plain one.
 6. Listen to every cut. You cannot hear, so `inspect_cut_audio` does it for
@@ -61,8 +63,20 @@ start and end from the result instead of assuming the request landed.
    ready, never that it is fine. With listen true the recogniser's text for
    the cut comes back too: a hint to read, never proof of a broken word. `apply_transcript_cut`, `apply_silence_cut` and
    `detect_fillers` attach this as cut_audio in their own result: read it.
+   Its leftovers say what the edit still plays, from the words: a short
+   piece left between two cuts, a pause still longer than you aimed for,
+   the same word on both sides of a join, and an edge overshoot, a word the
+   cut took that nothing near the join says again. An overshoot is usually a
+   word the sentence needs: put it back unless it was meant to go. Leftovers
+   never fail a cut; keep or fix each one on purpose.
    After any other edit to sound (split and delete, trim, ripple, move) call
    `inspect_cut_audio` yourself on the layers you touched.
+   When a number cannot settle it, look: `inspect_sound_picture` draws up to
+   30 s as waveform over spectrogram with the words at their times, and with
+   remove the same passage with the cut out beside it. A word tail or an s
+   left behind a cut, a breath, and sound with no word under it (speech the
+   transcript missed, music) are plain there. Look before a doubtful cut,
+   not only after it.
    Seal the sound. A cut in the middle of a waveform clicks.
    `apply_transcript_cut` fades each audio join it creates by 10 ms on both
    sides and reports the count. Any other cut does not: add the fade with

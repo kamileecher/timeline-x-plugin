@@ -14,6 +14,15 @@ instead of answering from generic product knowledge.
 
 - Settings → Agent: local Agent provider discovery, sign-in, default provider,
   workflow controls, generation defaults, and limits.
+- Settings → Agent → Claude Code model source: runs the Claude Agent on
+  Ollama, LM Studio, OpenRouter (the saved OpenRouter key) or a custom
+  Anthropic-compatible endpoint instead of the Claude account. Check
+  connection lists the server's models and reports each model's context,
+  tool calling and image reading. The Agent edits through tools, so it needs a
+  tool-calling model with at least 64k context; Ollama must be recent enough to serve the Anthropic API (Check connection says when to update) and needs
+  its context length raised (Ollama Settings → Context length, or
+  OLLAMA_CONTEXT_LENGTH=64000). More models listed there can be picked in the
+  Agent panel; image attachments work only when "The models read images" is on.
 - Settings → API Keys: credentials for the named cloud services and gateways.
 - Settings → Audio and Music: managed transcription, TTS, and local music
   models, engine preference, installation, and runtime testing. Use the current

@@ -62,7 +62,10 @@ a second script-editing or Project-state path.
 9. Run `audit_timeline_quality` over the finished range. Treat missing cached
    transcript/waveform evidence as incomplete QA, fix every blocking caption,
    layer, A/V or audio issue, and inspect all returned composed frames before
-   calling the talking-head edit complete. Then run `review_content_draft` and
+   calling the talking-head edit complete. Put each overlay edge it reports as
+   off a cut onto that cut with the `trim_layer` arguments it gives, and after
+   a full-screen cutaway return in the framing that follows or hold the
+   returning framing through the next beat. Then run `review_content_draft` and
    fix its P0 and P1 findings (static stretches, uncaptioned speech, music on
    the voice) before delivery.
 
@@ -89,6 +92,10 @@ a second script-editing or Project-state path.
   voice clone of that same speaker. Pass speaker consent only when the person
   confirmed the speaker allowed it; the speech generation is paid. Afterwards
   listen to both joins with `inspect_cut_audio`.
+- When a recording's voice seems out of time with the mouth (a phone or
+  screen recorder, a separately recorded voice), measure it with
+  `measure_lip_sync` before moving anything, and move the sound only on a
+  clear sound_early or sound_late verdict.
 
 If transcription returns no usable speech, stop and report that condition;
 do not invent a transcript or semantic cut.

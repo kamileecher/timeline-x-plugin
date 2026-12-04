@@ -28,7 +28,12 @@ word-level editing, filler removal, and pause tightening.
    `interpolated_from_cue` is approximate, so use wider, linguistically safe
    boundaries. `none` preserves readable text but does not support word cuts;
    do not invent word spans or run filler/pause cuts from incomplete timing.
-4. Forward constant-speed audio/video is supported and returned times already
+4. For Turkish speech with `exact` word timing, call `align_transcript_words`
+   before word cuts, pause cuts or word-synced captions. It keeps the words and
+   moves their times onto the sound, and gives the transcript a new revision:
+   read the transcript again before any cut that names a revision. A skipped
+   result leaves the times as they were.
+5. Forward constant-speed audio/video is supported and returned times already
    account for speed. Reverse and frozen playback are unsupported; do not
    retime the user's clip merely to make transcription succeed.
 
@@ -63,7 +68,9 @@ contain source-absolute times, not a fresh timeline cut plan.
 ## Silence handling
 
 Use `detect_silences` for acoustic silence, not for semantic filler words. Its
-ranges are timeline-absolute. If it reports `NotReady`, wait for the waveform
+regions are timeline-absolute. Leave the threshold off: quiet is then measured
+against the recording's own floor, which keeps soft speech on a quiet recording
+and still finds pauses in a noisy room; the result says which level it used. If it reports `NotReady`, wait for the waveform
 job to finish and retry once. Preserve short conversational pauses; split and
 delete only the excess portion of a long silence, then verify linked A/V stays
 in sync.

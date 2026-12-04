@@ -50,6 +50,11 @@ For camera/microphone identity and motivated shot choices, read
   any synchronization headroom/drift. Keep camera scratch audio muted when it
   is not the program source. If exact mapping is unavailable, report that
   limitation instead of applying a recorder offset by guesswork.
+- Audio-to-audio sync says nothing about whether a camera's own sound kept
+  time with its picture. When a talking face is on screen, `measure_lip_sync`
+  reads the mouth against the sound. Correct only a clear sound_early or
+  sound_late verdict, by moving the sound; in_sync readings near zero and
+  unclear readings are not a reason to move anything.
 
 ## Identify and cut
 
