@@ -4,7 +4,7 @@ Use this reference once a device is chosen (a chart, a mark, a camera move, a
 sting, code or a product UI on screen, hand-drawn steps, word captions) and
 you need starting numbers for its timing and framing. The general principles,
 the motion review and the reading-time rule stay in
-[motion craft](motion-craft.md), [type craft](type-craft.md) and
+[motion principles](motion-principles.md), [type principles](type-principles.md) and
 [story and review](story-and-review.md); where a number here and a rule there
 seem to differ, those files win. Times are seconds at any frame rate; sizes
 are for a 1080-px short edge, so scale them with the canvas.
@@ -40,7 +40,7 @@ scene's header and a parcel riding a truck.
   whole card is welcome.
 - Ambient life belongs to backgrounds only: drift periods that never line up
   (for example 7, 9 and 11 s) so the frame never pulses in sync. Copy that has
-  landed stays still (motion craft's tells still apply).
+  landed stays still (the motion principles tells still apply).
 
 ## Transitions
 

@@ -10,7 +10,7 @@ what a route accepts, and nothing here authorizes generation.
 Write each shot's camera as one line: move, seconds, speed, easing, target, for
 example "dolly in, 4 s, slow, inertia, toward the open door". Use the same line
 in the FilmManifest shot's camera movement and in the prompt. Speed words follow
-the table in [motion craft](../../timeline-x-motion-graphics/references/motion-craft.md).
+the table in [motion principles](../../timeline-x-motion-graphics/references/motion-principles.md).
 Give a shot one primary move plus at most one small secondary move, such as a
 slight tilt or handheld drift. Give each move a motive: following, revealing,
 tightening tension by moving closer, or releasing it by moving away. A locked
@@ -85,7 +85,7 @@ cannot be moved afterwards on the Timeline.
 ## Cuts between generated shots
 
 Most joints should be plain cuts; designed transitions follow the rules in
-[motion craft](../../timeline-x-motion-graphics/references/motion-craft.md).
+[motion principles](../../timeline-x-motion-graphics/references/motion-principles.md).
 Generated shots cut well only when both prompts plan the joint:
 
 - **Cut inside motion:** both sides move in the same direction at about the

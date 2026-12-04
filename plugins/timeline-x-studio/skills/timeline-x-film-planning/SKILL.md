@@ -147,7 +147,7 @@ or submitted recipe.
 
 For screenplay, treatment, or beat-sheet work, read
 `references/screenplay.md`. For ads, promos, explainers, reels, and other
-short-form scripts, also read [craft gates](references/craft-gates.md) before
+short-form scripts, also read [quality gates](references/quality-gates.md) before
 presenting the writing. For pacing, beat types, structure by length,
 long-form curiosity, or a pacing check before production, also read
 [rhythm and structure](references/rhythm-and-structure.md). Work in this order:
@@ -367,7 +367,7 @@ Before presenting writing, verify that:
 - dialogue voices differ and avoid repeating visible information;
 - format, language, structure, dialogue mode, and duration match the user's
   selections;
-- for short-form work, the [craft gates](references/craft-gates.md) pass: the
+- for short-form work, the [quality gates](references/quality-gates.md) pass: the
   opening moves from the first frame, each beat carries one action, the word
   budget and the 30 percent cut pass are reported, and no listed phrase or
   generated-text pattern remains without a stated reason;

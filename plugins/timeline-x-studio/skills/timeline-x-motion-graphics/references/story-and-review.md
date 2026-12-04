@@ -183,7 +183,7 @@ scenes avoid it too. The per-type tells are at the end of
 You wrote the timing, so you know what happens; the viewer sees it once, at
 full speed, often on a phone. Review as a demanding motion director, not a
 proud author. Tool checks find what is broken; this pass finds what is weak.
-It complements the motion review in [motion craft](motion-craft.md) and the
+It complements the motion review in [motion principles](motion-principles.md) and the
 verification steps in the main skill, and it runs before the visual analysis
 review rounds a finished draft goes through with the user.
 

@@ -1,4 +1,4 @@
-# Crafts and tools
+# DIY and tools
 
 Use this for making, repair, kits, and hand or power tools. Select one material
 and one operation supported by the actual product and instructions.

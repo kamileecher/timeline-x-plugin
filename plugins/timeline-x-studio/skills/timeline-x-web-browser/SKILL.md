@@ -1,6 +1,6 @@
 ---
 name: timeline-x-web-browser
-description: "Search the web, read, map, extract or screenshot a website with Timeline X Studio's own Firecrawl tools (web_search, web_scrape, web_map), check facts with sources, and safely import chosen web media."
+description: "Search the web, read, map, extract or screenshot a website with Timeline X Studio's own web research tools (web_search, web_scrape, web_map; free local engine first, Firecrawl as fallback), check facts with sources, and safely import chosen web media."
 ---
 
 # Timeline X Studio Web Browser
@@ -11,9 +11,11 @@ read-only unless the user also asks to import or use returned media.
 
 ## Web research tools
 
-Timeline X Studio runs web research with the person's own Firecrawl key
-(Settings → API Keys). The same tools work in the built-in Agent and through
-the Claude Code and Codex plugins; no MCP connection has to be selected.
+Timeline X Studio reads pages for free on this computer (a hidden, signed-out
+Chromium window; searches through DuckDuckGo/Bing) and uses the person's own
+Firecrawl key (Settings → API Keys) only as a fallback or for what the local
+engine cannot do. The same tools work in the built-in Agent and through the
+Claude Code and Codex plugins; no MCP connection has to be selected.
 
 1. `web_search` finds pages, news or images for a topic. Use `time_range` for
    current events, `country` / `language` for local results, and `read_pages`
@@ -24,17 +26,23 @@ the Claude Code and Codex plugins; no MCP connection has to be selected.
    `offset` = `next_offset`), `summary`, `links`, `images`, `branding`
    (colours, fonts, logo) or `screenshot`. For structured facts pass
    `json_prompt` and/or `json_schema` instead of parsing markdown yourself.
-4. Every answer reports `credits_used`; a repeated request within 24 hours is
-   answered from the cache for free. Use `fresh` only when the page must be
-   re-read now.
-5. If a tool says no Firecrawl key is configured, ask the user to add one in
-   Settings → API Keys or to provide the material directly.
+4. Leave `engine` at its default (auto): markdown, links, images, branding,
+   site maps and web/image searches run locally and report 0 in `credits_used`;
+   a page that blocks the local reader goes to Firecrawl by itself, and
+   `fallback_reason` says why. `summary`, `screenshot`, JSON extraction,
+   news, `time_range`, `country` and `language` need Firecrawl, so ask for
+   them only when the free result is not enough. `engine: "local"` never
+   spends credits.
+5. Firecrawl answers are cached for 24 hours; use `fresh` only when the page
+   must be re-read now. If a Firecrawl-only request says no key is
+   configured, ask the user to add one in Settings → API Keys, drop the
+   Firecrawl-only option, or ask for the material directly.
 
 ## Built-in Browser panel (local Desktop only)
 
 The editor has a Browser panel that the person and the Agent share. Its pages
-keep the person's own sign-ins and render scripts, so use it when Firecrawl
-cannot read a page well: a page behind the person's sign-in, a page that only
+keep the person's own sign-ins and render scripts, so use it when the web
+research tools cannot read a page well: a page behind the person's sign-in, a page that only
 renders in a real browser, or a site the person wants to look at together.
 These tools are free and exist only on the local Desktop MCP endpoint.
 

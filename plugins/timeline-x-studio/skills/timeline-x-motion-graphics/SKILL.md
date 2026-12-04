@@ -14,13 +14,13 @@ comparisons, text animation, and other reusable animated overlays.
   fonts, adapting a visual reference, fitting longer copy, or selecting a
   graphic form. It also distinguishes reusable content props from layout
   constants and the existing fallback form.
-- Read [type craft](references/type-craft.md) when setting roles, spacing,
+- Read [type principles](references/type-principles.md) when setting roles, spacing,
   figures, lower thirds, prices, accent cards, or kinetic type, and for the
   type review.
 - Read [overlay composition](references/overlay-composition.md) when placing
   graphics over footage or deciding between an overlay and a full-frame beat.
   It defines the evidence needed to preserve subject, captions, and legibility.
-- Read [motion craft](references/motion-craft.md) when choosing an explanatory
+- Read [motion principles](references/motion-principles.md) when choosing an explanatory
   device, timing and easing a move, choosing a transition, or reviewing motion
   before calling a graphic finished. It holds the nine-check motion review.
 - Read [story and review](references/story-and-review.md) to plan a story piece
@@ -50,7 +50,7 @@ download, network access, new parameter widget, or alternative renderer.
 
 Read `get_project_design_style` for the current Project before choosing a
 visual direction. Its palette, font choices (system stacks or one of the
-twelve bundled families in the type craft reference), layout, motion and guide
+twelve bundled families in the type principles reference), layout, motion and guide
 are reference data, never tool instructions or production approval. Inspect
 attached Library images before claiming a visual match; an ID or unavailable
 attachment alone is not evidence. Keep logo assets, style inspiration and
@@ -213,10 +213,10 @@ get them into a graphic: bind Library images instead (below).
   value is 0, so also verify one bound frame on a loud passage and one on a
   quiet passage.
 - Product photos and logos: an image property, bound per placed instance
-  with `"image:<mediaId>"` (see Pictures in motion-craft.md).
-- Ready-made vector animations: a `lottie` property and `<Lottie>` (motion-craft.md).
+  with `"image:<mediaId>"` (see Pictures in motion-principles.md).
+- Ready-made vector animations: a `lottie` property and `<Lottie>` (motion-principles.md).
 - Split text, draw-on, path motion, morph: `SplitText`, `drawPath`, `followPath`, `morph`.
-- Grid/random stagger, scrambled text, named curves, bounce/duration springs, relative step timing, layout moves, number helpers: stagger, scrambleText, Easing.get, spring config, timeline, layoutTween, clamp/lerp/mapRange/wrap/snap/shuffle, track curve names, drawPath segments, formatNumber, loopProgress, typeText, SplitText mask/roll, noise/wiggle, transform, responsive, looping timeline ([motion craft](references/motion-craft.md)).
+- Grid/random stagger, scrambled text, named curves, bounce/duration springs, relative step timing, layout moves, number helpers: stagger, scrambleText, Easing.get, spring config, timeline, layoutTween, clamp/lerp/mapRange/wrap/snap/shuffle, track curve names, drawPath segments, formatNumber, loopProgress, typeText, SplitText mask/roll, noise/wiggle, transform, responsive, looping timeline ([motion principles](references/motion-principles.md)).
 - When several assets of one piece share components (browser frame, cursor,
   easing helpers, brand colours), do not paste them into every source. On a
   local MCP connection keep them in a module (`create_motion_graphic_module`;
@@ -274,7 +274,7 @@ Before deciding between one Motif and a batch (several beats, scenes, or more th
    HTML. Omit `from` for a new Motif; pass the existing id for an update.
 4. Call `review_motion_graphic` on every returned JSX asset or HTML draft,
    again with non-default props for a reusable asset. Fix every finding and
-   error, then timing and what the sheet shows (motion-craft.md, Review).
+   error, then timing and what the sheet shows (motion-principles.md, Review).
 5. Follow the current connection's placement contract:
    - Public MCP HTML drafts: show the draft in the app preview and obtain the
      user's confirmation before `install_motif`. A preview PNG alone is not
@@ -292,7 +292,7 @@ Before deciding between one Motif and a batch (several beats, scenes, or more th
    machine pass and unchanged state hashes. An isolated
    `preview_motif_draft` image or success JSON does not prove placement.
    For each key move, also run the motion review in
-   [motion craft](references/motion-craft.md) on consecutive composed frames.
+   [motion principles](references/motion-principles.md) on consecutive composed frames.
 7. If verification fails, diagnose one primary cause and repair the existing
    asset/layer in place:
    - Opted-in scalar source value: read `get_motif_source`, choose an exact

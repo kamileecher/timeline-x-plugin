@@ -23,7 +23,7 @@ opens on the device alone is a diagram, not an explanation.
 - The object is the explanation: build the thing whose working is the idea (a
   machine, a model, a map), drawn so it reads as what it is, and take every
   number on screen from it. Tour it with cutaways, an exploded view or a push
-  into the part that matters (the parallax camera in motion craft).
+  into the part that matters (the parallax camera in motion principles).
 - One diagram that grows: start from the simplest true picture and add one
   part per beat, each drawn on (drawPath) when it is named. Never drop a
   finished diagram on screen at once.
@@ -72,7 +72,7 @@ whole diagram at once; narration repeating the on-screen text word for word.
 **One number at a time.** A number is earned by the scene before it, then made
 physical: a count that becomes a skyline, a share that becomes a crowd (the
 dot-grid Motif is one mark per unit). The number is the largest thing on
-screen, in tabular figures (type craft). A count-up runs 1.2–1.6 s, then
+screen, in tabular figures (type principles). A count-up runs 1.2–1.6 s, then
 holds, landing on a downbeat or a hard stop. Real data only, rounded the same
 way everywhere, with a small source line on screen.
 
@@ -113,7 +113,7 @@ not the shot list.
    the task.
 2. Isolate the action: bring the field, chart or result forward at about
    1.6–2 times its real size with its real labels and values, and keep the type
-   above the type-craft floor after the push. Let the trace draw, the result
+   above the type-principles floor after the push. Let the trace draw, the result
    fill or the panel open before moving on. A camera move over a frozen
    screenshot is not the product doing anything.
 3. Return the result: carry the same component back into its place, or pull
@@ -148,7 +148,7 @@ piece is recomposed, never squeezed: rebuild side-by-side panels and wide
 charts as a vertical sequence.
 
 **The platform draws over the frame.** The top 12, bottom 20 and right 10
-percent zones in type craft are the minimum. Feeds that show a long
+percent zones in type principles are the minimum. Feeds that show a long
 description, a handle and buttons cover more: there, keep every word and the
 product above roughly the bottom 30 percent, put only texture or decoration
 below it, and keep text off the right-hand button rail. Ad placements reserve

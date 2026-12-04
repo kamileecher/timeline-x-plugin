@@ -50,7 +50,7 @@ again later.
    [visual development](visual-development.md) for the chosen reading and
    medium, then settle tone.
 4. **Sound, music, and references.** Ask the sound mode from the
-   [craft gates](craft-gates.md). Ask where the music comes from as its own
+   [quality gates](quality-gates.md). Ask where the music comes from as its own
    question, never folded into another: the user's own track, generated music
    through the music skill, or none. Generated music and narration voices are
    picked by ear: send two or three candidates as separate files and ask once.

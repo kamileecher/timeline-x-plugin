@@ -150,8 +150,8 @@ P1, review again, stop after three rounds; never deliver with a P0 open.
 
 Facts that reach viewers (numbers, dates, names, prices, medical or legal
 claims) must come from the user or a source page, never from memory. Check
-them with `web_search` (the person's Firecrawl key; each answer reports the
-credits it spent) and read the best page with `web_scrape`. Keep each source's
+them with `web_search` (free locally by default; each answer reports
+`engine_used` and the credits it spent) and read the best page with `web_scrape`. Keep each source's
 URL and the date read, and save them in a Context Studio note titled
 "Web sources" on `project:main` (`get_film_context`, then
 `set_film_context_note`). When a claim cannot be confirmed, leave it out or

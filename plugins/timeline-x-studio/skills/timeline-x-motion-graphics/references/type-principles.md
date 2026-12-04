@@ -1,10 +1,10 @@
-# Type craft: roles, spacing, text patterns, and moving type
+# Type principles: roles, spacing, text patterns, and moving type
 
 Read this when setting titles, labels, lower thirds, prices, counters, or
 kinetic text inside a Motif, or when reviewing type before calling a graphic
 finished. Phone sizes, Turkish casing, and diacritic headroom are in
 [typography and layout](typography-layout.md); timing and easing are in
-[motion craft](motion-craft.md). This reference adds no tool or runtime
+[motion principles](motion-principles.md). This reference adds no tool or runtime
 capability.
 
 ## Families and fixed roles

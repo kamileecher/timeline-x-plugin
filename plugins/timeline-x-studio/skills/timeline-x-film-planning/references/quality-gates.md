@@ -1,4 +1,4 @@
-# Craft gates for short-form writing
+# Quality gates for short-form writing
 
 Read this for ads, promos, explainers, reels, short films, and narrated pieces
 before presenting a script, beat sheet, or storyboard. It complements the

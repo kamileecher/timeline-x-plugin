@@ -1,4 +1,4 @@
-# Caption craft: size, measure, reading speed, and placement
+# Caption style: size, measure, reading speed, and placement
 
 Read this when choosing caption size, line length, reading speed, placement,
 a two-language layout, or a word-by-word style. It applies after cue text and

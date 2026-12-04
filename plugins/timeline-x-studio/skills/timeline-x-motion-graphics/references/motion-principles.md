@@ -1,4 +1,4 @@
-# Motion craft: explanatory devices, movement, and the motion review
+# Motion principles: explanatory devices, movement, and the motion review
 
 Use this reference while deciding what a Motion Graphic should show, how its
 parts should move, and how to check that motion before accepting the graphic.
@@ -163,7 +163,7 @@ above from them using const bindings and bounded array mapping:
 - **Curved path:** displace the point perpendicular to its path by
   bend × length × `Math.sin(Math.PI * progress)`.
 - **Text reveal through a mask:** put each word or line in an overflow-hidden
-  wrapper and slide it on translateY; [type craft](type-craft.md) covers
+  wrapper and slide it on translateY; [type principles](type-principles.md) covers
   headroom and reading holds.
 - **Sheen across a card:** a single soft gradient band passing once through an
   overflow-hidden wrapper at the reveal, not repeating.

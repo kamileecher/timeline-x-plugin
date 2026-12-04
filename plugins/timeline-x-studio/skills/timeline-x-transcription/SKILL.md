@@ -70,7 +70,7 @@ in sync.
 
 ## Captions
 
-Read [caption craft](references/caption-craft.md) when choosing caption size,
+Read [caption style](references/caption-style.md) when choosing caption size,
 line length, reading speed, safe placement, two languages, or a word-by-word
 style.
 

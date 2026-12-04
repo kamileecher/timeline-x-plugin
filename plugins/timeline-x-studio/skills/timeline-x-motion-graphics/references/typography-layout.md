@@ -7,7 +7,7 @@ Do not repeat font selection for each instance of an established component.
 ## Choose a font from evidence
 
 Start with the Project visual style's font choices, then the bundled families
-in [type craft](type-craft.md), which render identically on every machine and
+in [type principles](type-principles.md), which render identically on every machine and
 cover Turkish. For a new piece, render two or three pairings from that table as
 specimen cards in the piece's own palette and words, let the user pick, and
 keep the pick for the whole piece. Compare candidate
@@ -38,7 +38,7 @@ no-break space, and avoid a one-word last line.
 Use one primary text family and an optional complementary role when it has a
 purpose. Contrast can come from weight, size, spacing, and alignment; another
 font is not always needed. Check the finished render at delivery size. Read
-[type craft](type-craft.md) for role assignments with the three available
+[type principles](type-principles.md) for role assignments with the three available
 families, tracking and leading, figures, and moving type.
 
 ## Size for the phone screen

@@ -2,7 +2,7 @@
 
 Read this when pacing decides the plan: a beat list or production shot plan,
 a piece longer than about a minute, or a pacing check before production. It
-complements [craft gates](craft-gates.md) and the screenplay reference; it adds
+complements [quality gates](quality-gates.md) and the screenplay reference; it adds
 no tool and authorizes no project edit.
 
 ## Plan sheet
