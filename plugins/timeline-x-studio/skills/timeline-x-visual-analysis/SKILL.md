@@ -84,6 +84,12 @@ because that lane sends the frames to it.
 Read the result with `get_video_breakdown` section=document: characters, every
 shot's reading, attributed lines, scenes, beats, the ledger counted by code
 (pacing, emotion events, build-to-payoff waits, screen time) and the report.
+A long continuous take (a presenter pointing from spot to spot while talking)
+is read in moments that start at its spoken sentences, so its shot row also
+lists what happens in each moment. When the user wants a readable report or a
+recreation prompt, read section=markdown instead: overview, cast, a continuous
+visual timeline with each long take moment by moment, beats, the spoken script
+word for word with its timing, and the study notes, in the breakdown's language.
 Quote the ledger's numbers rather than estimating your own. Record the user's
 corrections with `update_video_breakdown`; they survive reruns, and a corrected
 emotion or speaker recounts the ledger. A breakdown is study material, not a
