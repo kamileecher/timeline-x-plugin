@@ -1,6 +1,6 @@
 ---
 name: timeline-x-music
-description: "Generate songs or background music in Timeline X Studio through managed Music Studio engines, local MusicGen or configured Suno, then place, trim and mix it without masking speech."
+description: "Generate songs or background music in Timeline X Studio with ElevenLabs Music by default, or Music Studio engines, MusicGen or Suno when asked, then place, trim and mix it without masking speech."
 ---
 
 # Timeline X Studio Music Generation
@@ -8,6 +8,10 @@ description: "Generate songs or background music in Timeline X Studio through ma
 Use this skill when the user wants newly generated music. Do not use it to
 clean, remix or separate an existing track. A released song by a named artist
 is imported with `search_qobuz` and `import_qobuz_track`, not generated.
+
+Default engine: `generate_elevenlabs_music` (plan sectioned cues with
+`plan_elevenlabs_music`) unless the user names another. On a key or quota
+error, report it and ask; never switch engine silently.
 
 Read only what the task needs:
 [Musical intent and lyrics](references/musical-intent-and-lyrics.md) for vocal
@@ -96,7 +100,7 @@ conditions; Stable Audio Community/Gemma terms are distinct from ACE-Step MIT.
 1. Read `project://scene-plan` and the intended edit range. Resolve style,
    mood, energy, instrumentation, tempo feel, vocal/no-vocal preference, and
    the music's editorial job.
-2. For local generation, call `generate_local_music` with a concise prompt, an
+2. For local generation (only when asked), call `generate_local_music` with a concise prompt, an
    explicit duration from 2 to 30 seconds, and placement set to media-pool or
    timeline according to the request. The first on-device MusicGen download is
    large; later calls use the local cache. Do not promise completion before the

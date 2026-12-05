@@ -62,9 +62,9 @@ by ear, vary the reading, check generated speech and time sound from the lines.
 
 ## Cloud-only speech
 
-- Narration is generated only by ElevenLabs or MiniMax through
-  `synthesize_speech`. Timeline X Studio has no local text-to-speech model or
-  saved local voice; never promise an offline or on-device narration voice.
+- ElevenLabs voices narration and every dialogue character, children and
+  cartoons included: give each its own voice via `search_speech_voices`. Use
+  MiniMax, Gemini or EMA only when the user names it or Settings selects it.
 - If the selected provider has no key or quota, preserve the exact error and
   direct the user to Settings → API Keys rather than switching provider or
   voice silently.
