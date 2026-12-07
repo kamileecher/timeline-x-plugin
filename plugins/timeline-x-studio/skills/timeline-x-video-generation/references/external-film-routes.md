@@ -29,3 +29,20 @@ job on resume and records the output as a Timeline X API substitute, so the shot
 becomes fresh with an honest receipt. Its resolution is the model's own; offer
 `upscale_local_video` afterwards when the target is larger. Never drive such a
 plan shot by shot with `tx_api_run`.
+
+### Map the server's reference and frame models
+
+Read each model's inputs from `tx_api_models`; these notes only cover what its
+schema cannot say. Length comes from frames or duration_s; when the route sets
+frames the queue no longer adds the shot's duration beside it.
+
+- pi-h3 is the fast video-with-sound model (about 2–3 minutes for a short clip).
+  Its image and end_image take @first_frame and @last_frame. Write an English
+  prompt; spoken lines can stay in Turkish inside it.
+- minimax-h3-ref makes video with sound from references and has no first or
+  last frame input: give at least one of images (up to 9), videos (up to 3,
+  2–15 s each) or audios (up to 3, 2–15 s each). The prompt names them in upload
+  order as <Picture 1>, <Video 1>, <Audio 1>. With a reference video use
+  640x384 or 384x640 and 3–4 s; a larger size or longer clip can take around
+  20 minutes.
+

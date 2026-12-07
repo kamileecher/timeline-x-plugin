@@ -69,6 +69,11 @@ by ear, vary the reading, check generated speech and time sound from the lines.
   direct the user to Settings → API Keys rather than switching provider or
   voice silently.
 
+## Speech on the person's own Timeline X API server
+
+For directed or performed speech on the user's own server (drama-3), read
+[Speech on the Timeline X API server](references/tx-api-speech.md).
+
 ## Official and cloned voices
 
 - Respect a provider voice explicitly added from the Agent composer + menu
