@@ -19,7 +19,8 @@ One idea per scene; a scene that tries to show two ideas shows neither.
 - Each scene starts where the previous one ends; together they cover the range.
 - A reveal lands on its word's start time (from the transcript) minus about
   0.15 s, so the picture arrives with the word, not after it.
-- Leave the last 0.3 s of a scene for a calm hold or a quick exit; the frame
+- Leave the last 0.3 s of a scene for a quick exit or a hold that keeps
+  breathing (a slow push of 2–4 percent across the whole layout); the frame
   gate never samples the final 0.2 s.
 - Use the requested scene length; split a scene longer than 15 seconds.
 
@@ -44,3 +45,7 @@ One idea per scene; a scene that tries to show two ideas shows neither.
   (ı, İ, ş, ğ, ü, ö, ç) with the system fonts.
 - Keep one look across every scene of the range: same palette, type and motion.
 - Motion is frame driven and deterministic; ease in and out, avoid jitter.
+- Keep the scene alive after the reveal: the settled layout breathes as a
+  whole, an emphasis word can land with a short hit (a zoom pulse of 2–3
+  percent, a few px of shake) and entering parts sharpen from a light blur.
+  Settled copy never bobs on its own.

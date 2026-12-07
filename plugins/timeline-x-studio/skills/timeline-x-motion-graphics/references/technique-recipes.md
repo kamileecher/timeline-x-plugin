@@ -17,13 +17,19 @@ what the frame checks report.
 ## Natural motion and carrying between scenes
 
 The built-in module hareket-kiti gives every move a role instead of one curve
-for everything: enterStyle (rise, pop, slide-left, slide-right or fade, on a
-spring), exitStyle (sink, lift, shrink or fade, accelerating away over about
-0.3 s) and travel (a point gliding from one place to another on a gentle arc,
+for everything: enterStyle (rise, pop, slam, slide-left, slide-right or fade,
+on a spring; blur: 12 starts it soft and sharpens it as it lands), exitStyle
+(sink, lift, shrink or fade, accelerating away over about 0.3 s; blur softens
+it as it goes) and travel (a point gliding from one place to another on a gentle arc,
 so it never reads as a dead-straight diagonal). Carry flies one element from a
 rectangle in one scene to a rectangle in the next and resizes its box on the
 way: render it outside the Series so it lives across the cut, and let the
-scenes leave that element out. rideOn places a rider on a moving host (the
+scenes leave that element out. The same module keeps a piece alive between
+moves: springs.CARD, springs.HEAVY and springs.SNAP are spring configs by weight
+(cards and labels, large parts, accents); hitCamera(frame, fps, [beat times])
+gives the foreground wrapper a short shake, a zoom pulse and a slow creep after
+each emphasis beat; breathe(frame, fps, {from}) gives the settled layout a slow
+2-4 percent push and a few px of drift until the end. rideOn places a rider on a moving host (the
 followPath state of a truck, a robot, a hand) with an offset in the host's
 frame. The scene "Sahne geçişi" shows a title flying up to become the next
 scene's header and a parcel riding a truck.
@@ -32,15 +38,16 @@ scene's header and a parcel riding a truck.
 
 - Something new should happen every 0.5–1.5 s: an entrance, a move, a cut or
   an emphasis. In vertical social pieces aim for 0.4–0.8 s. "Something new" is
-  not the same as "everything moving": a landed title still stops.
+  not the same as "everything moving": a landed title stops travelling and
+  only breathes with the whole layout.
 - One idea per scene, usually 2.5–5 s. If a scene needs longer, give it a
   second beat (a mark, a value change, a camera step) halfway.
 - An end card holds 1.5–2 s with one late touch (the tagline or URL arriving
-  last, or a single sheen). It is the one place a slow push of 1.03–1.05 on the
-  whole card is welcome.
-- Ambient life belongs to backgrounds only: drift periods that never line up
-  (for example 7, 9 and 11 s) so the frame never pulses in sync. Copy that has
-  landed stays still (the motion principles tells still apply).
+  last, or a single sheen) and a slow push of 1.03–1.05 on the whole card.
+- Every hold breathes the same way: the layout as a whole keeps a slow push or
+  drift. Landed copy never bobs or wobbles on its own.
+- Ambient life lives mostly in the background: drift periods that never line
+  up (for example 7, 9 and 11 s) so the frame never pulses in sync.
 
 ## Transitions
 
@@ -78,8 +85,8 @@ by a pixel or two (breathe: false or a number); safe {top, right, bottom,
 left} keeps a band free for a caption bar or a step card; overview: true marks
 an intentional wide shot, where small labels are not reported. The scene "Kamera turu" shows it (with motion
 blur on, which a camera rush needs). review_motion_graphic reads the camera
-and reports camera_stop, camera_late, camera_zoom_high and camera_no_target
-(a shot that frames nothing).
+and reports camera_stop, camera_dead_hold, camera_late, camera_zoom_high and
+camera_no_target (a shot that frames nothing).
 
 - One deliberate move per shot, then a hold. Do not push in and straight back
   out within about 2 s, and do not chain zooms of 1.5× or more.
@@ -313,7 +320,10 @@ frame shows:
   animating it: a part next to it is mounted and unmounted. Toggle with
   opacity and give the changing part a fixed height.
 - camera_stop (style note): the camera brakes to a halt between two moves and
-  sets off again; blend the shots or hold 0.5 s or more. camera_late: a shot
+  sets off again; blend the shots or hold 0.5 s or more. camera_dead_hold
+  (style note): a camera that moves in its scene stands with no motion at all
+  for the first or last 0.6 s, so the cut joins a still picture; keep the
+  breathing on or let a slow push run through the cut. camera_late: a shot
   lands in the last 0.3 s of its scene. camera_zoom_high: a fit zooms past 4x.
 - moving_overlap: two readable lines on top of each other while one moves (an
   exit and the next entrance at once). Let the old line leave or fade below

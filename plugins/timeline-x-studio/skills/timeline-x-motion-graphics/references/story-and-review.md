@@ -193,7 +193,11 @@ review rounds a finished draft goes through with the user.
    findings: text_too_brief (a line gone before it can be read), motion_frozen
    (a still stretch), no_stagger, content_overlap and low_contrast. A finding is
    a question, not a rule: fix it, or keep it on purpose and say why in the
-   delivery note.
+   delivery note. The liveliness findings belong in the same repair round:
+   motion_near_still, low_motion_energy or still_end_hold means a hold needs breathing (the
+   hareket-kiti breathe helper) or the next move sooner, and camera_dead_hold
+   means the camera should still be drifting at the cut. Read motion_energy
+   before and after a fix to see that the share of moving time went up.
 2. Over the placed piece, run `audit_timeline_quality` for caption timing,
    title-safe placement and gaps, and `analyze_text_contrast` on the busiest
    frames. Check that frame 0 is not empty with `capture_canvas_frame` at time

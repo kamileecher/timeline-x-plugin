@@ -119,15 +119,17 @@ them per scene with the reason, and the ones left off.
 | Transmission, clearcoat | glass, liquid, lacquer, wet surfaces | opaque things |
 | Wear and colour variation | worlds that feel used | toy-like, clay, or showroom-clean looks chosen on purpose |
 | Seeded variation in instances | no two trees or rocks alike | nothing |
-| Secondary motion, where the schema offers it | keeps held shots alive | moments that need stillness |
+| Secondary motion (idle_life, follow_through) | keeps held shots alive | moments that need stillness |
 | Subtle handheld | a sense of being there | locked product or graphic shots |
 
 ## Finishing settings
 
 - **Depth of field** applies to PNG and video output only, with one focus
-  distance per scene. Focus on the subject; use a low f-stop for a close single
-  subject and a high one for wides and anything with text. There is no animated
-  rack focus; do not promise one.
+  distance per scene, unless camera keys carry their own focus distance. Focus on
+  the subject; use a low f-stop for a close single subject and a high one for wides
+  and anything with text. A rack focus is the `studio_camera_edit` motion
+  rack_focus: amount is the new focus distance in metres, pulled by hand with a
+  small overshoot that settles.
 - **Motion blur** averages subframes across a fraction of the frame (0.5 is a
   180-degree shutter), in PNG and video only. It covers the whole scene and
   multiplies render time by about the sample count, so it stays off by default
@@ -149,10 +151,13 @@ them per scene with the reason, and the ones left off.
   parallax should show.
 - Whip pan and crash zoom move in the middle fifth of their interval and hold on
   either side; spend them where the story jumps.
-- Handheld at a low amount gives presence; stronger shake is for an impact.
-- A dolly zoom has no named move: author camera path keys whose position and
-  field of view change in opposite directions, then check in rendered frames
-  that the subject's size holds.
+- Handheld at a low amount gives presence: the camera sways and bobs at human
+  rates and drifts between framings, without frame-to-frame jitter. A stronger
+  amount is for running or an impact. Operation handheld adds a lighter float
+  of the same kind on top of any other move.
+- dolly_zoom travels the camera while the lens widens, so the subject keeps its
+  size and the background stretches. It needs a long enough starting focal
+  length; check in rendered frames that the subject's size holds.
 - A push to an off-centre detail is a path whose last key targets the detail.
 - A cut blend moves the camera between cut cameras; it is not an image
   dissolve. Dissolves and speed ramps happen on the Timeline after delivery.

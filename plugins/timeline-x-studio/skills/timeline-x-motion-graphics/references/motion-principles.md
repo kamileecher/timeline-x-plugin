@@ -38,9 +38,11 @@ media as its own Timeline layer and put a transparent overlay above it. Motifs
 cannot read project media, so the source must not be redrawn or imitated inside
 the graphic.
 
-Skip elements that inform no one: drifting particles, glows and flares without
-a motivated light, sci-fi interface frames, decorative blur, a device reused so
-often it becomes background, and on-screen text that repeats the narration.
+Skip elements that compete with the message: sci-fi interface frames, flares
+without a motivated light, a device reused so often it becomes background, and
+on-screen text that repeats the narration. Depth that stays quieter than the
+copy is welcome: a slowly travelling light or texture, soft particles or bokeh
+behind the subject, a sheen across a landed card.
 
 ## Movement
 
@@ -58,10 +60,19 @@ often it becomes background, and on-screen text that repeats the narration.
   they arrive at different times.
 - **One entry direction per group.** A group arrives from a single side or a
   single point, not from several at once.
-- **Limit simultaneous motion.** When three or more elements animate, let
-  roughly a third of them perform their main move at any one time.
-- **Rest after arriving.** After a main move lands, hold four to six frames
-  before the next main move. A held graphic can keep one small, slow motion.
+- **Limit simultaneous main moves.** When three or more elements animate, let
+  roughly a third of them perform their main move at any one time; the rest
+  keep a small secondary motion instead of freezing.
+- **Rest after arriving, then keep living.** After a main move lands, hold four
+  to six frames before the next main move. A landed layout keeps breathing as
+  a whole: a slow push of 2–4 percent across its hold, a drift of a few pixels,
+  or a light that travels. A frame that stands fully still for 2 s or more
+  before the end reads as a stopped video (review reports motion_frozen or
+  motion_near_still).
+- **Vary moves by role.** The hero, the supporting copy and the background
+  each get their own move and curve: a spring for what arrives with weight, a
+  short ease for type, a slow sine for ambient layers. One entrance on
+  everything reads as a template (review reports same_ease).
 
 **Durations to start from.** Small accents 0.12–0.2 s; a label or card arriving
 0.25–0.4 s; travel across part of the frame 0.5–1 s; large or weighty elements
@@ -92,8 +103,9 @@ text and lists, outward from the focal element for a burst, reversed for exits,
 and by a seeded order for organic material. The final item may overshoot a
 little more than the others.
 
-**Overshoot by tone.** Realistic and premium work: none. Calm: 2–5 percent. An
-accent: 5–10 percent. Playful: 15–25 percent. Reserve the bounciest landing for
+**Overshoot by tone.** Realistic and premium work: none to 2 percent, a gentle
+spring that still settles with weight rather than a curve that stops dead.
+Calm: 2–5 percent. An accent: 5–10 percent. Playful: 15–25 percent. Reserve the bounciest landing for
 a single moment in the piece. Choose `spring` settings from the spring table
 below.
 
@@ -107,7 +119,10 @@ below.
 | Curved paths | organic motion bends; interface parts and machines may travel straight deliberately | bow the path by 5–20 percent of its length at its midpoint |
 | Squash and stretch | cartoon or playful styles only; preserve area, so widening means flattening | 2–4 frames on impact, 4–8 to recover; never in realistic or premium work |
 | Parallax and counter-motion | the background drifts against the focal move; depth layers move at different rates | 20–30 percent of the focal distance; foreground 1×, midground 0.5×, background 0.2× |
-| Ambient motion | one slow, seeded movement near the frame edge while the graphic holds | must never pull attention from what the viewer is reading |
+| Blur to sharp | an entering element starts soft and sharpens as it lands, tied to its spring progress p | blur (1 − p)² × 12–18 px; exits blur the other way with an ease-in |
+| Hit camera | after an emphasis beat, the whole foreground reacts like a camera: a short shake, a zoom pulse, then a slow creep through the hold | shake 6–12 px decaying over 0.25–0.35 s, zoom +2–3 percent and back, creep scale 1 → 1.03–1.04 until the next beat |
+| Hold breathing | the whole settled layout (not each line on its own) keeps a slow push or drift while it holds | 2–4 percent over the hold, or 2–6 px of drift on a 5–9 s period |
+| Ambient motion | slow, seeded movement in the background or near the frame edge while the graphic holds | periods that never line up (7, 9, 11 s); must never pull attention from what the viewer is reading |
 
 ## Spring settings
 
@@ -185,7 +200,10 @@ above from them using const bindings and bounded array mapping:
 
 Describe each move in one line with its name, length, speed word, easing, and
 target, for example "drift left, 4 s, medium, ease out, across the dashboard". Use
-one main move per shot and at most one subtle secondary move.
+one main move per shot and at most one subtle secondary move. The camera does
+not stand dead at a cut: start each shot already moving and leave it moving (a
+slow push or drift), so the cut joins motion to motion; easing every shot to a
+full stop reads as a slideshow (review reports camera_dead_hold).
 
 | Speed word | Push, pull, or zoom | Pan or slide |
 | --- | --- | --- |
@@ -199,7 +217,8 @@ movement to the subject or the light. Use dramatic moves sparingly.
 
 ## Transitions
 
-Default to a plain cut; consecutive plain cuts are fine. A designed transition
+Default to a plain cut; consecutive plain cuts are fine, and they read best
+when motion carries across them. A designed transition
 must mean something: a dissolve marks passing time, a whip adds energy, a match
 links two ideas. Do not repeat a designed transition on adjacent cuts and do not
 dress up every cut. To hide a cut inside motion, place it at the fastest point
@@ -270,7 +289,14 @@ call replaces a row of preview_motif_draft frames:
   still stretch over max_static_sec before the end hold), never_visible,
   text_too_brief (copy gone before it can be read, about 4 words per second),
   content_overlap (two lines of copy on top of each other) and no_stagger
-  (every element enters on one frame).
+  (every element enters on one frame). Three liveliness style notes:
+  motion_near_still (2 s or more before the end hold that only drifts by a
+  fraction of a pixel, which reads as a frozen frame), low_motion_energy
+  (under 40% of the sweep before the end hold visibly moves) and
+  still_end_hold (the end hold is pixel-still for 2 s and 40% of the graphic
+  or more: a title that lands in a second and then stands dead still). motion_energy
+  reports the moving share, the mean change and the longest quiet stretch;
+  compare it between versions when making a graphic livelier.
 - frame_findings: the layout codes of preview_motif_draft merged over all
   samples. low_contrast is also measured on the rendered pixels behind the
   text, so copy over gradients, photos and video is checked; when no colour

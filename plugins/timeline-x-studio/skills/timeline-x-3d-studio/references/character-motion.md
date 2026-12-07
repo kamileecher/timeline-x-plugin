@@ -20,6 +20,62 @@ timing with `studio_scene_edit` instead of computing keys yourself:
 These compile to ordinary keys in the actor, so preview, PNG and video match; there is
 no path finding or obstacle avoidance (use `studio_interactions_compile` approach for that).
 
+## A living face (face_life)
+
+A character that only moves its mouth reads as a puppet. face_life (a
+`studio_scene_edit` acting command) keeps the face alive over a frame range:
+- blink_targets (BlinkLeft and BlinkRight from `studio_character_inspect`) blink
+  together every 2-5.5 s from the seed, plus one as the gaze shifts and one just
+  before the actor starts a line; eye_objects do the same for the eye spheres of a
+  primitive character.
+- brow_target (BrowUp) lifts on the stressed words of the actor's own lines, so sync
+  the dialogue first.
+- gaze turns the head: speakers looks at whoever is talking, or give an object or
+  point (the camera) to hold.
+- eye_nodes (eye joints) take small seeded saccades.
+
+`studio_dialogue_sync` already writes the blinks and brow lifts across the whole scene
+for a model speaker with blink morphs (generated humanoids, or `studio_asset_rig` with
+detect eyes) and reports face_life true. Add gaze and eye_nodes yourself with a
+face_life edit; re-running face_life replaces only what it wrote in its range. Pass
+face_life false to the sync only when the face must stay still on purpose.
+
+Fill a pause with life rather than a frozen hold: an insert_time pause for a beat
+still needs blinks, a gaze shift or a small head drift, and `studio_motion_check`
+reports stillness where none of the body moves.
+
+## A living body (idle_life, follow_through, look chains)
+
+Generated humanoids already breathe, shift their weight and drift their head in
+the Idle clip, and their walk rolls the hips and turns the chest against them.
+A clip still repeats every cycle, so placing a generated humanoid with add_asset
+already writes idle_life over the whole scene (its seed follows the object id, so
+two figures never breathe in step); pass idle_life false on add_asset for a figure
+that must stand dead still, such as a statue or a frozen-time shot. A scene made
+longer afterwards gets no life past its old end: run idle_life over the new frames.
+Layer it yourself over imported rigs and other rigs whose own idle is flat:
+- idle_life {object_id, start_frame, end_frame, seed, amount, nodes {spine, chest,
+  neck, head, arms}} adds seeded joint keys over the clip: a breath every 3-5 s
+  whose depth changes, a weight shift every 4-8 s, a head that drifts and settles,
+  arms that sway a little. Nothing repeats exactly. It replaces keys of those nodes
+  inside its range, so run look_at or a face_life gaze after it when the head
+  should turn in the same range, or leave head out.
+- follow_through {object_id, start_frame, end_frame, nodes (a chain, parent
+  first), stiffness, damping, amount} swings a tail, ears, a hair card or a strap
+  behind the body as it starts, stops and turns, the swing travelling down the
+  chain and settling. It reads the object's own root motion (track keys,
+  walk_to), so author the move first and run it afterwards; it does not see a
+  clip that plays in place.
+- look_at with neck_node, chest_node and spine_node shares the turn down the body
+  like a person looking round: the head leads and takes most, the chest and spine
+  follow later and turn a little. Use it whenever a character looks far to the
+  side.
+- walk_to eases up to speed over the first half second and slows into the stop,
+  so it takes that much longer than distance divided by speed.
+
+Joint nodes come from `studio_character_inspect`. All of these compile to ordinary
+joint or root keys, so preview, PNG and video match.
+
 ## Repeating motion (ADR 0177)
 
 When the engine contract reports track_cycles, author one cycle of a walk, idle, bob,
@@ -249,3 +305,16 @@ and check again until the take passes or the remaining findings are intended (a
 jump, a hand meant to pass behind a hollow prop). A character whose bones carry
 no foot, ankle or toe names is reported as not checked; confirm it in rendered
 frames instead.
+
+When the skeleton has a head and hands, the same check also reads how alive
+the take is: stillness (warning: head, hands, hips and feet all under 2 cm/s
+for 1.5 s or more, a frozen figure), exact_repeat (info: a gesture or walk
+cycle that comes back to the same pose within 4 mm) and jolt (warning: a part
+that pops out and straight back within one sample, judged at step 1-2). These
+never fail the take; summary.liveliness gives the mean body speed and the
+share of still samples. Treat them as part of the repair round, not as
+faults: a held pause or a long idle that reports stillness gets idle_life (and
+face_life) over it rather than a longer hold; exact_repeat on a looped gesture
+or idle gets idle_life over the range so no two cycles match; a jolt is a key
+that jumps, so smooth or remove that key. Check again and keep a stillness only
+when the shot is about it.

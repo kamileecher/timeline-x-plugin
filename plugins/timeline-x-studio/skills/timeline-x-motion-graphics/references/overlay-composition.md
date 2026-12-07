@@ -42,7 +42,8 @@ problem. An attractive standalone preview is still only a preview.
 Settle the important information while the associated speech or action is
 current. Plan entrance, reading hold, and exit separately. Keep the readable
 hold long enough for the actual text; test the longest approved version.
-Use restrained motion when busy footage already supplies movement.
+Use restrained motion when busy footage already supplies movement: fewer
+simultaneous main moves, not frozen holds.
 
 Keep the page background transparent for overlays. Internal panels may provide
 contrast. A deliberate full-frame graphic can own its opaque surface within
