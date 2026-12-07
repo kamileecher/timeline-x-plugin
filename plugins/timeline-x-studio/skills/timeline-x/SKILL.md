@@ -161,6 +161,7 @@ Common flows, one line each — parameters and caveats live in the tool
 descriptions:
 
 - Any cut, trim, tighten or delete: [surgical edits](references/surgical-editing.md).
+- Several agents on one timeline, or one track shared by time range: [multi-agent timeline](references/multi-agent-timeline.md).
 - Research before a social post or a script: `web_search` the topic and the
   person's niche (recent results first for news or trends), `web_scrape` the
   public pages the person names, and return hooks, angles, common hashtags
