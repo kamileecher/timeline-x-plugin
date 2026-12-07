@@ -60,5 +60,5 @@ See [buildings and vehicles](buildings-and-vehicles.md) for sizes, street layout
 
 ## Checks
 
-- tx.budget(): what the conversion will do: objects against 512, meshes over 20000 vertices or faces, frames, objects that will not convert, skinned meshes, particle emitters, cloth, instancers whose copies are merged, simulations that keep their first frame (not_simulated), what is lost (hair strands), cameras, lights, cuts, and fits.
+- tx.budget(): what the conversion will do: objects against 512, meshes over 20000 vertices or faces, frames, objects that will not convert, skinned meshes, particle emitters, cloth, instancers whose copies are merged, simulations baked frame by frame into morph shapes (baked_simulations), what is lost (hair drawn other than as paths or objects), cameras, lights, cuts, and fits.
 - tx.progress(label, done, total): progress of a long step.
