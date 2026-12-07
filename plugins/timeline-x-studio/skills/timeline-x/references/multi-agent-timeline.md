@@ -50,7 +50,11 @@ A worker:
    (a section silent for five minutes counts as stalled and may be taken
    over), then done with a result (summary, changes, open issues), or failed
    with the reason.
-4. Looks at its work after the last edit, for example with
-   `inspect_timeline_frames`, `verify_edit_result` or `inspect_cut_audio`.
-   Done is refused while an edit is newer than the last check, and when
-   nothing was edited without a reason why nothing needed changing.
+4. Looks at its own part of the timeline after the last edit, for example
+   with `inspect_timeline_frames` over a range inside the section,
+   `verify_edit_result` with a focus range, or `inspect_cut_audio`. Done is
+   refused while an edit is newer than the last check of the section, and
+   when nothing was edited without a reason why nothing needed changing.
+   `check_project_health` looks at no frame and does not count.
+5. Review comments and markers need no claim, so the review loop runs as
+   usual while other workers hold the rest of the timeline.
