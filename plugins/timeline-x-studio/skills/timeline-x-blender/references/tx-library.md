@@ -52,13 +52,13 @@ See [buildings and vehicles](buildings-and-vehicles.md) for sizes, street layout
 ## Light and camera
 
 - tx.lights(preset, target): day, sunset, night, overcast, studio, interior; each also sets the sky colour.
-- tx.light(name, kind='SUN'|'POINT'|'SPOT'|'AREA', energy, color, at, aim, size, spot), tx.world(color, strength)
-- tx.camera(name, lens=35, at, look_at=object or point, dof=f-stop): a camera that keeps looking at its target.
+- tx.light(name, kind='SUN'|'POINT'|'SPOT'|'AREA', energy, color, at, aim=point or object (followed), size, spot), tx.world(color, strength). The world (flat colour, Sky Texture or HDRI) converts as the 3D Studio environment that lights and reflects the scene; a world volume converts as fog, the scene camera's depth of field and render motion blur carry over too.
+- tx.camera(name, lens=35, at, look_at=object or point, dof=f-stop): a camera that keeps looking at its target; a tx.person root is framed at the neck.
 - tx.focus(name, objects, frames, z): an empty that follows the middle of several objects, a target for two-shots.
 - tx.orbit(cam, center, radius, height, start, sweep, frames, shake), tx.follow(cam, target, offset, frames, lag), tx.dolly(cam, [(frame, (x, y, z))])
 - tx.cuts([(frame, camera), ...]): edit points; they become 3D Studio camera cuts.
 
 ## Checks
 
-- tx.budget(): what the conversion will do: objects against 512, meshes over 20000 vertices or faces, frames, objects that will not convert, skinned meshes, particle emitters, cloth, instancers whose copies are merged, simulations baked frame by frame into morph shapes (baked_simulations), what is lost (hair drawn other than as paths or objects), cameras, lights, cuts, and fits.
+- tx.budget(): what the conversion will do: objects against 512, meshes over 20000 vertices or faces, frames, objects that will not convert, skinned meshes, particle emitters, cloth, instancers whose copies are merged, simulations baked frame by frame into morph shapes (baked_simulations), what is lost (hair drawn other than as paths or objects), cameras, lights, cuts, cameras whose view is covered while they are on screen (blocked_cameras: the line to their target passes through another object, such as a camera standing inside a tree; move the camera or clear the set dressing around it), and fits.
 - tx.progress(label, done, total): progress of a long step.
