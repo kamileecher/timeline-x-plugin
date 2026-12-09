@@ -11,14 +11,42 @@ timing with `studio_scene_edit` instead of computing keys yourself:
   spanning the pause keep looping, so place pauses while characters stand; spline motions
   and physics replays do not freeze.
 - walk_to {object_id, to [x, z], start_frame, speed m/s, turn_frames} turns the actor in
-  place and walks it there in a straight line, replacing keys inside that window. A
+  place and walks it there in a straight line (avoid true: round obstacles on the navmesh),
+  replacing keys inside that window. A
   locomotion character takes its gait from the distance; set its controller face_motion
   false so authored turns hold while it stands.
 - face_to {object_id, target {object_id} or {point}, frame, turn_frames} turns in place.
 - look_at {object_id, head_node, target, start_frame, end_frame, blend_frames, eye_height}
   turns the head joint (node from `studio_character_inspect`) toward the target and back.
-These compile to ordinary keys in the actor, so preview, PNG and video match; there is
-no path finding or obstacle avoidance (use `studio_interactions_compile` approach for that).
+These compile to ordinary keys in the actor, so preview, PNG and video match; walk_to
+has no path finding or obstacle avoidance.
+
+## Walking around things (navigation_mesh)
+
+When the engine contract reports navigation_mesh, move characters across a set with
+`studio_navigation_compile` instead of straight walk_to legs or hand-placed waypoints.
+Give each walker {object_id, to [x, z], start_frame} and speed (m/s, default 1.4) or
+end_frame. The scene is baked at the earliest start_frame: floors, terrain, meshes,
+primitives and static models are walkable where they face up, and anything taller than
+agent step_height blocks, so characters go round tables and walls and climb stairs,
+ramps and terrain up to max_slope_degrees. Read sizes first and set agent radius and
+height from the character. Mark decor that should not count with `studio_scene_edit`
+update_object navigation ignore, and a low object that must not be stepped over with
+navigation obstacle. Each walker reports compiled or failed with a reason (no_path,
+start_off_mesh, goal_off_mesh, insufficient_time, track_exists); explain a failure
+instead of falling back to a straight line. Put everyone who moves at the same time in
+one call: with two or more walkers they are simulated together and pass each other
+(avoidance crowd, the default); a walker that waits or has arrived is steered round too.
+Avoidance can delay a walker past its end_frame (requested_end_frame, warning
+end_frame_shifted); give it more time or an earlier start. Objects listed in
+moving_obstacles are treated as standing still. The result only returns edits: pass them to
+`studio_scene_validate`, then `studio_scene_edit`, and check the walk in a render.
+For door handles, seats and props keep using `studio_interactions_compile`: its approach
+step walks the same navmesh (each approach reports planner navmesh, or grid when the scene
+cannot be baked). For a single quick walk, a walk_to with avoid true also goes round things
+and up steps; the app works out the corners when it applies the edit, so leave via out, and
+an unreachable goal fails the edit. The `studio_scene_inspect` route section plans on the
+navmesh too (planner navmesh-recast-v1).
 
 ## A living face (face_life)
 
