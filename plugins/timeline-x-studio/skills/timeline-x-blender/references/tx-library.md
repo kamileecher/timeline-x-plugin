@@ -58,6 +58,15 @@ See [buildings and vehicles](buildings-and-vehicles.md) for sizes, street layout
 - tx.orbit(cam, center, radius, height, start, sweep, frames, shake), tx.follow(cam, target, offset, frames, lag), tx.dolly(cam, [(frame, (x, y, z))])
 - tx.cuts([(frame, camera), ...]): edit points; they become 3D Studio camera cuts.
 
+## Blender assets
+
+Blender's Essentials library ships with the module (node groups only, no ready models); libraries in the session's preferences are read too. Search before building a node setup by hand.
+
+- tx.assets(query='', kind=None, library=None, limit=50): every word of query must appear in the name, catalog, description or tags. kind is node_group, material, object, collection or world, or a node group type: geometry, shader, compositing. Each result has name, kind, library, catalog, description, tags, and for node groups type and input names.
+- tx.asset(name, kind='node_group', library=None, link=False, col=None): adds an asset by its exact name and returns it, once per session; a wrong name lists close ones. Objects and collections are placed in col.
+- tx.node_group(obj, name, inputs=None): a Geometry Nodes asset as a modifier at the end of the stack (Smooth by Angle, Scatter on Surface, Array, Curve to Tube, Randomize Transforms, the hair deformers, Hair Dynamics...). tx.set_inputs(modifier, {name: value}) sets inputs by name: numbers, vectors, booleans, objects, materials, and menu choices by name (a wrong choice lists the valid ones).
+- tx.hair(surface, name=None, length=0.12, density=5000, points=12, radius=0.0015, color, seed=0, steps=(), material=None): hair curves grown on a mesh, density in strands per square metre. steps are (asset name, inputs) applied in order, e.g. ('Frizz Hair Curves', {'Factor': 0.3}), ('Clump Hair Curves', {...}), ('Hair Curves Noise', {'Factor': 0.2}). The result converts to 3D Studio hair as it stands at the current frame; on a mesh deformed by bones it follows the object, not the bones.
+
 ## Checks
 
 - tx.budget(): what the conversion will do: objects against 512, meshes over 20000 vertices or faces, frames, objects that will not convert, skinned meshes, particle emitters, cloth, instancers whose copies are merged, simulations baked frame by frame into morph shapes (baked_simulations), what is lost (hair drawn other than as paths or objects), cameras, lights, cuts, cameras whose view is covered while they are on screen (blocked_cameras: the line to their target passes through another object, such as a camera standing inside a tree; move the camera or clear the set dressing around it), and fits.
