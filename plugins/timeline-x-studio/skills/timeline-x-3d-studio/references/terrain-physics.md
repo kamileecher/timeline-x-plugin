@@ -121,7 +121,8 @@ assignee when one worker owns them. Workers take partitions with
 changes or dependencies with `studio_build_wait` instead of polling. Hand a
 stalled or failed partition to another worker with `studio_build_assign`. To
 use the app's own Agents as workers, call `studio_build_dispatch` with a
-provider per partition (one provider works one partition at a time; the rest
+provider per partition (a provider works as many partitions at once as it has
+worker seats under Settings → Agent → Workers per Agent; the rest
 queue); it needs Agent orchestration on in Settings.
 Builds are not saved and do not survive a restart; committed edits are.
 
