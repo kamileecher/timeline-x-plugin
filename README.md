@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-0.2.1151-1a8cff">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.2.1152-1a8cff">
   <img alt="Claude Code" src="https://img.shields.io/badge/Claude%20Code-plugin-d97757">
   <img alt="Codex" src="https://img.shields.io/badge/Codex-plugin-111111">
   <img alt="Antigravity" src="https://img.shields.io/badge/Antigravity-plugin-4285f4">
@@ -114,7 +114,7 @@ Try prompts like:
 - "Make an animated title card for the intro and place it at the start."
 - "Color-match all clips to the first shot, then export a 9:16 version for Reels."
 
-The plugin ships 30 workflow skills that teach the assistant how to do these jobs safely in
+The plugin ships 31 workflow skills that teach the assistant how to do these jobs safely in
 Timeline X Studio. They load automatically when your request matches:
 
 | Area | Skill | What it does |
@@ -137,6 +137,7 @@ Timeline X Studio. They load automatically when your request matches:
 | **Music** | `timeline-x-music` | Generate songs or background music in Timeline X Studio with ElevenLabs Music by default, or Music Studio engines, MusicGen or Suno when asked, then place, trim and mix it without masking speech. |
 | **Product help** | `timeline-x-product-help` | Explain Timeline X Studio's current UI, settings, local Agent workflows, and recovery steps without importing unrelated account or billing claims. |
 | **Seedance prompts** | `timeline-x-seedance-prompt` | Optimize a brief or existing prompt for Seedance 2.5 in Timeline X Studio. |
+| **SEO Studio: research, write and publish website content** | `timeline-x-seo` | Research, write, optimise, translate, schedule and publish website content through Timeline X Studio's SEO Studio: keyword and competitor research, Google Search Console data, whole-site checks, internal links, JSON-LD, the publish quality gate and rank history, on the person's own Supabase-backed sites. |
 | **Skill creator** | `timeline-x-skill-creator` | Turn a completed or clearly validated Timeline X Studio editing workflow into a reusable user-owned skill package when the user explicitly asks to save or update that workflow. |
 | **Speech inserts** | `timeline-x-speech-inserts` | Turn the speech in a marked Timeline range into animated Motion Graphic inserts: read the range evidence, plan scenes that match what is said, author them as Motifs, pass each through the frame gate and stage the placement in an edit session for the user's approval. |
 | **Talking-head edits** | `timeline-x-talking-head` | Edit speech-led videos in Timeline X Studio: remove retakes and verbal clutter, tighten pauses, preserve natural delivery, add purposeful B-roll and captions, and verify the finished cut. |
@@ -228,5 +229,5 @@ adresini içerir.
 
 ---
 
-<sub>Version 0.2.1151. This repository is generated from the Timeline X Studio source on every release —
+<sub>Version 0.2.1152. This repository is generated from the Timeline X Studio source on every release —
 please open issues instead of pull requests. Licensed under the MIT License.</sub>
