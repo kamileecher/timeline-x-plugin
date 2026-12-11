@@ -47,12 +47,15 @@ renders in a real browser, or a site the person wants to look at together.
 These tools are free and exist only on the local Desktop MCP endpoint.
 
 1. `browser_open` loads a URL, a bare host or search words in the active tab
-   (new_tab for another, at most 8) and shows the panel. If it reports
-   timed_out, read the page anyway or open it again later.
+   (new_tab for another, at most 8; tab_id for a tab you opened before) and
+   shows the panel. If it reports timed_out, read the page anyway or open it
+   again later. `browser_tabs` lists the tabs, activates or closes one, and goes
+   back, forward or reloads; close the tabs you opened once you are done.
 2. `browser_read` returns the visible text in windows (continue with `offset`
    = `next_offset`), and with include_links / include_images the page's
    links and images.
-3. `browser_screenshot` shows the visible part of the page.
+3. `browser_screenshot` shows the visible part of the page (it opens the panel
+   when the page has not been drawn yet).
 4. To act on the page, call `browser_read` with include_elements: each visible
    link, button, field, list and tab gets a ref (e1, e2, …). Then
    `browser_click` a ref, `browser_type` into a field (submit to press Enter),
@@ -73,9 +76,62 @@ These tools are free and exist only on the local Desktop MCP endpoint.
    image src from include_images, a media link, or an element ref; for "all
    the pictures", scroll to the end first (pages load images as they scroll)
    and pass the content images together as urls, leaving out logos and icons. A video the
-   page streams (blob:) is not a file; use `import_online_video` with the page
-   URL instead. The person can also right-click media in the panel and choose
+   page streams (blob:) is taken through its stream (see 7); for a site that
+   `import_online_video` knows (YouTube, Instagram …) that tool is simpler. The person can also right-click media in the panel and choose
    Add to Library, and a site's own download of a media file lands there too.
+7. `browser_media` lists the pictures, videos, sounds and stream playlists
+   (.m3u8, .mpd) the page has loaded. A player that shows blob: plays a
+   stream: play it, call `browser_media`, and pass the stream's url (or the
+   player's ref) to `browser_import_media`, which saves it as one video file
+   (max_seconds caps a long or live stream).
+8. `browser_record` records the tab to a video in the Library, with your
+   pointer drawn in, for a website or app promo or a walkthrough: action
+   start, then act on the page as the video should show it (`browser_scroll`
+   glides while recording; `browser_hover` and `browser_click` move the
+   pointer; leave a pause between steps so a viewer can follow), then action
+   stop, which returns the media_id to place on the Timeline.
+9. `browser_screenshot` with full_page takes the whole page, with mobile
+   the page as a phone shows it at 1080×1920 (9:16, ready for Reels or a
+   story), and with save_to_library keeps the full-resolution picture in the
+   Library (returns media_id) for the Timeline.
+10. `browser_brand` reads a site's brand (colors, fonts with the nearest
+   bundled font, heading style, logo) and returns design_style; apply it
+   with `set_project_design_style` after reading the hash with
+   `get_project_design_style`. It imports the best picture logo unless
+   import_logo is false.
+
+11. `browser_wait_for` waits until text appears (text) or disappears
+   (text_gone), an element shows (selector) or goes (selector_gone), or the
+   page is loaded and its network quiet (idle). Use it after a click that
+   loads results and between browser_record steps instead of reading again or
+   guessing a pause; met false at timeout says which conditions held.
+
+12. `browser_extract` returns a page's data as JSON: by default its json_ld,
+   meta and microdata and its tables as rows by header; with fields (name to
+   CSS selector) and item_selector, one record per product card or result
+   row. Choose selectors from browser_read with include_elements first, and
+   check numbers before showing them as facts.
+13. `browser_dismiss` closes the cookie banner and pop-ups covering a page.
+   It declines non-essential cookies unless the person asked to accept them;
+   a banner that offers no way to decline is reported as only_accept and left
+   for the person. Run it after opening a new site and before screenshots,
+   recordings or extraction.
+14. When the person marks an area in the Browser panel, the browser_page
+   target has a region (and its text). "This", "here" or "this part" mean
+   that area: look at it with `browser_screenshot` marked true first.
+
+The person's tabs come back after a restart (an Agent's own tabs do not);
+a restored tab loads its page when it is first used, so list the tabs with
+browser_tabs before opening a page the person may already have open.
+
+When the turn carries a browser_page selection, the user is looking at that
+page in the panel: "this" means it, and its text field is what they selected.
+Answer from the selection first; read the page (with its tab_id) only when
+more is needed.
+
+Each Agent works in its own tab: without tab_id, a call acts on the tab you
+opened or took, never on a tab another Agent works in (the panel shows whose
+tab it is). Close your tabs when you are done; never close another Agent's.
 
 Never type passwords, codes or payment details: those fields are marked secret
 and refused, so hand them over. Elements marked needs_approval (buy, pay, send,
