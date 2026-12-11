@@ -1,6 +1,6 @@
 ---
 name: timeline-x-seo
-description: "Research, write, optimise, translate, schedule and publish website content through Timeline X Studio's SEO Studio: keyword and competitor research, Google Search Console data, whole-site checks, internal links, JSON-LD, the publish quality gate and rank history, on the person's own Supabase-backed sites."
+description: "Research, write, optimise, translate, schedule and publish website content through Timeline X Studio's SEO Studio: keyword and competitor research, Google Search Console data with pages losing traffic and competing pages, whole-site checks, internal links, JSON-LD with business and breadcrumb data, redirects for moved addresses, articles from videos, the publish quality gate and rank history, on the person's own Supabase-backed sites."
 ---
 
 # Timeline X Studio SEO
@@ -39,7 +39,10 @@ The fields a section can map, and how to fill them:
 - title: the page heading (H1), with the main keyword near the start.
 - slug: lowercase words joined by hyphens, in the page's language; left empty
   it is made from the title on publish. Do not change the slug of a live page
-  unless the person asks: its old URL stops working.
+  unless the person asks. When it does change, SEO Studio records the move and
+  writes it to the site's redirects table when there is one; `seo_publish_content`
+  says so under address moved, and `seo_redirects` lists every move. Without a
+  redirects table, tell the person to set up a 301 from the old address.
 - body: HTML with h2/h3 subheadings, short paragraphs, lists where they help,
   two to five internal links and images with alt text.
 - excerpt: a one or two sentence summary for lists and cards.
@@ -48,6 +51,8 @@ The fields a section can map, and how to fill them:
   the reader gets.
 - focus keyword: the one search phrase the page should rank for; it must appear
   in the title, the first paragraph, a subheading and the meta fields.
+- author: the writer's name as the site shows it (a real person, never
+  invented); it becomes the author in the structured data.
 - image: the cover image URL from `seo_upload_image`.
 - structured data: JSON-LD text from `seo_structured_data`.
 - status and updated time: the tools set these; never write them by hand.
@@ -70,6 +75,13 @@ Each kind of section has its own job:
 - Video pages: a real description of the video, its key points and a
   transcript summary when there is one.
 
+Each section also has a page type for structured data (blog post, article,
+news article, medical page, service or plain page), set in the section's column
+mapping, and the site can have business details (type such as clinic or
+dentist, name, address, phone, logo and profiles) set in its site settings. The
+structured data uses both: services name the business as provider, every page
+gets a breadcrumb trail, and the business is the publisher.
+
 ## Research
 
 1. Real performance first: `seo_search_console` (by query or page, 28 or 90
@@ -80,7 +92,13 @@ Each kind of section has its own job:
 3. Competitors and gaps: `seo_competitors`, then `seo_keyword_gap`.
 4. One page in depth: `seo_page_audit` (paid) or `seo_inspect_url` (free,
    Google's index status and canonical).
-5. The whole site: `seo_site_check` (free crawl: titles, descriptions,
+5. Pages losing traffic: `seo_content_decay` compares the last 28 or 90 days
+   with the period before. Update these first: fresher facts, a better answer
+   to the query, a clearer title.
+6. Competing pages: `seo_cannibalization` lists searches where two or more of
+   the site's pages show up. Merge them or give each page its own question;
+   never write a new page for a query an existing page already answers.
+7. The whole site: `seo_site_check` (free crawl: titles, descriptions,
    headings, canonicals, hreflang, broken links, thin pages). Read the last
    report before starting a new crawl.
 
@@ -122,13 +140,14 @@ Skip a step only when the section cannot hold it, and say which one.
 11. Meta: meta title 30–60 characters and meta description 70–160 characters,
     both with the focus keyword, both unique on the site; an excerpt of one or
     two sentences; a short slug in the page's language.
-12. Structured data: run `seo_structured_data`, which builds BlogPosting (or
-    article) data with headline, description, image, keyword, language, dates
-    and publisher, plus FAQPage from the FAQ section. Before saving, add to the
-    article node what is true and known: author (the real person or the
-    organisation), and citation with the URLs of the Sources section. For a
-    health page a MedicalWebPage type may be used; add reviewedBy only when a
-    named professional really reviewed it. Save it in the structured data field.
+12. Structured data: run `seo_structured_data`. It builds the page data in the
+    section's page type (headline, description, image, keyword, language,
+    dates), the site's business as publisher or service provider, a breadcrumb
+    trail, the author (the real writer you pass, else the item's author field,
+    else the site), every link listed under the Sources heading as a citation
+    and FAQPage data from the FAQ section. Check that the sources and FAQ counts
+    it returns match the page. Add reviewedBy only when a named professional
+    really reviewed it. Save it in the structured data field.
 13. Technical check before saving: one H1, heading order, no empty or duplicate
     headings, every image with alt text, links absolute or site-relative and
     working, no unclosed HTML, the slug unchanged on live pages.
@@ -161,6 +180,25 @@ Skip a step only when the section cannot hold it, and say which one.
   `seo_restore_revision` puts one back into the draft for review.
 - Throw a draft away: `seo_discard_draft`.
 
+## An article from a video
+
+When the person asks for an article, blog post or page from a video:
+
+1. Find the video: a clip on the timeline (`get_editor_context`,
+   `list_sequences`) or an online video (`inspect_online_video` for its title,
+   chapters and captions; `scan_online_video` for frames and captions).
+2. Read what is said: `transcribe_clip` on the clip's layer with the summary
+   detail for the text (pass names and terms as vocabulary). What is shown, when
+   it matters: `describe_clip`.
+3. Write the article from the transcript, not as the transcript: one focus
+   keyword, a clear H1, H2 sections that follow the video's main points, the
+   speaker's key statements as short quotes, and the usual FAQ, Sources and
+   meta steps above. Check facts from the video like any other source.
+4. When the site has a video section or the page should show the video, add the
+   video link in the body and mention it in the excerpt.
+5. Then the normal steps: images, internal links, `seo_structured_data`,
+   `seo_save_draft` and the gate.
+
 ## Other languages
 
 When the section has a translations table, `seo_list_translations` shows the
@@ -171,5 +209,6 @@ write a slug in that language. A new language needs a title and a body.
 ## Finishing
 
 Report what was researched, what changed and where it is (draft, scheduled or
-live, with the URL). Suggest the next one or two pages worth improving from the
-Search Console or site check data.
+live, with the URL), and any address move that still needs a redirect. Suggest
+the next one or two pages worth improving from `seo_content_decay`,
+`seo_cannibalization` or the site check.
