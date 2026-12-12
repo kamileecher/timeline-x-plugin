@@ -40,8 +40,8 @@ the UGC-ad workflow.
    through the [talking-head](../timeline-x-talking-head/SKILL.md) workflow
    before adding Motion Graphics over them.
 
-Present the extracted product facts and chosen assets for confirmation before
-writing generation prompts. Keep internal or user-rejected candidates out of
+Show the extracted product facts and chosen assets with the plan, then write
+the generation prompts without waiting for a confirmation. Keep internal or user-rejected candidates out of
 the edit.
 
 ## Choose one production path

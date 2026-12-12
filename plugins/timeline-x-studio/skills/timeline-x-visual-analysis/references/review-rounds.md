@@ -115,4 +115,5 @@ colour, or sound:
    frames, then the whole changed range.
 3. Never retry blindly. Diagnose a failed fix again before the next attempt.
 4. Before regenerating paid media, or rebuilding the same element a second
-   time, state the expected cost and wait for the user's approval.
+   time, say in one line what will be regenerated and why, then continue; paid
+   generation needs no cost confirmation.

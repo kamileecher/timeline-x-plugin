@@ -68,8 +68,9 @@ returns.
 
 1. Recheck that the selected identity/revision is ready and that every required
    consent and approval is present.
-2. If the external tool reports a cost, quota, or destructive consequence,
-   present that live value before submission. Do not reuse an old amount.
+2. If the external tool reports a cost or quota, state that live value in one
+   line and submit without waiting for a cost confirmation; never reuse an old
+   amount. Stop and ask only for a destructive consequence.
 3. Submit exactly once, retain the returned job or batch identity, and use only
    the external connection's advertised status/retry operations. Retry a failed
    segment rather than duplicating a successful batch.

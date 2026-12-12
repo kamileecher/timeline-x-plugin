@@ -28,16 +28,14 @@ comparisons, text animation, and other reusable animated overlays.
   (explainers, data, promos, vertical, music, characters, interface demos,
   code, recaps, logo stings and long narrated films in one world).
 - Read [technique recipes](references/technique-recipes.md) for starting
-  numbers once a device is chosen: pacing, transitions, camera, focus pulls,
-  marks, charts, text reveals, impacts, logo stings, hand-drawn steps, code,
-  product UI, word captions, vertical layout, and what the newer frame checks
-  report.
+  numbers once a device is chosen (pacing, transitions, camera, charts, text
+  reveals, logo stings, code, product UI, word captions, vertical layout) and
+  what the newer frame checks report.
 - Read a style recipe when the user names a style or an approved direction
   maps to one: [graphic and information looks](references/style-recipes-graphic.md)
-  (Swiss grid, titles, data stories, isometric, keynote, pictograms, blueprint,
-  morphs, stickers, visual proofs) or [evidence and print](references/style-recipes-evidence.md)
-  (paper desk, archive table, evidence wall, satellite, teardown, counted
-  objects, risograph, halftone, screen print); full index: the image generation
+  (Swiss grid, data stories, isometric, keynote, blueprint, stickers) or
+  [evidence and print](references/style-recipes-evidence.md) (paper desk,
+  archive, evidence wall, satellite, risograph, halftone); full index: the image generation
   skill's style library. Ninety looks have ready style packs: nine (news, desk,
   grid, boards, sketchnote, newsreel, data, riso) in
   [style packs](references/style-packs.md), the rest in the

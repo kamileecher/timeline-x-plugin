@@ -158,55 +158,15 @@ URL and the date read, and save them in a Context Studio note titled
 say it is unverified.
 
 Common flows, one line each — parameters and caveats live in the tool
-descriptions:
+descriptions. For research, looping a clip, captions, motion presets, listening
+to sound, transcript cuts, rough cuts, B-roll review, track organization,
+color match, proxies, media metadata, project search and relink, EDL/OTIO/
+FCPXML interchange, trim and gap edits, project lifecycle, look packs and
+platform outputs, export, app settings and workspace panels, read
+[common flows](references/common-flows.md) before the first call.
 
 - Any cut, trim, tighten or delete: [surgical edits](references/surgical-editing.md).
 - Several agents on one timeline, or one track shared by time range: [multi-agent timeline](references/multi-agent-timeline.md).
-- Research before a social post or a script: `web_search` the topic and the
-  person's niche (recent results first for news or trends), `web_scrape` the
-  public pages the person names, and return hooks, angles, common hashtags
-  and the source links. Pages behind a login (most Instagram and TikTok
-  profiles) cannot be scraped; on the local Desktop, open them with
-  `browser_open` in the built-in Browser panel, ask the person to sign in
-  there if needed, then `browser_read` them. Otherwise say so and use search
-  results instead.
-  Product or brand sites: `web_map` to find the page, `web_scrape` for facts
-  and branding; see the web-browser skill.
-- Make a short clip last longer: `loop_layer` with the Timeline time where it
-  should end. It leaves one compound clip of repeats; do not duplicate the
-  clip by hand. A source whose last frame does not match its first jumps at
-  every repeat in the default mode. `mode: "crossfade"` dissolves each repeat
-  into the next (moving subjects ghost for that moment); `mode: "ping-pong"`
-  plays every second repeat backwards, which suits smoke, water or fire and
-  looks wrong for walking or anything with a direction. For a loop with no
-  trace, `generate_seamless_loop` on the clip: it generates a new source from
-  the clip's first frame that ends on that frame (a paid generation; say so
-  first), puts it in the clip's place and repeats it to the end time you give.
-  Describe the motion in its prompt; the model must accept a first and a last
-  frame.
-- Captions: `transcribe_clip` → inspect the returned SRT → `apply_subtitles`
-  (also `/auto-caption`) → `list_caption_templates` →
-  `apply_caption_template`. Use `update_caption` for one cue's text, timing and
-  style in one undo step, or `restyle_captions` for precise corpus/track/cue
-  typography and safe 3×3 placement. Re-read `project://tracks` after styling
-  and verify the caption position and wrap width against the composition.
-- Motion: `list_motion_presets` → `apply_motion_preset` on a visual layer
-  (VideoClip, ImageOverlay, Text, Motif). Typewriter, karaoke, and kinetic
-  (per-word slam) live on the text-fx Motif, not this catalog. Transcript
-  cues use `apply_caption_template` kinetic-slam: that writes `intro Kinetic`
-  and the renderer pops each word on its own slam window. For a standalone
-  overlay title, `add_motif` text-fx with effect kinetic.
-- Understanding sound before cutting: `listen_to_audio` transcribes a layer
-  or Library item with local Whisper by default and returns timestamped
-  speech moments; answer from them. Whisper hears words only: pass engine
-  gemini (sends audio to Gemini) only when the user asks about music, laughs
-  or effects. Cut on `transcribe_clip` word spans.
-- Text-based picture/sound cutting: `transcribe_clip` → choose word ids and
-  timeline-absolute spans → `preview_transcript_cut` →
-  `apply_transcript_cut`. Copy the returned revision and expected-layer guard;
-  keep the default linked-A/V ripple unless the user explicitly wants every
-  unlocked track and marker rippled. One apply call may carry multiple disjoint
-  ranges and records one undo step. Re-read `project://tracks` after applying.
 - Voiceover and newly generated music: follow the
   [voiceover](../timeline-x-voiceover/SKILL.md) and
   [music](../timeline-x-music/SKILL.md) workflows for saved Audio and Music
@@ -225,71 +185,6 @@ descriptions:
   `normalize_audio_peak`; do not describe its sample-peak/RMS result as true
   peak or LUFS. Read `composition://meter` for the live master level and use
   export loudness normalization for the delivery target.
-- Rough cut: `analyze_clip` or `auto_split_by_shot`, then trim and delete
-  segments.
-- Cut/B-roll review: `inspect_visible_shots` is the bounded fast contact-sheet
-  check; `inspect_timeline_frames` is the exhaustive frame-grid check.
-  `find_similar_shots` ranks only visual signals (luma/motion/sharpness/event
-  flags) among placed VideoClip shots, not semantic identity. Combine it with
-  `describe_clip` for meaning and `search_stock` when the project has no fitting
-  source. Stage B-roll placement in `begin_edit_session`, review it, ask for
-  approval, then apply and run `verify_edit_result`.
-- Timeline organization: use `update_track_flags` for the same enable/lock
-  controls as the track header, `move_layers_to_new_track` for an atomic lane
-  extraction, and `separate_audio_to_new_track` for a single audio clip. Use
-  `add_text_layer` for a plain editable title; use `add_motif` when the title is
-  a designed Motion Graphic.
-- Color match and look review: call `get_color_grade` on the reference and
-  target before writing, then stage `apply_color_grade`. Use merge for normal
-  adjustments; it preserves effect identity and refuses duplicate or animated
-  authored components. Use replace only when the user intends to discard that
-  existing grade, and reset only when they intend to remove it. Omit the target
-  list only for a deliberate project-wide grade. For per-clip partial
-  acceptance, stage one grade operation per clip in the same edit session so
-  the review card can accept or reject each independently. The returned
-  processing space is display-gamma; never describe temperature/tint as a
-  scene-linear white-balance measurement.
-- Proxy diagnosis: call `get_proxy_status` before changing anything. Use
-  `set_proxy_preference` only for preview intent; it never changes export
-  routing and is intentionally outside undo/review. If status reports a missing
-  derivative, call `generate_proxy` with quick for smooth preview, full for an
-  export master/recovery, or both when both are actually needed. Generation is
-  asynchronous I/O: wait for the returned job-complete event kind, re-read
-  status, and never claim readiness from a queued response alone. A bypass
-  route already uses its original and needs no proxy.
-- Media organization and review: use `query_media` as a live smart bin for
-  used/unused sources, search, tags, rating and status; use `get_metadata` when
-  you need the technical evidence and editorial fields for specific media,
-  layers or markers. Write only through `update_metadata`. Prefer merge for
-  normal tagging, replace only when the user wants the rest cleared, and clear
-  only for an explicit reset. Technical codec/path/duration/hash/proxy facts are
-  intentionally read-only. For target-level review and partial acceptance,
-  stage one `update_metadata` operation per target in an edit session; a single
-  heterogeneous batch is atomic and therefore accepted or rejected together.
-- Project search, reveal, and recovery: use `find_project_items` for exact
-  Media/Track/Layer/Effect/Transition/Marker ids, then
-  `reveal_project_items` to open/scroll/select them without mouse coordinates.
-  For missing files, run `check_project_health`, preview `auto_relink_media`,
-  show every exact match and ambiguity, and ask for approval before applying.
-  Use `relink_media` for one user-selected candidate. Relink only accepts exact
-  BLAKE3 content identity; never guess from a filename, and do not put this
-  technical writeback in an editorial edit session.
-- Timeline interchange: choose CMX only for a one-track cut list; use OTIO for
-  the richest general handoff and FCPXML for FCPXML-based editors. Read every export
-  warning and send `allow_lossy=true` only after the user accepts the named
-  omission or rate conform. Import is always preview-first:
-  `preview_edl_import`, `preview_otio_import`, or `preview_fcpxml_import`, then
-  inspect tracks, source/timeline ranges, speed, markers, transitions,
-  destination mapping and warnings before staging the matching import. OTIO and
-  FCPXML previews can return the needs-relink state without failing: copy each
-  returned reference key into the media map, choose the correct Library media
-  UUID from its evidence/candidates, and preview again until ready; never guess
-  a relink. Use the track map only to conform onto known unlocked lanes, otherwise
-  let import create named tracks. Stage the ready import so its multi-track
-  ghost diff and receipt can be reviewed; use `dry_run` for batch rehearsal.
-  For CMX, keep `record_origin=first_event` for conventional 01-hour record time
-  unless absolute time was explicitly requested. CMX drop-frame remains a hard
-  refusal; OTIO/FCPXML rate conversion is a disclosed lossy conform.
 - Review and version loop, on every request that edits a video: call
   `list_review_comments` first. When the user gives timed feedback in chat
   ("at 0:12 the title is too small"), record each point with
@@ -304,22 +199,6 @@ descriptions:
   clip) when the user asks what changed,
   `compare_versions` to show two versions side by side, and
   `restore_version` to bring an earlier one back.
-- Professional trim and gap review: use `find_gaps` and `match_frame` to
-  inspect before writing. Direct single edits use `ripple_trim_layer`,
-  `roll_edit`, `slip_layer`, `slide_layer`, `close_gap`, or
-  `close_all_gaps`. For an AI-designed multi-step change, call
-  `begin_edit_session`, give its edit-session id to every mutation, then
-  `review_edit_session` and `apply_edit_session`; the review card supplies
-  per-operation selection, summary, receipt and timeline ghost diff. Prefer
-  lane ripple. Use all-unlocked scope only when the user explicitly wants the
-  whole sequence and its markers to move. Roll/slide refuse grouped clips by
-  default; stage the linked picture and sound edits together instead of
-  silently breaking sync.
-- Project lifecycle: `list_recent_projects` → `open_project`, or
-  `list_project_templates` → `create_project`. Use `apply_project_template`
-  only when the user wants to change the current project's canvas; on an empty
-  timeline it also adds a Music track. Use `save_project` when they explicitly
-  request an immediate save.
 - Project canvas and framing: `list_canvas_presets` → `set_project_canvas` →
   `fit_canvas_view` → `get_project_canvas`. Prefer a shared preset when it
   matches the requested platform; otherwise send the exact even dimensions.
@@ -354,44 +233,23 @@ descriptions:
   `add_video_layer`, `add_audio_layer`, `set_clip_role`, `set_shot_treatment`, and `search_stock`
   only on the scene that named that overlay. Re-read `project://scene-plan`
   after writing it. This plan does not create markers. If a full-film
-  FilmManifest exists or is being created, follow its approval workflow instead;
+  FilmManifest exists or is being created, follow its gate workflow instead;
   only storyboard approval may derive the scene plan, so do not call
   `set_scene_plan` separately.
-- Film look and platform delivery: `list_look_packs` → `apply_look_pack` to
-  restyle captions and grade picture; its picture stage uses the same atomic
-  grade mutation as direct Agent edits. `list_platform_outputs` →
-  `apply_platform_output` to reframe the same cut for YouTube 16:9 or 4K,
-  Reels/Douyin 9:16, Xiaohongshu 3:4, or square 1:1 and set the named export.
-  Named cuts: `list_transition_presets` then
-  `add_transition`. Stock B-roll: `search_stock`, download locally,
-  `import_media`.
-- Export: `get_export_settings` and `list_export_presets` → optional
-  `set_export_settings` → `export_project`. Use `export_delivery_batch` for
-  several named deliveries; presets retain the current project canvas/aspect,
-  so reframe a separate platform output before claiming another ratio. Prefer
-  automatic versioning when a destination may already exist; overwrite only
-  when the user explicitly asks. Finish with `inspect_export_file` for
-  codec/dimensions/FPS/audio and `audit_export_content` for decoded black,
-  freeze, silence, clipping-risk, and contact-sheet evidence. Content findings
-  can be intentional and require review; decode failures are blockers.
-- App preferences: `get_app_settings` → `update_app_settings`. Change only the
-  requested keys; omitted keys are preserved.
-- Workspace panels: `get_workspace_layout` → `configure_workspace`. Use
-  `activate_workspace_profile` to restore a named profile before applying
-  smaller live panel changes.
 
 ## Generated media
 
 - Enter this workflow only when the user explicitly asked to create or place
   generated media, or approved a Production Brief. A selected generation model
   or skill is a preference, not generation authorization.
-- Treat an authorized full-film production as a versioned FilmManifest workflow
-  and always image-first. Approve the screenplay explicitly, inventory the
-  Library against its visual bible and production shots, then create and verify
-  missing recurring concepts followed by chronological first/last/keyframe
-  anchors. Write every real Library Image media id into the manifest, obtain
-  explicit visual-bible and storyboard approvals, and require
-  `ready_for_video=true` before calling Scene Manager. If any image is missing
+- Treat an authorized full-film production as a versioned FilmManifest workflow.
+  Approve each gate yourself with `approve_film_manifest` as soon as it
+  validates (no user approval or cost confirmation). Inventory the Library
+  against its visual bible and production shots, then create and verify
+  missing recurring concepts and the anchors the shot mode needs: first/last
+  frames only for frame-driven modes, none for reference-video or 3D Studio
+  motion-reference shots. Write every real Library media id into the manifest
+  and require `ready_for_video=true` before Scene Manager. If any image is missing
   or generation is unavailable, stop with the exact manifest issue paths; a
   FilmManifest-backed queue has no text-only fallback and must not be replaced
   by a separate `set_scene_plan`.

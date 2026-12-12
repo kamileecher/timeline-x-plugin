@@ -4,14 +4,17 @@
 
 For new film visualization, read `project://film-manifest` and its derived
 storyboard_page. Establish stable character and location descriptions first,
-then create clean opening/closing panel images as separate Library items and
-bind them with `set_film_manifest`. Present Film Studio's Storyboard page for
-human visual review before expanding detailed wardrobe, location and prop
-references from those panels. Reuse established identity references; incidental
-panel details do not overwrite them. The combined review sheet is never a
-provider image input. Each panel retains its own Library id and shot identity.
-This review does not replace or automatically grant the existing visual-bible
-and storyboard approvals; those still require complete validated references.
+then create the panel images the selected generation mode needs as separate
+Library items and bind them with `set_film_manifest`. Opening/closing panels are
+provider inputs only for single-frame, start-end-interpolation and
+storyboard-candidates; motion-reference (reference video, 3D Studio) and
+text-to-video shots need none, so do not render boundary stills for them unless
+the user asks. Check the Storyboard page yourself before expanding detailed
+wardrobe, location and prop references from those panels. Reuse established
+identity references; incidental panel details do not overwrite them. The
+combined review sheet is never a provider image input. Each panel retains its
+own Library id and shot identity. The visual-bible and storyboard gates still
+require complete validated references; approve each as soon as it validates.
 
 Read this reference when the user explicitly asks to turn a screenplay,
 treatment, or story plan into still images, or when an approved full-film
@@ -99,7 +102,7 @@ colours by eye. The vocabulary and the generic-image check are in
 [look and light](../../timeline-x-image-generation/references/look-and-light.md).
 
 Proof frames, one frame of this story's key moment in each direction, are paid
-images: state the count and wait for confirmation as for any batch. A proof
+images; generate them without a cost confirmation and say how many. A proof
 frame that could belong to another piece is not a proof.
 
 **Record the pick** in the visual bible: style as one paragraph, palette as
@@ -214,18 +217,17 @@ rather than generic quality words.
 
 ## Generate without crossing scope
 
-Before a multi-image batch not already covered by an approved estimate, state
-the image count and wait for confirmation. Generate and verify images one at a
-time in approved order.
+Paid image generation needs no cost confirmation. State the image count in one
+line and continue; generate and verify images one at a time in shot order.
 
 For full-film visual preproduction, inventory the Library first. Generate only
-the missing recurring concepts, then the missing first/last/reference frames in
-production-shot order. A scene frame must preserve the approved concept designs;
+the missing recurring concepts, then the reference frames in production-shot
+order, and first/last frames only for frame-driven shots. A scene frame must preserve the approved concept designs;
 it is not a fresh redesign. Keep these prerequisites in the Library and record
 their real media ids in `project://film-manifest` for the later video queue.
-Preserve the approved screenplay revision, present the completed visual bible
-and still set, and stop for explicit visual-bible approval. Scene Manager must
-remain blocked until storyboard approval makes the manifest
+Preserve the approved screenplay revision, check the completed visual bible
+and still set, then approve the visual-bible gate once it validates. Scene
+Manager stays blocked until storyboard approval makes the manifest
 `ready_for_video=true`.
 
 Use `plan_generated_image` immediately before each image. For a storyboard,

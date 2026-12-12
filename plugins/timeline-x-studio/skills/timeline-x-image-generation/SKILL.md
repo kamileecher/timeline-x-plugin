@@ -26,12 +26,14 @@ or Timeline placement. Preserve the approved screenplay and distinguish:
 - storyboards for chronological shot clarity and edit logic;
 - polished scene stills for selected dramatic beats;
 - concept images for recurring character, wardrobe, prop, and location design;
-- first/last frames as still endpoints for a later, separately authorized video.
+- first/last frames as still endpoints for a later, separately authorized
+  video; only frame-driven modes need them, never reference-video or 3D Studio
+  motion-reference shots.
 
 An approved full-film Production Brief may also authorize prerequisite stills
 included in its estimate. In that production mode, first inventory the Library,
 generate only the missing recurring character/location/prop/style concepts,
-then generate the missing chronological shot anchors. Keep them in the Library,
+then generate the missing chronological shot anchors the selected mode needs. Keep them in the Library,
 verify each result and its media id, then write those ids into the current
 `project://film-manifest` with `set_film_manifest`. Preserve the approved
 screenplay while doing so. Present the completed visual bible and still set,
@@ -55,7 +57,7 @@ If timing is unavailable, transcribe the existing speech before assigning slots.
 For a multi-scene sequence without a FilmManifest, persist those slots through
 `set_scene_plan` before production so final delivery can be checked against
 them. With a FilmManifest, use its approved scene-plan projection and preserve
-the existing human approval gates. Speech belongs to the voiceover/narration
+its gates, which you approve as each validates. Speech belongs to the voiceover/narration
 audio role; do not classify it as music or guess a role from its track name.
 Preserve the current canvas, unrelated content and audio settings. Use separate
 full-frame images without panels, timecodes or generated captions unless those
@@ -133,11 +135,11 @@ Timeline slot or an in-place layer revision use the plan → generate pair below
 - Read `image_studio_status` first: it lists models with a personal credential
   and whether an automatic reviewer is configured. `image_studio_estimate` says,
   without sending anything, whether a request can be priced and stays within the
-  person's cost limit. Amounts appear only to the person in the approval dialog.
-- `image_studio_generate` and `image_studio_restart` open a native approval
-  dialog with the price. The call waits for the person; `{started:false}` means
-  they declined, so do not retry unprompted. Never describe a run as started or
-  paid before the result says so.
+  person's cost limit. Amounts are never returned.
+- `image_studio_generate` and `image_studio_restart` price the run again and
+  start it at once, with no approval dialog. `{started:false}` means it was
+  refused (above the cost limit or not priceable) and nothing was sent; do not
+  retry it unchanged. Never describe a run as started before the result says so.
 - Follow the run with `image_studio_wait` (at most 55 seconds per call) or
   `image_studio_get_job`. Variants with `needs_person_review` wait for the person
   in Image Studio → Review; there is no tool to approve them for the person.

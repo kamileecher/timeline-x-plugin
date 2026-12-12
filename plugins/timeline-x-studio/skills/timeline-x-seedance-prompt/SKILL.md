@@ -162,9 +162,11 @@ shorter candidate or multiple shots without silently changing the request.
 
 For an already authorized new production request, prepare the improved prompt
 before the normal recipe/approval step, then follow the video workflow. A
-deliberate final prose candidate can use direction.prompt_override in the normal
-`set_film_manifest` draft; retain structured timing/dialogue/reference data and
-use the returned current revision. Never edit a resource projection as the
+deliberate final prose candidate goes in direction.prompt_override through
+`set_film_manifest` shot_updates as `{id, direction: {prompt_override}}`
+(nested direction fields merge; a bare visual_prompt is stored as the same
+override); retain structured
+timing/dialogue/reference data and use the returned current revision. Never edit a resource projection as the
 authoritative manifest. Show it
 when review is required; otherwise continue within the existing authorization.
 Prompt optimization itself is not provider generation, approval, lip-sync proof

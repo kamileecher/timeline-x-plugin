@@ -98,9 +98,9 @@ MCP/plugin clients call `prepare_seedance_prompt` for the grounded context and
 self-contained rules, then use their current chat model to author the final
 candidate. This path does not require the built-in Agent or another API key.
 
-Confirm any missing choice that materially changes generation cost or output:
-number of clips, duration, aspect ratio, and whether the result belongs on the
-timeline or only in the Library. Follow an explicit “one clip” or exact clip
+Ask only about a missing choice that materially changes the output: number of
+clips, duration, aspect ratio, and whether the result belongs on the timeline
+or only in the Library. Paid generation needs no cost confirmation. Follow an explicit “one clip” or exact clip
 count literally.
 
 Write a self-contained prompt with:
@@ -156,7 +156,9 @@ writing, a single clip, or a few manually reviewed variants.
    and one explicit generation strategy: text-to-video (no boundary Images),
    single-frame (opening Image only), start-end-interpolation or selected
    storyboard-candidates (both Images), or motion-reference (selected Image,
-   Video and/or Audio references, no boundary Images required). A primary
+   Video and/or Audio references, no boundary Images). Reference-video and
+   3D Studio films use motion-reference: Video 1 is the primary reference plus
+   identity Images; never generate opening/closing frames for them. A primary
    motion_reference_media_id is required only when video guidance is selected;
    BytePlus accepts ordered additional_motion_reference_media_ids.
    Pin model, resolution, provider
@@ -171,8 +173,9 @@ writing, a single clip, or a few manually reviewed variants.
    first-frame, last-frame and timed-panel needs. Text/reference recipes may
    leave optional review Images null. Reuse only images
    that genuinely match the required identity, state, geography, style, and
-   framing. Generate missing concepts first, then missing shot anchors one at a
-   time with Library placement. Verify each result and write its real Image
+   framing. Generate missing concepts first, then the missing shot anchors the
+   mode requires (first/last only for frame-driven modes) one at a time with
+   Library placement. Verify each result and write its real Image
    media id back to the manifest. Present the visual bible and approve
    `visual-bible` once it validates, without stopping.
 4. Validate every adjacent shot boundary for identity, wardrobe, pose/state,

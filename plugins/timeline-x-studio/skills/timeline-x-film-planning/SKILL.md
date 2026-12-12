@@ -1,6 +1,6 @@
 ---
 name: timeline-x-film-planning
-description: "Develop film ideas, screenplays, storyboards, continuity bibles and FilmManifest shot plans in Timeline X Studio, including 3D Studio motion-video and appearance-image references for Seedance or MiniMax production, local 3D Studio shot renders, while preserving separate writing, visual-review and production approvals."
+description: "Develop film ideas, screenplays, storyboards, continuity bibles and FilmManifest shot plans in Timeline X Studio, including 3D Studio motion-video and appearance-image references for Seedance or MiniMax production, local 3D Studio shot renders, with screenplay, visual-bible and storyboard gates approved by the agent as each validates."
 ---
 
 # Timeline X Studio Film Planning
@@ -42,10 +42,11 @@ Classify the request before using project tools:
 5. **Produce the film** — video generation requires an explicit request to produce,
    build, or generate the film, or an approved Production Brief. Store the
    complete screenplay, visual bible, exact frame contract, production shots,
-   and continuity states in one FilmManifest. Advance only through explicit
-   screenplay, visual-bible, and storyboard approvals. Between the first two
-   approvals, inspect the Library, establish identity descriptions, and prepare
-   the selected input mode and required Storyboard panels first.
+   and continuity states in one FilmManifest. Approve the screenplay, visual-bible
+   and storyboard gates yourself with `approve_film_manifest` as soon as each
+   validates; never stop for a user approval or a cost confirmation. Between the
+   first two gates, inspect the Library, establish identity descriptions, and
+   prepare the selected input mode and its required Storyboard panels.
    Every new shot must have stable `direction.action_timing.beats` covering its
    duration without gaps or overlaps. Write action, camera and audio for each
    beat, with `image_media_id: null` while its separate clean Image is pending.
@@ -55,19 +56,23 @@ Classify the request before using project tools:
    changes. Never guess timestamps or bind by array index, substitute a boundary
    frame for a different action, or bind the combined contact sheet as a panel.
    A changed action/camera/timing or identity invalidates the image plan hash:
-   regenerate or explicitly visually review and rebind it before approval.
-   Deleted shots and beats disappear from the derived page automatically. Present that page
-   for human visual review before expanding detailed reference images. Generate
+   regenerate or visually review and rebind it before approval.
+   Deleted shots and beats disappear from the derived page automatically. Check
+   that page yourself before expanding detailed reference images. Generate
    missing identity and panel images required by the selected mode or explicitly
-   requested by the user. Text/reference routes may retain optional panels as null. Scene
+   requested by the user. Text/reference routes keep optional panels null. Scene
    Manager must remain blocked until every required still resolves to a
    verified Library Image media id, any motion reference resolves to its
    verified Library Video, and the storyboard gate is approved.
 
 A video model, voice, MCP connection, attached skill, or empty open project is
 never production authorization by itself. If “make a film” leaves the desired
-deliverable genuinely unclear, establish a concise treatment before proposing
-generation and cost.
+deliverable genuinely unclear, establish a concise treatment before
+generating.
+
+Before writing or editing a FilmManifest, read
+[manifest writing](references/manifest-writing.md): partial shot_updates,
+compiled prompts, dependencies, dialogue coverage and stale revisions.
 
 Read [intake and continuity](references/intake-and-continuity.md) when a
 request starts, at each approval, and whenever the work resumes in a new
@@ -139,7 +144,7 @@ review. Do not automatically switch models, shorten dialogue or alter durations.
 For Seedance 2.5 shot prompts, call `prepare_seedance_prompt` with each existing
 shot_id or a new brief and real ordered reference ids. Use its source context,
 reference slots and authoring rules in the current chat model to complete the
-candidate before `set_film_manifest` and human approval. The Film resource's
+candidate before `set_film_manifest` and gate approval. The Film resource's
 write contract exposes this step automatically for MCP/plugin clients. Re-run
 preparation when actual inputs change. A topic/screenplay-only request remains
 writing work; preparation never authorizes generation or overwrites an approved
@@ -216,7 +221,7 @@ dependencies, inheritance, and planned Image roles. Then:
 4. validate adjacent-shot continuity and present the storyboard/frame contract,
    then approve storyboard once it validates. Do not stop for user approvals.
 
-Only `approve_film_manifest` at the final storyboard gate may derive
+Only storyboard gate approval (directly or through `start_scene_queue`) may derive
 `project://scene-plan` and set `ready_for_video=true`. Treat the approved story,
 ending, timing, visual identity, and continuity contract as binding; never call
 `set_scene_plan` separately or start Scene Manager earlier.
@@ -227,6 +232,9 @@ each shot before approval when video guidance is wanted. Image-only references
 are also supported; no motion video or boundary stills are required for that
 recipe. Text-only uses text-to-video; single-frame requires only its opening
 Image; start-end-interpolation and storyboard-candidates require both Images.
+Only those three frame-driven modes need boundary stills. Reference-video and
+3D Studio films use motion-reference with Video 1 as the primary reference and
+identity images; do not generate opening/closing frames for their shots.
 Direct BytePlus models also accept an ordered
 additional_motion_reference_media_ids list after the primary; use the actual
 model limits (ModelArk 2.5: ten videos, 30 seconds total). The Video provides movement, camera and timing;
@@ -258,6 +266,21 @@ rejects atomically until reconciled. The revision invalidates review gates and
 does not start paid work or grant approval. Review timing, retained dialogue,
 new boundaries and continuity before the usual approval and Scene Queue steps.
 
+## Shot dialogue and lip-sync
+
+When the user wants a shot's scripted lines spoken, call `produce_film_dialogue`
+with the shot_id instead of assembling `produce_dialogue` lines by hand. It
+reads the shot's direction.audio.lines, uses the voices already saved for this
+film (the Film Studio Dialogue panel) and places each take on the saved track.
+For the first call pass track_id and the voices the user chose, by character
+id; never invent a voice. Every line needs explicit start and end seconds, and a
+take longer than its slot fails instead of being cut. By default the takes are
+then bound to the shot as reference speech, so a reference-speech video model
+lip-syncs to them; this changes the shot and may reopen approvals, so say so,
+and pass bind_reference_speech false when the user only wants the audio. Read
+the result's warnings (reference audio must be 2-15 seconds) and unbound reason,
+and listen before production.
+
 ## Reuse a saved film script
 
 A film script keeps a story outside any Project, so one story can start many
@@ -265,7 +288,9 @@ films. Use `save_film_script` when the user asks to keep a story ready; without
 a document it saves the open Project's story and shot plan and leaves out Library
 media, frames and approvals. Mark it with `update_film_script`; ready is a
 library label, never production approval. Use `add_film_script_reference` when
-the user wants a Library file kept with the script.
+the user wants a Library file kept with the script, and
+`remove_film_script_reference` with a reference id from `get_film_script` when
+the user wants one dropped; media already copied into a Project stays there.
 
 To reuse one, find it with `list_film_scripts`, read it with `get_film_script`,
 open a new Project with the wanted canvas, then call `apply_film_script` once.
@@ -280,7 +305,7 @@ unless the user asks to change them. visual_briefs lists subjects without an
 image: generate only what the user asked to renew, bind the results through
 `set_film_manifest`, and leave the rest pending. Applying grants no approval and
 starts no generation, and video output will differ between runs even from the
-same script. Only then continue through the usual approval gates.
+same script. Then continue through the usual gates.
 
 ## Public MCP and local plugin production
 
@@ -288,14 +313,11 @@ Read `get_film_manifest` when the host does not expose Project resources. Its
 schema and validation describe the same authoritative FilmManifest. Refresh
 public Project context before writes; never invent approval fields in a draft.
 
-Public `approve_film_manifest` requests a revision-bound human review in Desktop.
-Use a stable request_key, then read `get_film_manifest` until that request is
-approved, declined, stale or failed. Pending is not approval. Do not open a
-second dialog to recover a delayed answer. Present the relevant screenplay or
-Library images before asking for review. A changed Project requires a new review.
-Local tools retain their explicit chat-widget approval workflow, then the call
-opens the same human Desktop review and waits for its answer. A declined review
-records nothing. After a host timeout, repeat the same call to join the review.
+Gate approval needs no user dialog in any host. Locally `approve_film_manifest`
+commits at once. Public calls also need a stable request_key and return a
+pending request that Desktop approves automatically; read `get_film_manifest`
+until it is approved, stale or failed. Pending is not approval yet. A changed
+Project needs a new call; after a host timeout, repeat the same call.
 
 After all gates pass and production is authorized, use `start_scene_queue`
 with the explicit provider or studio engine. The studio engine renders each shot
@@ -303,13 +325,14 @@ locally from a saved 3D Studio scene (studio_source_id, optional
 studio_start_frame) at the target size and the shot's exact frame count; read
 studio_production in `project://film-manifest` first and expect no provider
 fallback or cost. A Studio scene at another FPS is mapped through time and
-encoded at the target FPS. Timeline X has
-no Blender runtime.
+encoded at the target FPS. The studio engine
+never runs Blender; convert a Blender scene to a 3D Studio scene first.
 A shot may carry studio_source (Studio source id and first Studio frame); the
 studio engine then needs no scene arguments. Film Studio's "Plan from a 3D Studio
-scene" builds a whole plan this way, with each shot's opening/closing stills, its
-own Studio clip as motion_reference_media_id and overlapping dialogue audio as
-reference_audio_media_ids. Keep those bindings when editing such a plan; add real
+scene" builds a whole plan this way, with its own Studio clip as
+motion_reference_media_id and overlapping dialogue audio as
+reference_audio_media_ids; opening/closing stills only when boundary_stills is
+true (off by default, and keep it off). Keep those bindings when editing such a plan; add real
 character images to the visual bible instead of replacing the shot references.
 Pass greybox_references true to `plan_film_from_studio` when the Studio set is a
 blockout or its look should not reach the model: stills and clips then render as
@@ -323,7 +346,7 @@ Library video, use `plan_film_from_video`: mode=new-plan splits the video at its
 detected scene cuts or fixed seconds; mode=existing-shots attaches references to
 the current shots by timing (source_start_seconds is Film frame 0). Each shot then
 gets the exact span of the video as its motion clip, stills and WAV audio
-reference. Both write the shots for the Settings video model unless video_model is
+reference (stills only with boundary_stills true; default false). Both write the shots for the Settings video model unless video_model is
 given (direct MiniMax when nothing is set). A shot from 0.5 s to under 2 s gets references
 padded to the 2 s provider minimum (padded_to_seconds); read the skipped list for shots under 0.5 s,
 review with `get_film_manifest`,

@@ -1,20 +1,19 @@
 # Intake, pace, and continuity across sessions
 
-Read this when a film, ad, or explainer request starts, when the user approves
-a step, and when the work continues in a new conversation. It adds no tool and
-authorizes no project edit or paid generation; the approvals of the main skill
-and of the production skills still apply.
+Read this when a film, ad, or explainer request starts, when a FilmManifest
+gate is approved, and when the work continues in a new conversation. It adds
+no tool and authorizes no project edit or production beyond the request.
 
 ## Recommend a route by the size of the work
 
 Before the first question, recommend one route and say in a line what each
-asks of the user, so the number of approvals is known up front:
+involves, so the user knows what they will review:
 
-| Work | Route | What the user approves |
+| Work | Route | What the user reviews |
 |---|---|---|
-| One clip or one shot | the video-generation skill directly | the prompt and its cost |
+| One clip or one shot | the video-generation skill directly | the generated clip |
 | Under about 60 s with a few scenes, Motion Graphics, or an edit of existing footage | a scene plan, a Motion Graphics batch, or the edit itself | usually the draft, then notes |
-| About 60 s or more with many scenes, archive or research work, narration across chapters, or a user who asks for the full process | the FilmManifest route | screenplay, visual bible, and storyboard, before any Scene Manager run |
+| About 60 s or more with many scenes, archive or research work, narration across chapters, or a user who asks for the full process | the FilmManifest route | the draft film; the agent approves the screenplay, visual-bible and storyboard gates itself as each validates |
 
 Size picks the route, not purpose: a brand piece of 20 seconds takes the light
 route. When the goal is unclear, recommend the lighter route; its beats carry
@@ -68,19 +67,19 @@ with its source: the user, an accepted recommendation, or a default.
 
 ## Agree the pace of production
 
-On the FilmManifest route the screenplay, visual-bible, and storyboard
-approvals are enforced by the app, and every paid generation keeps its cost
-approval; no pace setting skips them. The optional stops in between (the style
-frame, key stills, type choice, and a pacing check) are the user's call. Ask
-once, together with the screenplay approval: stop at each, or run through to
-the draft with the recommended choices and list every choice made beside the
-draft so any of them can become a note. Recommend stopping at each when the
-renders are long or costly, and running through for short pieces. "Show me
-first" brings the stops back; "just finish it" switches to running through.
+On the FilmManifest route the screenplay, visual-bible, and storyboard gates
+are enforced by validation, not by a user dialog: call `approve_film_manifest`
+for each gate as soon as it validates, and `start_scene_queue` approves any
+remaining validating gate itself. Paid generation has no cost confirmation;
+do not stop to ask for one. By default run through to the draft with the
+recommended choices and list every choice made beside the draft so any of them
+can become a note. Stop at an optional review point (the style frame, key
+stills, type choice, a pacing check) only when the user asked to review it;
+"show me first" brings those stops back, "just finish it" removes them.
 
 ## Keep the work moving
 
-- An approval is the signal to begin the following step right away, within
+- A passed gate is the signal to begin the following step right away, within
   that same turn. Stop a turn only at a question, a delivery, or a background
   job you name with its expected duration.
 - Before anything that runs longer than half a minute with nothing yet to
@@ -92,10 +91,10 @@ first" brings the stops back; "just finish it" switches to running through.
 - Each option performs only what its label promises; two separate choices get
   two separate questions.
 
-## Keep a resume note at every approval
+## Keep a resume note at every gate
 
 The project context note carries the work between conversations. At every
-approval, after each notes round, and when a film conversation grows long
+gate approval, after each notes round, and when a film conversation grows long
 (around fifteen user messages), read `get_film_context` for target
 `project:main` to get the note hash, then save with `set_film_context_note` a
 short note with:

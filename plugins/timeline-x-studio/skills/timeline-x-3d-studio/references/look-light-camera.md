@@ -214,10 +214,12 @@ A new rig replaces the previous one; the scene's own unlocked lights are hidden
 unless keep_lights is true. Each rig is a starting point: render a frame and
 adjust the rig_ lights like any other light.
 
-For an AI video reference pack (ADR 0271), render the opening and closing frames
-with `studio_render` look greybox and the motion clip with `studio_video_start`
-look greybox, then read the move with `studio_scene_inspect` section shot and
-end_frame for the prompt. Greybox keeps geometry, motion, lights and camera and
+For an AI video reference pack (ADR 0271), render the motion clip with
+`studio_video_start` look greybox; it is Video 1, the primary reference, next to
+the character identity images. Do not render opening/closing frames for it:
+boundary stills serve only frame-driven film modes, and `plan_film_from_studio`
+leaves them off by default. Read the move with `studio_scene_inspect` section
+shot and end_frame for the prompt. Greybox keeps geometry, motion, lights and camera and
 drops textures and photographic finishing, so the model follows the staging and
 takes the look from the prompt and character images.
 
@@ -246,4 +248,5 @@ most important moment at final settings with `studio_render` and inspect the PNG
 - The one-second read, the squint test, the generic-image list, and the
   "another piece" test from [visual development](../../timeline-x-film-planning/references/visual-development.md).
 
-Once approved, this still is the standard later scenes must match.
+Once it passes (or the user signs it off when they asked to review it), this
+still is the standard later scenes must match.
