@@ -199,6 +199,14 @@ platform outputs, export, app settings and workspace panels, read
   clip) when the user asks what changed,
   `compare_versions` to show two versions side by side, and
   `restore_version` to bring an earlier one back.
+- Alternatives: for a variant (another hook or ending), a version for another
+  platform or aspect ratio, or a revision round the user may want to compare,
+  call `create_branch` and edit the branch by passing its id as sequence_id;
+  main stays untouched. Name it by what differs, see them with
+  `list_branches`, pin a state with `tag_branch`, start from an older
+  checkpoint with `edit_from_here`, mark the approved one with
+  `set_branch_status` final, and call `promote_branch` only when the user
+  picks it. Plain fixes go straight to main.
 - Project canvas and framing: `list_canvas_presets` → `set_project_canvas` →
   `fit_canvas_view` → `get_project_canvas`. Prefer a shared preset when it
   matches the requested platform; otherwise send the exact even dimensions.
