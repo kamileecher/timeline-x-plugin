@@ -73,6 +73,12 @@ relies on.
   the review card can accept or reject each independently. The returned
   processing space is display-gamma; never describe temperature/tint as a
   scene-linear white-balance measurement.
+- Camera log footage: when the user names the camera or log profile (S-Log3,
+  V-Log, C-Log3, LogC3), or the media name or metadata names it, call
+  `set_media_color_profile` on those video media before grading; preview,
+  proxies and export then show normal Rec.709. Never guess log from a flat
+  picture. Profile auto returns to tag detection; `query_media` reports
+  the effective color profile.
 - Proxy diagnosis: call `get_proxy_status` before changing anything. Use
   `set_proxy_preference` only for preview intent; it never changes export
   routing and is intentionally outside undo/review. If status reports a missing
