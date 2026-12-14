@@ -27,8 +27,14 @@ the result as a draft.
    - name: short, the person's words;
    - brief: everything a fresh Agent needs on its own, such as topic, audience,
      tone, length, language, call to action, what to avoid and the assets to use;
-   - template and output_format that match the request (Reels and Shorts are
-     reels, a carousel is carousel, a blog post is seo_article with article);
+   - template and output_format for what is made, once (a vertical video is
+     reels, a set of stills is carousel, one still is post, a blog post is
+     seo_article with article);
+   - per Instagram account, formats for how that piece goes out, one
+     publication each: video (Reels) and/or story for a vertical video, image
+     and/or story for a still. "Reels and Story" is reels with formats
+     [video, story]. Give each social target the platform from
+     `list_social_targets`;
    - trigger:
      - once at a time;
      - repeat with first_at and every daily, weekly or monthly;
