@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-0.2.1167-1a8cff">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.2.1168-1a8cff">
   <img alt="Claude Code" src="https://img.shields.io/badge/Claude%20Code-plugin-d97757">
   <img alt="Codex" src="https://img.shields.io/badge/Codex-plugin-111111">
   <img alt="Antigravity" src="https://img.shields.io/badge/Antigravity-plugin-4285f4">
@@ -125,7 +125,6 @@ Timeline X Studio. They load automatically when your request matches:
 | **App & SaaS promos** | `timeline-x-app-promo` | Plan, produce, and verify short promotional videos for software, SaaS, apps, websites, and online services in Timeline X Studio. |
 | **Archive research** | `timeline-x-archive-research` | Research a documentary, history or explainer topic across online video and open archives, pick footage by its transcript and chapters, import only the needed sections with credits, and build a sourced story in Timeline X Studio. |
 | **Blender scenes** | `timeline-x-blender` | Build 3D scenes in the background Blender session with Python and the built-in tx scene library (people with clothes and hair, a pose library with walking, running and gestures, terrain, forests, rocks, scattering, light presets, cameras and cuts), check them with captures, then turn them into a native 3D Studio scene that 3D Studio renders into the Library or Timeline. |
-| **ComfyUI workflows** | `timeline-x-comfyui` | Run the person's own ComfyUI workflows from Timeline X Studio: connect to ComfyUI on this computer, on their network or on Comfy Cloud, save API-format workflows with their inputs, report missing custom nodes and model files, run a workflow on prompts, Library files or a timeline clip's frame or footage, and verify the outputs it adds to the Library or over the clip. |
 | **Digital humans** | `timeline-x-digital-human` | Create or use a consented AI avatar, talking photo, digital human, or virtual presenter through a selected external MCP capability, then import and verify the result in Timeline X Studio. |
 | **Effects & color** | `timeline-x-effects-color` | Apply and verify Timeline X Studio's canvas painting and retouch, native looks, color grades, motion presets, and transitions. |
 | **Export & delivery** | `timeline-x-export-delivery` | Prepare, export, and inspect Timeline X Studio deliveries with platform-aware settings, safe filename conflicts, and final timeline quality checks. |
@@ -150,6 +149,7 @@ Timeline X Studio. They load automatically when your request matches:
 | **Voiceover** | `timeline-x-voiceover` | Write, generate, place, replace, and synchronize narration or approved dubbing in Timeline X Studio using saved speech settings, measured audio timing and scene-aware mixing. |
 | **Web sources** | `timeline-x-web-browser` | Search the web, read, map, extract or screenshot a website with Timeline X Studio's own web research tools (web_search, web_scrape, web_map. |
 | **In-chat forms** | `timeline-x-widget-forms` | Collect unresolved user decisions in Timeline X Studio with one native in-chat form containing single-select, multi-select, text, or textarea fields. |
+| **workflows** | `timeline-x-workflows` | Build, save and run Timeline X Workflows: chains of models on the person's own Timeline X API server (text → image → image-to-video → upscale, speech → lip sync and similar), with Library inputs and outputs delivered into the open Project. |
 
 ## How it works
 
@@ -229,5 +229,5 @@ adresini içerir.
 
 ---
 
-<sub>Version 0.2.1167. This repository is generated from the Timeline X Studio source on every release —
+<sub>Version 0.2.1168. This repository is generated from the Timeline X Studio source on every release —
 please open issues instead of pull requests. Licensed under the MIT License.</sub>

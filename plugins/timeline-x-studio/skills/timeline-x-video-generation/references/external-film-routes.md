@@ -30,6 +30,15 @@ becomes fresh with an honest receipt. Its resolution is the model's own; offer
 `upscale_local_video` afterwards when the target is larger. Never drive such a
 plan shot by shot with `tx_api_run`.
 
+To produce each shot with a chain of models (for example first frame, then
+image to video, then upscale), give the route a saved workflow id from
+`workflow_list` instead of a model. Read its inputs with `workflow_get`: it
+needs a text input named prompt, which receives each shot's prompt; its image
+inputs may take @first_frame and @last_frame; a number input named duration_s
+left unset gets the shot's length. The first video its output nodes deliver
+becomes the shot, with the same receipt, resume and cancel behaviour as a
+single model.
+
 ### Map the server's reference and frame models
 
 Read each model's inputs from `tx_api_models`; these notes only cover what its
