@@ -81,7 +81,10 @@ the timeline's `sequence_id` when the scene is on a reusable timeline): the
 sounds are synthesized on this computer, cost nothing and land as one sfx
 Audio layer at the layer start. A trimmed or split instance only gets the
 cues it shows, and exit sounds marked from_end follow a longer layer to its end. For a new scene, give your own asset soundCues when you create
-it, or pass them to the tool. Duck music under narration as usual; the sfx
+it, or pass them to the tool. Prefer the soft, untuned sounds (thump, swish, whoosh, stamp, impact,
+heartbeat, paper, step): ding, chime, tick, pop, beep, marker and riser read
+as bird chirps over speech or a song, so use them only when the user asks,
+and add no sound effects under a music video or song unless asked. Duck music under narration as usual; the sfx
 role gain sets their level against it. Board scenes time their marker and
 chalk sounds for the default copy, so check a much longer line by ear.
 
