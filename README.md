@@ -114,7 +114,7 @@ Try prompts like:
 - "Make an animated title card for the intro and place it at the start."
 - "Color-match all clips to the first shot, then export a 9:16 version for Reels."
 
-The plugin ships 32 workflow skills that teach the assistant how to do these jobs safely in
+The plugin ships 31 workflow skills that teach the assistant how to do these jobs safely in
 Timeline X Studio. They load automatically when your request matches:
 
 | Area | Skill | What it does |
@@ -135,7 +135,6 @@ Timeline X Studio. They load automatically when your request matches:
 | **Multicam sync** | `timeline-x-multicam-sync` | Synchronize two to nine camera angles and separate recorders, create a durable Timeline X Studio multicam sequence, and optionally build a verified speaker-follow edit. |
 | **Music** | `timeline-x-music` | Generate songs or background music in Timeline X Studio with ElevenLabs Music by default, or Music Studio engines, MusicGen or Suno when asked, then place, trim and mix it without masking speech. |
 | **Product help** | `timeline-x-product-help` | Explain Timeline X Studio's current UI, settings, local Agent workflows, and recovery steps without importing unrelated account or billing claims. |
-| **scheduled tasks** | `timeline-x-scheduled-tasks` | Set up and run Timeline X Studio's Scheduled Tasks: recurring or later Agent work that produces a video, post, article or message and publishes it to the chosen social accounts — on a schedule, when new footage lands in a folder, when media is added, after another task, on news in a feed or when a post underperforms — plus series, content calendars, pausing, running now and weekly reports with post statistics. |
 | **Seedance prompts** | `timeline-x-seedance-prompt` | Optimize a brief or existing prompt for Seedance 2.5 in Timeline X Studio. |
 | **SEO Studio: research, write and publish website content** | `timeline-x-seo` | Research, write, optimise, translate, schedule and publish website content through Timeline X Studio's SEO Studio: keyword and competitor research, Google Search Console data with pages losing traffic and competing pages, whole-site checks, internal links, JSON-LD with business and breadcrumb data, redirects for moved addresses, articles from videos, the publish quality gate and rank history, on the person's own Supabase-backed sites. |
 | **Skill creator** | `timeline-x-skill-creator` | Turn a completed or clearly validated Timeline X Studio editing workflow into a reusable user-owned skill package when the user explicitly asks to save or update that workflow. |
