@@ -187,6 +187,55 @@ transition shots. Every production shot must carry:
   weather, light, and inherited/reference frames;
 - a model-safe duration and exact chronological range.
 
+## Plan the edit, not only the shots
+
+A dialogue scene is cut, not filmed as a row of separate clips. For every scene
+with two or more speakers, a phone call, or a reaction that matters, add the
+optional edit plan to the FilmManifest written with `set_film_manifest`:
+
+- time each spoken line in edit.dialogue in absolute frames, owned by its
+  scene, not by a shot. Let a line start over the previous shot (J-cut) or run
+  over the listener's reaction (L-cut); keep scenes[].dialogue equal to these
+  lines in start order, and still list a line in the speaking shot's
+  direction.audio.lines when the speaker is on camera. Mark a line off-screen,
+  phone or voice-over when no overlapping shot shows the speaker;
+- cover each exchange with the speaker, the listener's reaction and, at the
+  start, a shot that shows where everyone is. Hold a reaction before the answer
+  instead of cutting on the first word;
+- for two places at once (both ends of a call), make one scene per place with
+  the same frame span, list them in edit.intercuts, and alternate their shots;
+- record each meaningful cut in edit.cuts with its picture transition, its J/L
+  sound offset in frames and its motivation (a look, a line, an action). A
+  boundary without an entry is a plain hard cut; prefer hard cuts and use
+  dissolves or fades only for a change of time or place.
+
+The validator reports edit plan problems on the screenplay and storyboard gates;
+fix them before approving.
+
+### Sound first
+
+Voice a dialogue scene before drawing its storyboard or generating its video:
+call `produce_film_dialogue` with scene_id (and the user's voices on the first
+call). It voices every timed line of the scene and of the scenes cross-cut with
+it, measures the takes, rewrites the line timing, the scene span and its shot
+boundaries from that radio cut, shifts later scenes, and moves the takes to
+their new starts without paying for them again. Read the result with
+`get_film_manifest`, listen to the radio cut on the Timeline, then draw the
+storyboard against it. Pass retime: false to only measure. It refuses to move
+shots that already have video.
+
+### Cuts on the Timeline
+
+After placing the delivered shots at their planned ranges, apply each
+edit.cuts entry whose picture is not instant with `add_transition` on the two
+shot layers: dissolve → preset fade, fade-through-black → preset fadeblack,
+whip-pan → preset whip-left or whip-right, duration = transition_frames as
+microseconds, and ripple_scope all_unlocked so the dialogue track stays in sync.
+Plain cuts, match cuts and smash cuts need nothing. Generated shots have no
+handles, so the J/L sound of a cut is carried by the timed dialogue, which
+already crosses the cut; for sync ambience on the shot audio add an audio
+crossfade between the two audio layers instead.
+
 Keep generation prompts separate from screenplay prose. Prompts describe what
 one shot must visibly and audibly do; they do not replace action, dialogue, or
 dramatic logic in the screenplay.
