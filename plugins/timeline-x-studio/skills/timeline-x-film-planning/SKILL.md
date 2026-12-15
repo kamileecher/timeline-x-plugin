@@ -212,6 +212,32 @@ optional edit plan to the FilmManifest written with `set_film_manifest`:
 The validator reports edit plan problems on the screenplay and storyboard gates;
 fix them before approving.
 
+### Coverage the storyboard gate checks
+
+Give every directed shot camera_behavior.shot_size (extreme-wide, wide, full,
+medium-wide, medium, medium-close, close-up, extreme-close-up, insert) and
+camera_behavior.coverage (establishing, master, two-shot, single,
+over-the-shoulder, reaction, point-of-view, insert, cutaway). The storyboard
+approval is refused while any of these craft checks fails:
+
+- a shot without a size or a coverage role;
+- a jump cut: two neighbouring shots of one scene with the same size, coverage,
+  camera side and subjects on a plain cut. Change the size by at least a step
+  or the angle; a dissolve, match cut or a shot that inherits the previous
+  last frame is a deliberate continuation;
+- a scene of three or more shots with no wide, full, medium-wide, establishing,
+  master or two-shot that shows where everyone is;
+- a dialogue between two or more speakers (cross-cut scenes count together)
+  over three or more shots with no reaction or over-the-shoulder shot;
+- a character jumping to the other side of the frame between neighbouring
+  shots when the scene's crossing policy is never (the 180-degree line);
+- a timed line with more than 3.6 words a second.
+
+A long dialogue in one angle and a scene shot in one size are reported without
+blocking. Plans read from a reference video or a 3D Studio scene carry
+shot_plan_origin reference: the reference decides their coverage, so these
+checks only report there.
+
 ### Sound first
 
 Voice a dialogue scene before drawing its storyboard or generating its video:
@@ -224,14 +250,25 @@ their new starts without paying for them again. Read the result with
 storyboard against it. Pass retime: false to only measure. It refuses to move
 shots that already have video.
 
-### Cuts on the Timeline
+### Rough cut on the Timeline
 
-After placing the delivered shots at their planned ranges, apply each
-edit.cuts entry whose picture is not instant with `add_transition` on the two
-shot layers: dissolve → preset fade, fade-through-black → preset fadeblack,
-whip-pan → preset whip-left or whip-right, duration = transition_frames as
-microseconds, and ripple_scope all_unlocked so the dialogue track stays in sync.
-Plain cuts, match cuts and smash cuts need nothing. Generated shots have no
+Call `assemble_film_rough_cut` with the manifest revision to put the picture on
+the Timeline in one undo step: a Film rough cut track holds each shot's
+produced video at its planned frames, and every shot without video yet shows
+its storyboard still, so the film plays as an animatic against the voiced
+dialogue. It applies the dissolves, fades through black and whip pans of
+edit.cuts by borrowing the outgoing tail, and reports the shots still missing,
+videos shorter than their shot, stale videos and transitions it had to skip.
+Run it after voicing dialogue and attaching storyboard stills, to watch the
+animatic before paying for video, and again after each delivery or
+regeneration: it replaces its earlier track.
+
+For a transition it skipped, or when you place shots yourself, apply the cut
+with `add_transition` on the two shot layers: dissolve → preset fade,
+fade-through-black → preset fadeblack, whip-pan → preset whip-left or
+whip-right, duration = transition_frames as microseconds, and ripple_scope
+all_unlocked so the dialogue track stays in sync. Plain cuts, match cuts and
+smash cuts need nothing. Generated shots have no
 handles, so the J/L sound of a cut is carried by the timed dialogue, which
 already crosses the cut; for sync ambience on the shot audio add an audio
 crossfade between the two audio layers instead.
