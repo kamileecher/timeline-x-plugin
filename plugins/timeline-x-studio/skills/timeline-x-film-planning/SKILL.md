@@ -207,7 +207,12 @@ optional edit plan to the FilmManifest written with `set_film_manifest`:
 - record each meaningful cut in edit.cuts with its picture transition, its J/L
   sound offset in frames and its motivation (a look, a line, an action). A
   boundary without an entry is a plain hard cut; prefer hard cuts and use
-  dissolves or fades only for a change of time or place.
+  dissolves or fades only for a change of time or place;
+- when the film opens from black or ends on a fade out (the screenplay's
+  FADE IN / FADE OUT), set edit.fade_in_frames or edit.fade_out_frames: the
+  number of frames of the first or last shot the fade takes, at most that
+  shot's length. A fade written only in the action or the shot prompt never
+  reaches the edit.
 
 The validator reports edit plan problems on the screenplay and storyboard gates;
 fix them before approving.
@@ -257,7 +262,9 @@ the Timeline in one undo step: a Film rough cut track holds each shot's
 produced video at its planned frames, and every shot without video yet shows
 its storyboard still, so the film plays as an animatic against the voiced
 dialogue. It applies the dissolves, fades through black and whip pans of
-edit.cuts by borrowing the outgoing tail, and reports the shots still missing,
+edit.cuts by borrowing the outgoing tail, fades the first and last shot from and
+to black by edit.fade_in_frames and edit.fade_out_frames, and reports the shots
+still missing,
 videos shorter than their shot, stale videos and transitions it had to skip.
 Run it after voicing dialogue and attaching storyboard stills, to watch the
 animatic before paying for video, and again after each delivery or

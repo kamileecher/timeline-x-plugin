@@ -346,3 +346,19 @@ face_life) over it rather than a longer hold; exact_repeat on a looped gesture
 or idle gets idle_life over the range so no two cycles match; a jolt is a key
 that jumps, so smooth or remove that key. Check again and keep a stillness only
 when the shot is about it.
+
+At step 1-2 the check also reads flow (ADR 0478): hitch (warning: hips, head or
+a hand changes velocity abruptly within one sample without reversing, usually a
+clip switch or key that does not carry the speed through), linear_path (info: a
+hand stroke of 20 cm or more drawn in a straight line relative to the hips,
+usually a lerped IK target) and arm_only (info: a fast hand stroke while the
+hips and head stay put, so the body does not lead the action). Blend or ease at
+a hitch, add a middle key that lifts the hand off the line, and start the hips
+and chest a few frames before a strike. These never fail the take either.
+
+Pass framing true to read the shot through the camera a capture of each frame
+uses, at the output size (default the Project canvas): head_out_of_frame
+(warning: hips in frame but the head past the top or a side edge or behind the
+lens), off_screen and small_in_frame (info, under 6% of the frame height);
+summary.framing gives in_frame_share and mean_height_share. Check framing before
+a video render, especially after changing a camera path or a walk route.
