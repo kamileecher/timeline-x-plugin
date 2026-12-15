@@ -60,7 +60,11 @@ Classify the request before using project tools:
    Deleted shots and beats disappear from the derived page automatically. Check
    that page yourself before expanding detailed reference images. Generate
    missing identity and panel images required by the selected mode or explicitly
-   requested by the user. Text/reference routes keep optional panels null. Scene
+   requested by the user. An authored film needs a storyboard Image for every
+   shot, whatever its video mode: bind each timed panel's Image (or the shot's
+   opening frame) before approving storyboard; the gate refuses a shot without
+   one. Films planned from a reference video or 3D Studio scene, and
+   motion-reference shots, keep panels optional and null. Scene
    Manager must remain blocked until every required still resolves to a
    verified Library Image media id, any motion reference resolves to its
    verified Library Video, and the storyboard gate is approved.
@@ -309,7 +313,8 @@ dependencies, inheritance, and planned Image roles. Then:
    (no user approval stop);
 2. inventory `project://media`, select the explicit generation mode, verify its
    required references and panels, and write their real media ids to the manifest;
-   text/reference recipes do not require opening/closing or intermediate images;
+   text/reference recipes do not require opening/closing frames, but an authored
+   film still needs each shot's storyboard panel Images;
 3. present the visual bible and approve visual-bible once it validates;
 4. validate adjacent-shot continuity and present the storyboard/frame contract,
    then approve storyboard once it validates. Do not stop for user approvals.
