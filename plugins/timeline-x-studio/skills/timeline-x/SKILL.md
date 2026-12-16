@@ -71,11 +71,14 @@ candidate is a fallback, not the user's choice.
 
 - Edit the timeline on screen: pass suggested_insert.sequence_id as
   sequence_id.
-- Pick the lane by content: titles, text, stickers and Motion Graphics on a new
-  overlay track (omit track_id); cutaways on a free B-roll lane over the
-  shot; music on a free audio lane under speech; sound effects on their own
-  lane; narration on the dialogue lane. Never overwrite a layer unless the user
-  asked to replace it.
+- Pick the lane by content: the main footage (talking head, generated shots of
+  the story) on the A-roll lane (V1) with `add_video_layer` role a-roll, never
+  on a new lane you create for it; cutaways on the B-roll lane (V2) over the
+  shot; titles, text, stickers and Motion Graphics on a new overlay track (omit
+  track_id). Sound goes below the divider: narration and voiceover first (A1),
+  then music, then sound effects, each placed with `add_audio_layer` without
+  track_id so it fills the free sound lanes before a new one is spawned. Never
+  overwrite a layer unless the user asked to replace it.
 - Pass the returned user_revision as if_user_revision, then say in one
   sentence where you placed it (timeline, time, track) so the user can move it.
 - Ask first only when two fresh signals disagree with nothing in the request to
