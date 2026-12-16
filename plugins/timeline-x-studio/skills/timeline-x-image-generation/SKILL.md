@@ -185,6 +185,12 @@ claiming the requested sequence is complete.
 Respect the current turn's image route: an explicitly selected host model uses
 `generate_image`; a native-capable Agent without that selection uses native
 image generation with the same plan and review gates. A saved external model
-does not select it for the current turn. If neither usable route exists,
+does not select it for the current turn. The plan receipt's still_route
+overrides native generation for one slot: engine "host" (a photographic edit
+of a real person from an identity reference, or a sheet whose orientation
+differs from the project canvas) and a review answer with fallback
+"generate_image" (two native rejections) both mean that slot is rendered with
+`generate_image` and the default host model, reported as a fallback. Do not
+keep rewording a native prompt that redraws a real face. If neither usable route exists,
 explain the limitation and use existing user-authorized media instead. Never
 claim a generated result or successful review that was not observed.
