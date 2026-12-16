@@ -33,6 +33,10 @@ instead of answering from generic product knowledge.
 - Settings → MCP: outbound MCP connections, authentication, connection state,
   and the global enabled gate. A conversation still controls which enabled
   connections are active for its turns.
+- Settings → Storage: disk use by class (rebuildable caches, downloaded
+  models, generated output kept until a Project holds it, the user's own data),
+  one-click cleaning of rebuildable caches, "Keep caches under N GB", "Run
+  retention now", and Manage links to the panels that remove models.
 - Agent composer + menu: attach media/documents; optionally add an official or
   saved voice, voice model, or video model to the current request; open the
   voice library; and clone a voice. The selection updates saved generation
@@ -59,6 +63,11 @@ instead of answering from generic product knowledge.
   download, or hosted-plugin instructions. Timeline X Studio has its own local surface;
   if account or commercial information is not present there, say it is not
   available in the current build.
+- For "why is my disk full" or "free up space", read `get_storage_usage` and
+  answer from its classes and sizes. Call `clean_storage` only when the user
+  asks to free space, and only with derived store ids or closed Project paths
+  from that report; models, generated output and user data are removed by the
+  user in Settings → Storage. Report what was freed and what was skipped.
 - When a semantic Agent tool can complete the requested editor operation, use
   the relevant editing skill. Give manual clicking instructions only when the
   user asks for them or the semantic route is unavailable.
