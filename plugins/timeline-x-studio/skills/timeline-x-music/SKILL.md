@@ -116,6 +116,8 @@ conditions; Stable Audio Community/Gemma terms are distinct from ACE-Step MIT.
 4. Distinguish the two execution contracts before calling:
    - **Public MCP:** supply a stable request_key and explicit placement; Timeline
      placement also requires an existing unlocked track_id and exact t_start_us.
+     Use a free sound lane (A1, A2 … below the divider); never create or name a
+     separate lane for music when one is free.
      Never send native force_regenerate/variant_nonce fields. The first call
      starts a durable job, not a delivered audio file. Poll the advertised audio
      production job tool, then repeat the identical original request and key to

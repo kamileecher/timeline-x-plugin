@@ -39,7 +39,8 @@ by ear, vary the reading, check generated speech and time sound from the lines.
   only the explicitly attached `voice` and/or model fields. Set
   `t_start_us` and `target_track_id` when placement matters; otherwise it
   appends at the composition end and uses or creates a Voiceover-capable audio
-  track.
+  track. Narration goes on A1 (the role audio-a sound lane) when it is free;
+  never create or name a separate narration lane.
 - Omit the speed argument for the natural, quality-first 1.0 pace. Never infer a faster
   pace merely to force narration into a visual window. If the user explicitly
   asks for faster delivery, keep it at or below 1.05; the host caps higher

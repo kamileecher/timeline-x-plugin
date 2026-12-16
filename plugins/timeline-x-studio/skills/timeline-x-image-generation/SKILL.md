@@ -93,7 +93,9 @@ development and does not imply Timeline placement.
   target pixels when supported. Otherwise choose the provider's closest output
   with the same aspect ratio; never silently use a square default.
 - For `placement: "timeline"`, supply an existing visual `track_id` plus a
-  complete non-overlapping `t_start_us`/`t_end_us` range.
+  complete non-overlapping `t_start_us`/`t_end_us` range. Story stills go on
+  the A-roll lane (V1, role a-roll in `project://tracks`) and cutaways on the
+  B-roll lane (V2); never create or name a separate lane for generated images.
 - For a Library-only asset, use `placement: "media-pool"`; timeline fields may
   be null when no future slot is known.
 - Generate one image, wait for it to complete, and verify it before planning

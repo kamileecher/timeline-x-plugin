@@ -328,6 +328,10 @@ public job tools. The following local defaults and input guidance apply:
    `placement: "timeline"` and optional `target_track_id` / `t_start_us` when
    the result must be placed at an exact timeline location, or use
    `placement: "media-pool"` when the user explicitly wants a Library asset.
+   Story shots belong on the A-roll lane (V1) and cutaways on the B-roll lane
+   (V2): pass the id of the track whose role is a-roll or b-roll in
+   `project://tracks`, or omit `target_track_id` so V1 fills first. Never
+   create or name a separate lane for generated shots.
 5. The tool imports the result, and timeline placement also adds and fits the
    clip. Do not call `import_media` or `add_video_layer` for that result.
 6. Unless the user explicitly requests independent parallel variants,
