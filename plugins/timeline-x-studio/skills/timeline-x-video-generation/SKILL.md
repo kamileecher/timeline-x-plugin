@@ -1,6 +1,6 @@
 ---
 name: timeline-x-video-generation
-description: "Generate and place video in Timeline X Studio, including direct QwenCloud Wan 3, BytePlus Seedance and MiniMax reference recipes, FilmManifest scene queues, independent edit/extend candidates, same-job recovery and verified delivery."
+description: "Generate and place video in Timeline X Studio, including direct QwenCloud Wan 3, BytePlus Seedance, MiniMax and Vivix reference recipes, FilmManifest scene queues, independent edit/extend candidates, same-job recovery and verified delivery."
 ---
 
 # Timeline X Studio Video Generation
@@ -33,6 +33,10 @@ For direct **Pruna P-Video**, read
 For direct **HeyGen**, read [HeyGen rules](references/heygen-video.md). Its
 models are `heygen-video-1` (scene with its own sound) and `heygen-avatar-6` /
 `heygen-avatar-6-turbo` (one photo plus one speech audio → talking video).
+
+For direct **Vivix W1.2**, read [Vivix rules](references/vivix-video.md). Its
+models are `vivix-w1-2`, `vivix-w1-2-auto`, `vivix-w1-2-fast` and
+`vivix-w1-2-ultrafast` (text, first/last frame or image/audio/video references).
 
 ## Authorization gate
 
