@@ -5,6 +5,8 @@ description: Create and edit native executable 3D workflows, scenes, GLB assets,
 
 # Native 3D Studio
 
+**Code first by default.** `studio_read` returns an authoring preference. When it is code (the default), follow its guidance: build terrain, sets, props, light, effects, crowds and motion as code layers with `studio_code_write` (a sky as a plate), make characters with `studio_character_generate` only as models and place, move and pose them from a code layer with ctx.asset, and keep cameras, cuts and render settings native. Read [code layers](references/code-layers.md) first. Use the native object tools below only for what code layers cannot do yet or when the user asks for them. When it is mixed, build with native objects first as described below.
+
 Use the independent native Three.js Studio. Read the actual connected catalog; no Film Studio prerequisite. Read the current Project and create a checkpoint before editing existing user content. Build any scene, world or cast with two or more independent parts with parallel agents through `studio_build_start` by default (see the parallel build paragraph below), not as one large direct batch.
 
 Before lighting, texturing, framing, or finishing a scene for render, read [look, light, and camera](references/look-light-camera.md). Before showing any finished frame, run the [quality loop](references/quality-loop.md): at least three render, critique and fix rounds, with `studio_render` turntable views of the hero object and a nopost comparison. For a named look that 3D Studio carries (a glass product, a low-poly island, a tilt-shift town, a teardown, counted-object statistics, a white model), the image generation skill's style library gives its light, material and motion vocabulary.
