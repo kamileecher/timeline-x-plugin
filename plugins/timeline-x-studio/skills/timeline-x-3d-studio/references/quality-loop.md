@@ -12,6 +12,9 @@ looked at from several angles is not done, however correct its data is.
    (angles front, three_quarter, side, back, top). A model that only works
    from the camera's side breaks the first time the camera moves; the back
    and top show missing faces, floating parts and flat fill.
+   For an animal or character drawn by a code layer, give turntable the
+   layer as object_id and the name the program gave that object (its
+   .name) as part, so only that one is framed.
 3. **Judge the post separately.** Render the same frame again with nopost
    true. If the plain frame is weak, fix light and material first; bloom and
    grade cannot rescue it. If post hides detail (crushed shadows, everything
