@@ -7,7 +7,7 @@ description: Create and edit native executable 3D workflows, scenes, GLB assets,
 
 Use the independent native Three.js Studio. Read the actual connected catalog; no Film Studio prerequisite. Read the current Project and create a checkpoint before editing existing user content. Build any scene, world or cast with two or more independent parts with parallel agents through `studio_build_start` by default (see the parallel build paragraph below), not as one large direct batch.
 
-Before lighting, texturing, framing, or finishing a scene for render, read [look, light, and camera](references/look-light-camera.md). For a named look that 3D Studio carries (a glass product, a low-poly island, a tilt-shift town, a teardown, counted-object statistics, a white model), the image generation skill's style library gives its light, material and motion vocabulary.
+Before lighting, texturing, framing, or finishing a scene for render, read [look, light, and camera](references/look-light-camera.md). Before showing any finished frame, run the [quality loop](references/quality-loop.md): at least three render, critique and fix rounds, with `studio_render` turntable views of the hero object and a nopost comparison. For a named look that 3D Studio carries (a glass product, a low-poly island, a tilt-shift town, a teardown, counted-object statistics, a white model), the image generation skill's style library gives its light, material and motion vocabulary.
 
 1. Call `studio_read` on the saved Project. Carry its workspace binding and sources hash into every mutation. Resolve the requested document and its revision; never guess IDs. Call `studio_open` to focus the Studio window when useful.
    Call `studio_engine_capabilities` for the shared engine contract/hash, supported features and scene/runtime/cache limits. The viewport, Agent context and native/public MCP consume this same registry; tool visibility alone does not prove installed execution.
@@ -60,4 +60,6 @@ Read only the reference the active request needs:
 - [Terrain, appearance, physics and liquids](references/terrain-physics.md): terrain, physical appearance, rigid-body physics and interactions, liquids.
 - [Mesh modeling](references/mesh-modeling.md): booleans, measuring and asserts, selectors, UV unwrap, sculpting, geometry graphs, deformers and skin binding.
 - [Prefabs and final renders](references/prefabs-and-final-renders.md): prefab snapshot instances and path-traced final renders.
+- [Code layers](references/code-layers.md): live Three.js programs on a group, mixed with native objects; writing, checking and looking at them.
+- [Quality loop](references/quality-loop.md): the mandatory look, critique and fix rounds with turntable and no-post renders before showing a finished frame, plus the camera, light, material and motion tactics that most often lift a render.
 

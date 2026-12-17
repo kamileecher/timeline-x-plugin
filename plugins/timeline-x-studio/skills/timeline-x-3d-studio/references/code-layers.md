@@ -1,0 +1,37 @@
+# Code layers
+
+A code layer is a small Three.js program that lives on a group of a native scene. Use it when keyframes and the native kinds cannot carry the idea: a jellyfish whose bell pulses and tentacles trail, a field of thousands of drifting particles, a procedural plant that grows, a shader for water, glow or a hologram, generative typography in 3D. The program's objects share the scene's camera, lights, shadows, post and render with every native object, so a code layer can sit next to characters, models and terrain.
+
+## Write and check
+
+1. Read the scene with `studio_read` for its sources hash, document revision, fps and duration.
+2. Write the program with `studio_code_write`. Give a new object_id to create the group, or name an existing group. Start with dry_run true while the program is still taking shape.
+3. Read the reply: a build or update fault comes back with its module, line and console output, and nothing is saved. Fix and write again.
+4. Check the diagnostics: triangle count, lights, update time at the sampled frames. Keep update well under the per-frame limit.
+5. Look at it with `studio_render` at several frames, then follow the quality loop like any other scene.
+
+`studio_code_read` returns the stored program and runs it fresh, to continue work on an existing layer; its diagnostics list the declared props with their defaults.
+
+A person can also edit the same program in the Studio's Code tab: a version applies only after it builds and updates cleanly, so the scene keeps the last working version. Read the program again before writing when the person has been editing it.
+
+## Program shape
+
+The entry module exports build(ctx) and, when anything moves, update(T, ctx, parts).
+
+- build runs once. Create geometry, materials and lights, and return the root object, or { root, parts } with whatever update needs.
+- update receives the scene time T in seconds. It must be a pure function of T: each call starts again from the state build left, so compute every moving value from T (for example rotation equals T times speed), never by adding to last frame's value.
+- Changed geometry buffers must be rewritten in full every frame (positions, colors), and their needsUpdate set.
+- Do not add or remove objects in update; hide them with visible instead, or set an instanced mesh's count.
+- ctx carries THREE, props, seed, random (seeded), fps, duration, duration_frames, frame and time. Math.random is seeded per frame, so randomness is the same every time a frame is shown.
+- Declare the values a person should tune as props, for example export const props = { speed: { type: 'number', default: 1, min: 0, max: 5, step: 0.1, label: 'Speed' }, tint: { type: 'color', default: '#5ec8ff' } } (types number, color, boolean, vector, text). Their defaults fill ctx.props; the person sees them as controls in the Studio Code tab and can key number and color props on the timeline. Read every tunable value from ctx.props instead of a literal, and read keyable ones in update so keys move them.
+- Keys for props live in the code component as prop_keys, for example { speed: [{ frame: 0, value: 0.5 }, { frame: 90, value: 2, easing: 'smooth' }] } (number or #rrggbb values, easing linear, smooth or hold). Write them with `studio_code_write` when a value should change over the shot.
+- Imports are three and the fixed addon list in the tool description, plus relative modules of the program itself. There is no network, file access or dynamic import.
+
+## Look
+
+- Prefer MeshPhysicalMaterial for glass, water and skin-like surfaces (transmission, thickness, ior, sheen), and an emissive color with the scene's bloom for glow.
+- InstancedMesh carries thousands of copies cheaply; set per-instance matrices and colors once in build and rewrite them in update only when they move.
+- ShaderMaterial draws in the raster render. The code host compiles every shader material before anything is saved; a GLSL error comes back with the material name and the line in your own shader text, so name materials (material.name) to find them. Set material.userData.trace_fallback = { color, emissive, emissiveIntensity, roughness, metalness, opacity } for what the path-traced final render draws in its place; without it the shader draws grey there.
+- ctx.textures builds seeded, tileable textures without image files: ctx.textures.noise({ size, scale, octaves, low, high }), ctx.textures.gradient({ size, direction: 'horizontal' | 'vertical' | 'radial', stops: [[0, '#000000'], [1, '#ffffff']] }) and ctx.textures.checker({ size, cells, a, b }). Use them as maps or shader uniforms.
+- Finishing passes are scene render settings, not code: render.code_post is an ordered list of up to 8 passes, grade { exposure, contrast, saturation, temperature, tint }, vignette { amount, softness }, grain { amount, size } and chromatic_aberration { amount }. They run after bloom, saturation and the film look in renders and videos; compare with a nopost render to judge them, and keep grain and aberration subtle (amount 0.1 to 0.3).
+- Keep scale real: one unit is one metre, like the rest of the scene.
