@@ -348,3 +348,18 @@ is what you meant.
   jumps (Math.floor on the progress). Keep stepped timing for small things.
 - same_ease: 8+ eased animations and over 90% use one curve. Use springs for
   arrivals, Easing.in for exits and a gentle in-out for long moves.
+
+AI-default design tells (style notes from the source and props; keep one
+only when it is the idea):
+
+- ai_default_accent: Tailwind indigo/violet (#6366f1, #4f46e5, #7c3aed, …).
+  Take the accent from get_project_design_style or the brand.
+- trust_gradient: purple→blue, blue→cyan or indigo→pink. Use a flat
+  surface or a tonal gradient within one hue.
+- gradient_text: background-clip text. Use a solid palette colour.
+- emoji_icon: emoji as icons. Draw a monoline SVG (currentColor).
+- left_accent_card: rounded box with a thick coloured left border.
+- caps_no_tracking: uppercase without letterSpacing; add 0.06-0.1em.
+- many_raw_colors: over 12 distinct hex colours. Declare a palette once.
+- filler_copy: lorem ipsum, "feature one", "başlık buraya". Write real copy.
+- invented_metric: "10x faster", "99.9% uptime". Only with a real source.

@@ -273,6 +273,8 @@ Before deciding between one Motif and a batch (several beats, scenes, or more th
 4. Call `review_motion_graphic` on every returned JSX asset or HTML draft,
    again with non-default props for a reusable asset. Fix every finding and
    error, then timing and what the sheet shows (motion-principles.md, Review).
+   Place it when `jury.verdict` is ship; on revise fix `jury.next` and review
+   again; on ship_best keep `jury.best` and say what still holds it back.
 5. Follow the current connection's placement contract:
    - Public MCP HTML drafts: show the draft in the app preview and obtain the
      user's confirmation before `install_motif`. A preview PNG alone is not
