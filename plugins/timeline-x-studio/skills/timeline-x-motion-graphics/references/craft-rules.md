@@ -21,8 +21,10 @@ The one rule with a legal floor (WCAG 2.3.1, Level A):
 - When the user asks for a strobe, keep it under three per second or limit it
   to a small area, and say so in the delivery note.
 
-Check a suspect stretch with `trail` over one second: more than six large
-brightness reversals among 30 frames is too many.
+Check it in the source, not only on the sheet: count how often a large area's
+brightness or colour reverses within one second of keyframes or beat
+callbacks. Review samples and a trail (at most 12 frames) can fall between
+single-frame flashes.
 
 ## Colour shares
 
@@ -39,11 +41,11 @@ Plan the shares before writing a colour:
   it from the Project design style palette when it has one (off_palette_color).
 - At most two accent uses visible at once: typically the key figure and one
   underline or chip. Everything else is a neutral.
-- Name colours by job in props (`accent`, `surface`), never by hue (`blue`), so
+- Name colours by job in props (accent, surface), never by hue (blue), so
   a restyle can swap them.
-- No pure `#000000` ground with pure `#FFFFFF` text on large areas: it vibrates
-  on phones. Use near-black (`#0F0F0F`–`#141414`) and off-white
-  (`#F0F0F0`–`#FAFAFA`).
+- No pure #000000 ground with pure #FFFFFF text on large areas: it vibrates
+  on phones. Use near-black (#0F0F0F–#141414) and off-white
+  (#F0F0F0–#FAFAFA).
 - A gradient separates two zones or lights an object; a two-stop
   purple-to-blue "trust" gradient on a ground is a tell (trust_gradient).
 
@@ -78,23 +80,13 @@ Every settled frame satisfies three things:
 Motion follows the same order: the entry point arrives first or arrives
 biggest; supporting lines follow it, never upstage it.
 
-## Durations on video
+## Durations
 
-Interface timings (150 ms feedback) are too fast for video read at a glance.
-At 30 fps:
-
-| Move | Duration |
-|---|---|
-| A word or chip popping in | 6–10 f (0.2–0.33 s) |
-| A line or card entering | 10–18 f (0.33–0.6 s) |
-| A panel, chart or camera move between ideas | 18–30 f (0.6–1 s) |
-| A full scene transition | 12–24 f |
-| A hold to read N words | at least 0.3 s per word plus 1 s (text_too_brief) |
-
-- Exits run about two thirds of their entrance.
-- Phones get the shorter end: travel is shorter.
-- Move on an axis (position, scale, rotation) with a spring or an ease-out;
-  fade opacity and colour with a curve.
+Durations and read holds live in motion-principles.md (Movement) and
+type-principles.md (Moving type); do not borrow interface timings (150 ms
+feedback) for video read at a glance. Two additions: exits run about two
+thirds of their entrance, and phones take the shorter end of each range
+because travel is shorter.
 
 ## Loops and ambient motion
 

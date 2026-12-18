@@ -20,6 +20,8 @@ comparisons, text animation, and other reusable animated overlays.
 - Read [overlay composition](references/overlay-composition.md) when placing
   graphics over footage or deciding between an overlay and a full-frame beat.
   It defines the evidence needed to preserve subject, captions, and legibility.
+- Read [craft rules](references/craft-rules.md) for the limits every style keeps:
+  flashing, colour shares, contrast, hierarchy and loops.
 - Read [motion principles](references/motion-principles.md) when choosing an explanatory
   device, timing and easing a move, choosing a transition, or reviewing motion
   before calling a graphic finished. It holds the nine-check motion review.
