@@ -33,6 +33,10 @@ second (ADR 0489).
   when several reference images, videos or audio files must each be read
   closely: Vivix then analyses them separately and plans the prompt. The price,
   length and resolution stay the same.
+- Enhanced planning reads the prompt more freely. In a live test it followed
+  the requested action better but added a spoken line to a shot that asked for
+  quiet room tone. When a shot must stay silent or wordless, say no speech and
+  no dialogue in the prompt, or keep the default.
 - Clips are whole 5–15 seconds. For a shorter shot, generate 5 seconds and trim
   the layer on the Timeline.
 
