@@ -22,6 +22,8 @@ comparisons, text animation, and other reusable animated overlays.
   It defines the evidence needed to preserve subject, captions, and legibility.
 - Read [craft rules](references/craft-rules.md) for the limits every style keeps:
   flashing, colour shares, contrast, hierarchy and loops.
+- Read [right-to-left text](references/rtl-text.md) when any copy is Arabic,
+  Hebrew, Persian or Urdu, alone or mixed with Latin words and numbers.
 - Read [motion principles](references/motion-principles.md) when choosing an explanatory
   device, timing and easing a move, choosing a transition, or reviewing motion
   before calling a graphic finished. It holds the nine-check motion review.

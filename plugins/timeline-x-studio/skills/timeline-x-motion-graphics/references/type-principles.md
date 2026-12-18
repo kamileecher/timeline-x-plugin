@@ -79,7 +79,8 @@ style names Inter.
   after which its family name works in Text layers, captions and Motion
   Graphics like a bundled one. A Motion Graphic compiled before the install
   needs its code updated once to load it. A static family keeps only its
-  400/700/900 weights, so other weights snap.
+  400/700/900 weights, so other weights snap. For Arabic or Hebrew copy pass
+  script to both tools (rtl-text.md).
 
 ## Spacing and measure
 
