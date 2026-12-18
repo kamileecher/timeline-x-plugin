@@ -26,6 +26,16 @@ second (ADR 0489).
 - Images: JPEG, PNG, WebP or HEIC up to 10 MB. Audio: WAV, MP3, M4A, OGG or
   WebM up to 10 MB. Video: MP4, MOV or WebM up to 20 MB.
 
+## Prompt planning
+
+- Vivix rewrites every prompt before generating. Leave vivix_options out for
+  its default single-pass rewrite. Pass vivix_options with peMode set to enhanced
+  when several reference images, videos or audio files must each be read
+  closely: Vivix then analyses them separately and plans the prompt. The price,
+  length and resolution stay the same.
+- Clips are whole 5–15 seconds. For a shorter shot, generate 5 seconds and trim
+  the layer on the Timeline.
+
 ## Sound and output
 
 - Vivix decides the sound itself; there is no audio switch. Say `no music` in
