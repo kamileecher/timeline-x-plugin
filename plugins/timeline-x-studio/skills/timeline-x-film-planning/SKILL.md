@@ -500,6 +500,30 @@ and Claude control their own conversation loops; a tool response cannot force
 a suspended host chat to wake. If the host stops, report the queue_id and resume
 its status check on the next turn rather than claiming completion.
 
+## Fit shots to the video model
+
+A shot longer than its video model generates in one request fails production.
+After the user picks another model, or when the plan reports a shot over the
+model's length limit, call `fit_film_shots_to_model` with the current
+revision (and `model` when the user changed it). Pending shots are adapted to
+the model, and each too-long shot is split into pieces that continue one
+take: the first piece keeps the id, later pieces get new ids and
+`split_from_shot_id`, beats and timed lines are divided at beat boundaries,
+and what followed the shot follows its last piece. Delivered shots never
+change. Read `skipped`: shots driven by a reference video, a Studio range,
+reference audio, storyboard candidates or a manual prompt are not split; plan
+those by hand. A new piece has no opening still; the scene queue draws it
+from the previous piece's real last frame right before that piece's video.
+
+## Chain opening stills in production
+
+Within a scene, a shot's opening still drawn after the previous shot was
+delivered starts from that shot's real ending. To do this automatically for a
+whole range, ask the user (each still is a paid image) and start the queue
+with `start_scene_queue` and `chain_opening_stills` set to true. A still that
+waits for visual review stops that shot: review it, bind it as the shot's
+first frame, then retry the shot.
+
 ## Review each delivered take
 
 A fresh shot only means its video was generated and recorded, not that it is
