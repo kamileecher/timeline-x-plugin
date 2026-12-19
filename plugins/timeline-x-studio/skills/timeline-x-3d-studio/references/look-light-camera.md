@@ -47,6 +47,11 @@ it, not only the opening one:
   by value or colour. An outdoor view that reaches far carries thin aerial
   perspective even at a clear noon: low fog density in the sky's colour, so
   distance pales and cools. Thicker haze only when the story has weather.
+- **Expose for the sky.** The procedural sky is calibrated for exposure 0.4–0.6;
+  above about 0.7 its horizon and the haze clip to white. It also lights the
+  scene, so keep ambient at 0–0.6 and add light with the sun key instead. In a
+  code layer, aim the sun light from the sky's elevation and azimuth so the lit
+  side, the shadows and the bright part of the sky agree.
 - **Light with a cause.** One motivated key, sky or HDRI fill, soft shadows,
   ambient occlusion for contact, and warm bounce or coloured fill where the
   ground or walls would give it.
