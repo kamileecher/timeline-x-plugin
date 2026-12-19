@@ -57,7 +57,7 @@ it, not only the opening one:
   following the [finishing guide](../../timeline-x-effects-color/references/finishing-guide.md).
 - **One material language** across the piece, with each scene built for itself.
 
-Material and light are cheap. Render time grows with motion blur samples,
+Material and light are cheap. Render time grows with motion blur and film samples,
 ambient occlusion, extra shadow-casting lights (keep one or two), and larger
 shadow maps. Render the heaviest scene first; if a full video would be
 impractical, name the costly setting and lower that one rather than the look.
@@ -137,6 +137,24 @@ them per scene with the reason, and the ones left off.
   samples give a soft smear, eight suit whips and impacts. Inspect consecutive
   frames of the result: the smear should be continuous, without stutter or
   ghosted copies.
+- **Film render** (render setting film: samples 1-64, shutter 0-1) is the
+  quality route for landscape, flight and other film shots in the raster lane.
+  Each sample has its own subframe time and subpixel offset; the samples are
+  averaged in linear light before tone mapping, so the frame gets motion blur
+  and anti-aliasing at once, and video frames are staged at 16 bits (no
+  banding in skies and fog). It replaces motion blur when both are set and is
+  ignored by the path-traced lane. Shutter 0 keeps the frame sharp and only
+  smooths edges. Use 8-16 samples for slow or overhead shots and 24-36 for fast
+  flights; render time grows with the sample count, so check one still at the
+  fastest moment before the video.
+  For a master, pick prores_4444_mov (10-bit 4:4:4) or lossless_mov
+  (16-bit). One film frame may take up to 600 s; past that the job fails with
+  time_budget_exceeded and the frame number, so lower the samples or the
+  size. A long render that failed or was interrupted resumes from its last
+  60-frame segment with `studio_video_retry` when the scene, the arguments and
+  the app version are unchanged (resumed_from_frame; restart_reason says
+  why it started over). duty 0.25-1 leaves the computer usable during a long
+  job; seconds_per_frame and eta_seconds report its speed.
 - **Bloom** threshold is display luminance; near 0.97 keeps glow on the sun and
   lamps only.
 - **Saturation** applies after tone mapping; shape the palette rather than
