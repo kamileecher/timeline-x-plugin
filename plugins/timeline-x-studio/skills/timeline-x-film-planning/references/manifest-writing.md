@@ -16,6 +16,22 @@ authoritative; these notes avoid the rejections agents hit most often.
 - Send the full manifest only for the first write or a deliberate rebuild.
   Never write scripts or raw MCP clients to echo the whole manifest back.
 
+## Edit the story, the bible and scenes the same way
+
+- scene_updates is a list of `{id, ...changed fields}` for dramatic scenes:
+  title, heading, action, purpose, character_ids, location_id,
+  location_variant_id, time_of_day or dialogue. Rewrite a scene or a line with
+  it, never with a full manifest.
+- A scene's dialogue array replaces its lines. Line n keeps the timing of the
+  old line n; extra old lines are removed; new lines are timed after the last
+  one. The timed edit.dialogue lines and the shot audio lines that voice the
+  scene follow automatically, so do not edit those copies yourself.
+- bible_updates changes characters, locations or props by id (a new id adds the
+  entry whole) and style, palette, global_rules or output_style.
+- story_updates changes title, logline and synopsis.
+- These can go in one write together with shot_updates; they apply in the
+  order story, bible, scenes, shots.
+
 ## Prompts come from direction
 
 - When a shot has direction, its visual_prompt is compiled from it on every
@@ -51,8 +67,8 @@ authoritative; these notes avoid the rejections agents hit most often.
 
 - The user can edit the plan in Film Studio while you work. A "stale film
   manifest revision" error means the stored plan changed. Re-read it with
-  `get_film_manifest`, then re-apply only your own change with shot_updates on
-  the new revision. Never resend your earlier full manifest: it would overwrite
+  `get_film_manifest`, then re-apply only your own change with shot_updates,
+  scene_updates, bible_updates or story_updates on the new revision. Never resend your earlier full manifest: it would overwrite
   the user's edits.
 - Every write invalidates the approvals it affects. Re-approve each gate with
   `approve_film_manifest` once validation passes; no user confirmation is

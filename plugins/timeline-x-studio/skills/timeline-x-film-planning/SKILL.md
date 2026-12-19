@@ -75,7 +75,8 @@ deliverable genuinely unclear, establish a concise treatment before
 generating.
 
 Before writing or editing a FilmManifest, read
-[manifest writing](references/manifest-writing.md): partial shot_updates,
+[manifest writing](references/manifest-writing.md): partial shot, scene,
+bible and story updates,
 compiled prompts, dependencies, dialogue coverage and stale revisions.
 
 Read [intake and continuity](references/intake-and-continuity.md) when a
@@ -324,6 +325,17 @@ Only storyboard gate approval (directly or through `start_scene_queue`) may deri
 ending, timing, visual identity, and continuity contract as binding; never call
 `set_scene_plan` separately or start Scene Manager earlier.
 
+When frame-driven shots continue each other in one scene, let each opening
+still start where the previous shot really ended. Once the previous shot is
+delivered, its real last frame is kept, and an opening still you generate
+for the next shot (`plan_generated_image` with film_shot_id and
+film_frame "opening") uses that frame as its first reference automatically.
+To get this, produce the scene shot by shot: generate a shot with a
+film_shot_range, generate and review the next opening still, bind it, then
+generate the next shot. Bind the new still as the shot's opening frame; the
+delivered frame never replaces it. Shots after a scene change and closing
+stills are unaffected.
+
 For motion-guided AI production (for example a 3D Studio render), save generation_strategy.mode as
 motion-reference and bind the primary motion_reference_media_id from Library to
 each shot before approval when video guidance is wanted. Image-only references
@@ -378,6 +390,18 @@ lip-syncs to them; this changes the shot and may reopen approvals, so say so,
 and pass bind_reference_speech false when the user only wants the audio. Read
 the result's warnings (reference audio must be 2-15 seconds) and unbound reason,
 and listen before production.
+
+Recorded takes are the route for the final film: they keep each character's
+voice the same in every shot. Only when the user asks for a quick spoken draft,
+set direction.audio.native_speech true on the shot instead. The video model then
+voices the timed lines itself, with provider audio on and a start and end for
+every line, but each shot invents its own voices, so say it is a draft. Binding
+takes later replaces it.
+
+Who is seen speaking comes from edit.dialogue delivery (or the shot's blocking).
+The compiled prompt tells the model that the on-screen speaker moves their lips,
+that off-screen, phone and voice-over lines move no visible mouth, and that
+listeners keep their lips closed. Mark each timed line's delivery correctly.
 
 ## Reuse a saved film script
 
@@ -475,6 +499,20 @@ Project. Still review composed frames before claiming visual quality. ChatGPT
 and Claude control their own conversation loops; a tool response cannot force
 a suspended host chat to wake. If the host stops, report the queue_id and resume
 its status check on the next turn rather than claiming completion.
+
+## Review each delivered take
+
+A fresh shot only means its video was generated and recorded, not that it is
+good. Watch every delivered take: identity and wardrobe, the planned action,
+dialogue and lip sync, continuity with the shots around it, and artefacts
+such as melting hands or warped text. Record the verdict with
+`review_film_take`, passing the shot's current output_media_id: approved, or
+retake with a note saying what is wrong. For a retake, fix the cause in the
+plan with `set_film_manifest` shot_updates, then regenerate only that shot
+with `start_scene_queue` and its film_shot_range, and review the new take,
+which starts unreviewed. Ask before regenerating when the user has not
+already asked for paid generation, and report which shots are approved and
+which still need a retake.
 
 ## Quality gate
 
