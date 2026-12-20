@@ -500,6 +500,34 @@ and Claude control their own conversation loops; a tool response cannot force
 a suspended host chat to wake. If the host stops, report the queue_id and resume
 its status check on the next turn rather than claiming completion.
 
+## Revise the screenplay by quoting it
+
+To reword a scene, or to add, cut or reword dialogue lines, use
+`revise_film_script` instead of resending the scene. Each edit quotes the
+exact current words it changes and gives a reason: replace swaps the quoted
+span, insert_line_after or insert_line_before adds a line next to the line
+whose text holds the quote, and delete_line removes that line. Quote enough
+words to match one place only. The whole revision applies or none of it, so a
+quote that no longer matches (the user edited the scene meanwhile) rejects it;
+read `get_film_manifest` again and quote the current text. Inserted lines get
+their own time after the line before them, and the shots that voice a changed
+line become stale. It saves at once without asking; afterwards tell the user
+each change as before and after with its reason. Use `set_film_manifest`
+scene_updates for structural changes such as the cast or location.
+
+## Screenplay versions
+
+Every change to the screenplay (story title, logline and synopsis, and each
+scene's heading, text, cast, place, time and dialogue) is recorded as a
+version with when, who and why. When the user asks for an earlier screenplay
+("go back to yesterday's version", "what did you change?"), find it with
+`list_film_script_versions`, show the difference with
+`compare_film_script_versions` (a version against another or against the
+current one), then bring it back with `restore_film_script_version`. A restore
+is a new version and one undo step; shots, frames and the visual bible stay as
+they are, scenes removed since are not recreated, and scenes added since are
+kept. Report what the restore changed and anything it could not bring back.
+
 ## Fit shots to the video model
 
 A shot longer than its video model generates in one request fails production.
@@ -508,9 +536,9 @@ model's length limit, call `fit_film_shots_to_model` with the current
 revision (and `model` when the user changed it). Pending shots are adapted to
 the model, and each too-long shot is split into pieces that continue one
 take: the first piece keeps the id, later pieces get new ids and
-`split_from_shot_id`, beats and timed lines are divided at beat boundaries,
+split_from_shot_id, beats and timed lines are divided at beat boundaries,
 and what followed the shot follows its last piece. Delivered shots never
-change. Read `skipped`: shots driven by a reference video, a Studio range,
+change. Read skipped: shots driven by a reference video, a Studio range,
 reference audio, storyboard candidates or a manual prompt are not split; plan
 those by hand. A new piece has no opening still; the scene queue draws it
 from the previous piece's real last frame right before that piece's video.
@@ -520,7 +548,7 @@ from the previous piece's real last frame right before that piece's video.
 Within a scene, a shot's opening still drawn after the previous shot was
 delivered starts from that shot's real ending. To do this automatically for a
 whole range, ask the user (each still is a paid image) and start the queue
-with `start_scene_queue` and `chain_opening_stills` set to true. A still that
+with `start_scene_queue` and chain_opening_stills set to true. A still that
 waits for visual review stops that shot: review it, bind it as the shot's
 first frame, then retry the shot.
 
@@ -536,7 +564,9 @@ plan with `set_film_manifest` shot_updates, then regenerate only that shot
 with `start_scene_queue` and its film_shot_range, and review the new take,
 which starts unreviewed. Ask before regenerating when the user has not
 already asked for paid generation, and report which shots are approved and
-which still need a retake.
+which still need a retake. `assemble_film_rough_cut` labels a retake clip red
+with the review note as a clip marker, and a stale take orange, so the rough
+cut shows what is left; its receipt lists them in retake_videos.
 
 ## Quality gate
 

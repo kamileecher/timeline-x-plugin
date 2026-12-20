@@ -198,10 +198,10 @@ writing, a single clip, or a few manually reviewed variants.
    chronological subset with byte-equivalent prompt, dependency, inheritance,
    and image/motion-reference fields. Omit fresh shots while retaining their ids as
    dependencies; the selected range does not bypass approval or continuity.
-   A split piece (`split_from_shot_id`) without an opening still is valid: the
+   A split piece (split_from_shot_id) without an opening still is valid: the
    queue draws it from the previous piece's delivered last frame before its
    video, so include that previous piece in the range or produce it first.
-   Pass `chain_opening_stills` only after the user agrees to one paid image
+   Pass chain_opening_stills only after the user agrees to one paid image
    per continuing shot. If a shot is longer than its model allows, call
    `fit_film_shots_to_model` before starting the queue.
 6. Do not also call `generate_video`, `import_media`, or `add_video_layer` for
