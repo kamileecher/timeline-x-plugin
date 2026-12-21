@@ -307,7 +307,12 @@ still missing,
 videos shorter than their shot, stale videos and transitions it had to skip.
 Run it after voicing dialogue and attaching storyboard stills, to watch the
 animatic before paying for video, and again after each delivery or
-regeneration: it replaces its earlier track.
+regeneration or plan change: it updates the same track. New shots are added,
+dropped shots removed, untouched clips retimed, and planned transitions and
+fades applied. Clips the user edited stay; tell the user what the preserved,
+unlinked and edit_changed fields report. A clip deleted by hand comes back, so
+disable a clip to keep it out. Use replace_previous: false only when the user
+asks for a separate copy; later runs do not update that copy.
 
 For a transition it skipped, or when you place shots yourself, apply the cut
 with `add_transition` on the two shot layers: dissolve → preset fade,
