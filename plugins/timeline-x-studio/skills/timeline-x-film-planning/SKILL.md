@@ -213,6 +213,22 @@ optional edit plan to the FilmManifest written with `set_film_manifest`:
   sound offset in frames and its motivation (a look, a line, an action). A
   boundary without an entry is a plain hard cut; prefer hard cuts and use
   dissolves or fades only for a change of time or place;
+- on a cut inside a scene, say what it does to the frame with handoff:
+  continue when the next shot picks up this frame (same angle or closer on
+  the same axis; its opening still is drawn from the delivered last frame),
+  reverse for the other side of the same moment, reset for a new composition
+  (both of these are produced on their own). Add lead_out, what is visible just
+  before the cut, and match, the detail both sides share; they go into the
+  outgoing and incoming shot prompts;
+- when a scene ends on a transition the screenplay names (DISSOLVE TO, SMASH
+  CUT TO), set the scene's transition_out instead of an edit.cuts entry for
+  that boundary; it is editorial and never stales a delivered shot. An
+  edit.cuts entry for the same boundary wins, so keep them in agreement;
+- give shots filmed from one camera position the same camera_setup_id (CS01,
+  CS02 ...) and use as few setups as the scene allows. The prompt tells each
+  one to keep the setup's camera position, height, lens and background, and a
+  shot from a setup already delivered draws its opening still with that
+  setup's frame as reference. A setup belongs to one scene;
 - when the film opens from black or ends on a fade out (the screenplay's
   FADE IN / FADE OUT), set edit.fade_in_frames or edit.fade_out_frames: the
   number of frames of the first or last shot the fade takes, at most that
@@ -401,7 +417,12 @@ with the shot_id instead of assembling `produce_dialogue` lines by hand. It
 reads the shot's direction.audio.lines, uses the voices already saved for this
 film (the Film Studio Dialogue panel) and places each take on the saved track.
 For the first call pass track_id and the voices the user chose, by character
-id; never invent a voice. Every line needs explicit start and end seconds, and a
+id; never invent a voice. Once the user picks a character's voice, store it in
+visual_bible.characters[].voice (backend, voice_id, model, and language, speed
+or manner when they differ): every later dialogue call uses it, the Dialogue
+panel's saved voices and the call's voices override it, and setting it does
+not stale any shot. Keep stage directions such as (laughs) out of the spoken
+text: put them in the line's parenthetical, or the voice reads them aloud. Every line needs explicit start and end seconds, and a
 take longer than its slot fails instead of being cut. By default the takes are
 then bound to the shot as reference speech, so a reference-speech video model
 lip-syncs to them; this changes the shot and may reopen approvals, so say so,
@@ -546,6 +567,86 @@ is a new version and one undo step; shots, frames and the visual bible stay as
 they are, scenes removed since are not recreated, and scenes added since are
 kept. Report what the restore changed and anything it could not bring back.
 
+## Hand the screenplay to writers and crews
+
+Write the film as a file with `export_film_screenplay` (ADR 0514). It goes
+into the project folder under Exports/Film and never changes the film. Use
+fountain for most screenwriting apps (Highland, Fade In, Beat, WriterSolo),
+fdx for Final Draft, shot_list_pdf for a printable list of every shot with
+its opening still, camera, setup, action and lines, and shot_list_csv for
+the same rows in a spreadsheet. The screenplay keeps each scene id as its
+scene number (#D01#), each line's delivery as V.O., O.S. or ON PHONE, and
+each scene's transition_out as its closing transition.
+
+When the user brings a screenplay written or edited elsewhere, read it with
+`import_film_screenplay`, by the file's absolute path or as pasted text. It
+writes nothing. It returns the scenes mapped onto the open film:
+- A scene whose number names a manifest scene keeps that id (matched).
+- Speakers and locations are matched by name; the rest are marked new.
+- The deliveries give each off-screen, phone or voice-over line.
+- removed_scene_ids lists scenes the file no longer has.
+
+Then write the result in one `set_film_manifest` call:
+- Add the new characters and locations to the visual bible.
+- Author each new scene's frames, purpose and location variant.
+- Turn the deliveries into edit.dialogue lines.
+- Set transition_out from the file's closing transitions.
+- Keep removed scenes unless the user says to drop them.
+
+Shots of a rewritten scene go stale as usual. Report which scenes changed,
+which are new and which the file left out.
+
+To hand the edited picture to CapCut, use `package_interchange_export` with
+format capcut. It writes a draft folder that the user copies into the CapCut
+drafts folder. Overlapping clips become straight cuts there.
+
+## Previs the film in 3D Studio
+
+Before paid video, the user can see the blocking. Run
+`stage_film_in_studio` with the current revision, or pass dry_run first to
+see the plan (ADR 0515). It is free and local. Each screenplay scene becomes
+one Studio scene with these parts:
+- clay mannequins on one line of action;
+- one camera per shot, or per shared camera setup, all on one side of the line;
+- a cut at each shot start;
+- a light rig from the time of day.
+
+The previs reads each shot's shot_size, its framing, angle and lens words,
+and the first-frame blocking. Fill those in for the shots the user cares
+about before staging; whatever is missing comes back in a shot's defaults.
+
+The previs also plays what the shots say:
+- the camera move the movement words name, on that shot's own camera;
+- the stage actions a mannequin can show: approach, enter, exit, and turn
+  toward or away;
+- the dialogue. A recorded take bound to a shot by `produce_film_dialogue`
+  is placed on its speaker at the same time, and the mouth follows its sound.
+  Every other on-screen or phone line opens the mouth on each word, timed
+  from the text.
+
+Write the move in the shot's camera movement and the action in a timed beat
+or a blocked subject's action, naming who it is toward. Props, gestures and
+anything else it cannot play come back as warnings. Report them as such, not
+as a finished previs. Record the voices first when the user wants the mouths
+to match them; voice_sync in the result says how each take was synced.
+
+Each shot is then bound to its previs frames. By default the tool leaves
+alone shots that already have a delivered take or that are bound to another
+Studio scene, because a new binding would stale the take. Use bind all only
+when the user asks to rebind them. Running the tool again rebuilds only what
+the previs owns and keeps anything the user added to those scenes. To show
+the previs, open 3D Studio with `studio_open`.
+
+Once the user has looked at the previs or reframed its cameras, run
+`apply_film_previs`. It measures what each previs shot really frames at its
+first frame. Where the user moved a previs camera, it writes the measured
+size and angle back to the shot, so the plan follows the previs; untouched
+cameras leave the shots as written. With motion_reference true it also
+renders each shot's previs clip and binds it as the shot's main video
+reference (Video 1), with no opening or closing still. Rendering takes about
+a second per frame, so say so before a long film. Both writes stale a
+delivered take, so those shots are left alone unless the user asks.
+
 ## Fit shots to the video model
 
 A shot longer than its video model generates in one request fails production.
@@ -596,6 +697,12 @@ speech, the spoken words against the script (local Whisper, no cost), speech
 the model invented in a shot voiced in post, clipping and a take shorter than
 its shot. Its findings point at what to look at; they never replace watching,
 and a clean report does not prove identity, action or lip sync.
+
+When you review a take that a later shot continues, also pass ending to
+`review_film_take`: one objective line (at most 160 characters) on how the
+take really ends, such as who stands where, facing what, holding what. The
+next shot's opening still is drawn from it beside the delivered last frame,
+so write it whenever the take ends differently from continuity_out.
 
 After three generated takes of one shot without an approved one (the finding
 take-attempt-limit, and take_attempts in the `set_film_manifest` receipt),
