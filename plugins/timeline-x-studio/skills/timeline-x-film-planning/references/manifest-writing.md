@@ -52,8 +52,9 @@ authoritative; these notes avoid the rejections agents hit most often.
 
 - Shots cover frame 0 to duration_frames with exact, gap-free ranges inside
   their scene and within the selected model's duration limit.
-- Every shot lists the chronologically previous shot in depends_on_shot_ids
-  (the first shot has none); a dependency may never point forward.
+- depends_on_shot_ids records story order and causality; it is optional and
+  never points forward. It does not make a shot wait or go stale. A split piece
+  must list the piece it continues.
 - A scene's dialogue must equal the ordered direction.audio.lines of its shots,
   each line assigned to exactly one shot, with speakers that are active
   characters in that shot and line ends inside the shot.

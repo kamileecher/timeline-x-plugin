@@ -244,7 +244,25 @@ approval is refused while any of these craft checks fails:
 - a timed line with more than 3.6 words a second.
 
 A long dialogue in one angle and a scene shot in one size are reported without
-blocking. Plans read from a reference video or a 3D Studio scene carry
+blocking. These are reported too and do not block approval; fix them before
+paying for video:
+
+- a straight cut that changes the size by only one step on the same subjects
+  from the same side (the 30-degree rule): change two steps, the camera side
+  or the subject;
+- more than two speakers in one shot, or more than four characters in it;
+- a shot voiced by the video model (reference or native speech) that runs
+  over 2 s longer than its lines: the model invents speech to fill it;
+- a shot over 5 s with no line and at most one beat (dead air), unless it
+  establishes;
+- more than three beats in under 8 s, more than one camera move, or four
+  acting subjects in one shot;
+- speech in the last half second of a shot that a split piece continues;
+- a character or prop descriptor that names a location or an action: it is
+  pasted into every shot, so keep it to appearance.
+
+Read [acting and editing](references/acting-and-editing.md) to direct
+performances, pick a coverage plan and cut the rough edit. Plans read from a reference video or a 3D Studio scene carry
 shot_plan_origin reference: the reference decides their coverage, so these
 checks only report there.
 
@@ -548,7 +566,10 @@ from the previous piece's real last frame right before that piece's video.
 Within a scene, a shot's opening still drawn after the previous shot was
 delivered starts from that shot's real ending. To do this automatically for a
 whole range, ask the user (each still is a paid image) and start the queue
-with `start_scene_queue` and chain_opening_stills set to true. A still that
+with `start_scene_queue` and chain_opening_stills set to true. Only shots that
+really continue the previous one are chained: same scene, location and time,
+a cut or match cut, and a character carried across the cut. Every other shot
+runs in parallel. A still that
 waits for visual review stops that shot: review it, bind it as the shot's
 first frame, then retry the shot.
 
@@ -567,6 +588,25 @@ already asked for paid generation, and report which shots are approved and
 which still need a retake. `assemble_film_rough_cut` labels a retake clip red
 with the review note as a clip marker, and a stale take orange, so the rough
 cut shows what is left; its receipt lists them in retake_videos.
+
+Measure each take with `inspect_film_take` before you watch it. It decodes the
+take on this computer and reports black or frozen picture, a cut the model
+made inside the take, a tail the next piece cannot open on, missing or silent
+speech, the spoken words against the script (local Whisper, no cost), speech
+the model invented in a shot voiced in post, clipping and a take shorter than
+its shot. Its findings point at what to look at; they never replace watching,
+and a clean report does not prove identity, action or lip sync.
+
+After three generated takes of one shot without an approved one (the finding
+take-attempt-limit, and take_attempts in the `set_film_manifest` receipt),
+stop retrying the same prompt: rewrite the shot (a simpler action, fewer
+people, another size, a split) or tell the user what keeps failing.
+
+Every `set_film_manifest` receipt carries revision_impact: the delivered takes
+the write made stale (newly_stale, with the reasons and the recorded cost of
+each take), their regenerate_cost_usd and how many delivered takes stay valid.
+When a change would stale delivered takes the user did not ask to redo, say
+which ones and what regenerating them costs before you go on.
 
 ## Quality gate
 
