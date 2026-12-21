@@ -300,7 +300,10 @@ Call `assemble_film_rough_cut` with the manifest revision to put the picture on
 the Timeline in one undo step: a Film rough cut track holds each shot's
 produced video at its planned frames, and every shot without video yet shows
 its storyboard still, so the film plays as an animatic against the voiced
-dialogue. It applies the dissolves, fades through black and whip pans of
+dialogue. Each video's own sound goes on a Film rough cut sound track, grouped
+with its clip, and the bound recordings that take already speaks are switched
+off; tell the user about shots in sound.overlapping_dialogue_shot_ids, where a
+line may be heard twice. It applies the dissolves, fades through black and whip pans of
 edit.cuts by borrowing the outgoing tail, fades the first and last shot from and
 to black by edit.fade_in_frames and edit.fade_out_frames, and reports the shots
 still missing,
