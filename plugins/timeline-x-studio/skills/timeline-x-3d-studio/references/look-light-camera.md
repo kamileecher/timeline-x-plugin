@@ -52,6 +52,22 @@ it, not only the opening one:
   scene, so keep ambient at 0–0.6 and add light with the sun key instead. In a
   code layer, aim the sun light from the sky's elevation and azimuth so the lit
   side, the shadows and the bright part of the sky agree.
+- **Shape the sky.** The sky also takes sun_size (1 real, 2–4 a cinematic sun
+  at golden hour), haze (0.005 clear, 0.02–0.05 a glow around a low sun) and
+  dome_clouds coverage and density (0 coverage for a clear sky, 0.9 and above
+  for overcast). These clouds are painted on the dome: they have no depth and
+  cast no shafts.
+- **Colour the fill.** ambient_colors tints the hemisphere fill: sky from
+  above, ground from below. Physical materials also reflect it, so a cool sky
+  fill against a warm key or a coloured night fill reaches the highlights.
+- **Bake the bounce.** light_probes ({ spacing, bounces, intensity }) bakes the
+  light that bounces off still surfaces into a probe grid: walls tint what
+  stands beside them, corners and undersides darken, and interiors stop
+  looking flat. It shows in the editor and in every raster output. Use spacing
+  1–2 m for rooms and 3–6 m for large sets, bounces 1, intensity 1. Only
+  objects that never move or change bounce light; characters and animated
+  props receive it. The bounce comes from the scene's own lights, so a set lit
+  only by the sky or an HDRI gains little. The soft_window rig turns it on.
 - **Light with a cause.** One motivated key, sky or HDRI fill, soft shadows,
   ambient occlusion for contact, and warm bounce or coloured fill where the
   ground or walls would give it.
@@ -232,7 +248,8 @@ followed; check the warnings and the frames before planning the film.
 For a quick lighting setup, the set_light_rig edit of `studio_scene_edit`
 places a named rig (soft_daylight, golden_hour, overcast, soft_window, night,
 noir, neon, silhouette) around the subject as seen from the program camera at
-the given frame, and sets exposure, ambient, sky, fog and background to match.
+the given frame, and sets exposure, ambient and its fill colours, sky (with sun
+size, haze and dome clouds), fog and background to match.
 A new rig replaces the previous one; the scene's own unlocked lights are hidden
 unless keep_lights is true. Each rig is a starting point: render a frame and
 adjust the rig_ lights like any other light.

@@ -14,6 +14,21 @@ undo/reopen. Transform, timing and hierarchy edits retain unchanged GPU resource
 GLB templates share immutable geometry/images with independent skeletons/materials.
 Caches are bounded session data and are never persisted as Project authority.
 
+## Screen-space GI final renders
+
+When the engine contract reports screen_space_gi_final_lane, `studio_render`
+and `studio_video_start` also accept render_mode "final_raster_gi" with
+samples as converging frames (8-256 for a still, 8-96 per video frame, default
+48). It lights the same final-lane scene with screen-space bounce light and
+contact shadowing on the GPU: much faster than path tracing and free of noise,
+so prefer it for a livelier final video when the user did not ask for path
+tracing. It misses light bounced from surfaces outside the frame; for a hero
+still or an enclosed interior lit mostly by bounce light, use path tracing.
+It refuses depth of field and orthographic cameras with
+`studio_final: unsupported_scene`; denoise is not accepted. Everything else
+(fog, particles, bloom, motion blur, light shafts, smoke, skin) finishes as in
+the path-traced mode.
+
 ## Path-traced final renders
 
 When the engine contract reports path_traced_final_lane, `studio_render` and
