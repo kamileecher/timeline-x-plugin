@@ -647,6 +647,11 @@ reference (Video 1), with no opening or closing still. Rendering takes about
 a second per frame, so say so before a long film. Both writes stale a
 delivered take, so those shots are left alone unless the user asks.
 
+The same three steps are buttons in Film Studio, behind the 3D previs button
+in the toolbar. The button's dot shows whether the previs matches the
+current plan. When the user works in Film Studio, point them there instead
+of calling the tools.
+
 ## Fit shots to the video model
 
 A shot longer than its video model generates in one request fails production.

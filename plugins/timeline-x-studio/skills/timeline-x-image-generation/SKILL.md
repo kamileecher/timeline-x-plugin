@@ -129,7 +129,7 @@ development and does not imply Timeline placement.
 ## Image Studio runs
 
 Use the `image_studio_*` tools when the user wants Library images made the way
-Image Studio makes them: 1-4 variants of one prompt, a preset shape, the
+the Image Studio engine makes them: 1-4 variants of one prompt, a preset shape, the
 Project design style, a Film shot still or character sheet, or new versions of
 an existing Image Studio image (`family_of`). They are Library-only; for a
 Timeline slot or an in-place layer revision use the plan → generate pair below.
@@ -143,8 +143,9 @@ Timeline slot or an in-place layer revision use the plan → generate pair below
   refused (above the cost limit or not priceable) and nothing was sent; do not
   retry it unchanged. Never describe a run as started before the result says so.
 - Follow the run with `image_studio_wait` (at most 55 seconds per call) or
-  `image_studio_get_job`. Variants with `needs_person_review` wait for the person
-  in Image Studio → Review; there is no tool to approve them for the person.
+  `image_studio_get_job`. Variants with `needs_person_review` are not delivered:
+  Image Studio has no review window, and there is no tool to approve them for
+  the person. Tell the person, and suggest configuring an automatic reviewer.
 - A `film` target (`shot` with `shot_id` and `frame`, or `character-sheet` with
   `subject_id` and `preset`) is compiled from the FilmManifest without changing
   it. Binding the result to the Film stays in Film Studio.
