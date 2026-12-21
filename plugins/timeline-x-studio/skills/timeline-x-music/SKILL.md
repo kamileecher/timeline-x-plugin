@@ -48,9 +48,10 @@ worker URLs, download URLs, executable names or credentials in music requests.
 
 - LoRA: read `music_studio_lora_list` and pass chosen names with a scale in the
   plan's adapters. For a catalogue LoRA (catalogId set) scale 1 is its trained
-  strength and its trigger word is added to the style for you. Downloading,
-  importing or removing LoRA is the user's action in the Music Studio window;
-  never invent a name. Instrumentals take the instrumental LoRA on their own.
+  strength and its trigger word is added to the style for you. The catalogue
+  ids are in `references/yue2-lora-catalogue.md`; one that is not installed is
+  downloaded when a song first names it. The user adds other LoRA files through
+  Settings → Models → YuE2 → open folder; never invent a name. Instrumentals take the instrumental LoRA on their own.
 - Advanced: the plan's advanced sets compositions (different songs) and
   variations (different takes); each extra track becomes its own run and Library
   song, listed in the generate job's variations. Keep compositions × variations
@@ -68,7 +69,7 @@ worker URLs, download URLs, executable names or credentials in music requests.
   whole song up to 600 s) the same tool makes the song longer instead: it goes
   on from its last frame, so ask for it when the user wants more of a song they
   like rather than a new one.
-- Mastering is a Music Studio setting the user chooses (off, streaming -14 LUFS,
+- Mastering is a setting the user chooses in Settings → Models (off, streaming -14 LUFS,
   loud -9 LUFS); every new take follows it. A job's audio is already mastered
   when the setting is on, so do not add loudness normalisation on top.
 
@@ -78,7 +79,7 @@ the takes in one job. Follow any job with `music_studio_wait` (it returns when
 the job ends or after at most 55 seconds; call again while `done` is false)
 instead of polling `music_studio_get_job`. Job replies are summaries; ask for
 `detail: "full"` only when the score or lyrics text is needed. Take count
-follows the Music Studio setting unless `advanced.variations` is given; when
+follows Settings → Models unless `advanced.variations` is given; when
 `result.takes` is present, offer the `best` take first.
 
 To review the score before audio, call `music_studio_plan`, wait for it, then
