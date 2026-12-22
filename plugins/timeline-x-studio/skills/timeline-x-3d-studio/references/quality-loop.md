@@ -7,23 +7,53 @@ looked at from several angles is not done, however correct its data is.
 ## The loop (at least three rounds)
 
 1. **Render, do not imagine.** Capture the shot with `studio_render` and
-   preview true, and look at the returned image.
-2. **Turn the hero around it.** Render the main object with turntable
-   (angles front, three_quarter, side, back, top). A model that only works
-   from the camera's side breaks the first time the camera moves; the back
-   and top show missing faces, floating parts and flat fill.
-   For an animal or character drawn by a code layer, give turntable the
-   layer as object_id and the name the program gave that object (its
-   .name) as part, so only that one is framed.
-3. **Judge the post separately.** Render the same frame again with nopost
+   preview true, and look at the returned image. Read the numbers beside it
+   too: warnings name what makes the frame flat, and exposure gives its
+   brightness as displayed (0–1). A lit daytime or studio frame usually has a
+   median of 0.25–0.6, a p95 above 0.6 and almost nothing clipped; a night
+   frame is darker but still needs a p95 above 0.3 for its subject. Compare
+   the numbers between rounds instead of guessing whether it got brighter.
+2. **Look over it from every side.** Call `studio_scene_review` for the same
+   frame. Read the findings first: each names a thing that hangs above, sits
+   inside or passes through something, how far, how many pixels that is in the
+   shot, and the fix. Put every fault right, worst first; set holds the position
+   to type in. A look may be meant: a balloon, a lamp on a thin wire. Decide it
+   from the close look, and pass its id in accept when it is right, so it stays
+   quiet. A scattered set has one cause: the rule that gives each its
+   height. Put the lowest point of each, after its own size and turn, on the
+   surface that is drawn under it, and change that rule, not one rock. When
+   a table stands at the wrong height, its fix says what on it is right
+   then: move only what a finding names. Then call it again until no fault
+   is left. checked says what was left alone, sampled or not judged; when it
+   counts crossings between lone meshes, give each object its own named
+   Group. Then look at the sheet: the shot, the other sides, a view at ankle
+   height and close looks at the findings, for missing faces, wrong scale,
+   flat fill and parts that only work from the camera's side. What stands in
+   front of a side view is left out as a whole, a wall, a tree or a chair;
+   sheet names it, and it is not a mistake.
+3. **Turn the hero around.** Give `studio_scene_review` the main object as
+   object_id (and as part the name the program gave it, its .name, for an
+   animal or a character drawn by a code layer), and every view turns around
+   that one thing. When one of those sides has to be judged large, render it
+   with `studio_render` turntable.
+4. **Hold it against the reference** when the scene follows a picture or a
+   video. Pass its media id as reference: a whole frame gives the difference in
+   brightness, colour and warmth, the main colours of both and the zones that
+   differ most; a single object also gives its outline (missing, extra, width
+   to height) from the angle that fits best, which a front and a back can
+   share. An outline needs a cut-out or a plain backdrop, so cut a photo out
+   first with `remove_image_background`. Take the numbers as directions for
+   the next round, look at the comparison picture yourself, and never call the
+   result a match because a number is small.
+5. **Judge the post separately.** Render the same frame again with nopost
    true. If the plain frame is weak, fix light and material first; bloom and
    grade cannot rescue it. If post hides detail (crushed shadows, everything
    glowing), lower it.
-4. **Write the critique as a short list** before editing, worst first:
+6. **Write the critique as a short list** before editing, worst first:
    silhouette, proportion and scale, light direction and contrast, material
    response, depth layers, motion. Name the object and the change for each
    line ("lamp glass reads as plastic: transmission 1, roughness 0.05").
-5. **Fix only that list,** render the same views again and compare with the
+7. **Fix only that list,** render the same views again and compare with the
    previous round. Stop after three rounds only if nothing on the list is
    left; otherwise keep going.
 

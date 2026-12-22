@@ -106,6 +106,14 @@ believable source. The words are in [look and light](../../timeline-x-image-gene
 | Practicals | point or area lights at the fixture, with the fixture's material emissive |
 | Soft studio | the built-in studio light or an HDRI environment, with soft variance shadows |
 
+A shadow needs both halves: render.shadows on for the scene and cast_shadow on
+in the light's settings. A reflection needs something to reflect: an HDRI, the
+sky, or render.studio_light, which also works at 0.3–0.6 as quiet fill beside a
+key light. A scene created without render settings starts with all of this; a
+scene that sets its own render settings gets exactly what it says. The
+`studio_render` reply names a missing half as shadows_off, no_shadow_light or
+no_reflections.
+
 Light that changes over time is keyed, not faked with transforms. A
 set_property_track edit in `studio_scene_edit` keys light.intensity and
 light.color on a light, and emission.intensity, emission.color,

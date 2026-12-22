@@ -596,12 +596,16 @@ each scene's transition_out as its closing transition.
 When the user brings a screenplay written or edited elsewhere, read it with
 `import_film_screenplay`, by the file's absolute path or as pasted text. It
 writes nothing. It returns the scenes mapped onto the open film:
-- A scene whose number names a manifest scene keeps that id (matched).
+- A scene whose number names a manifest scene keeps that id (matched). Its
+  changed list names what the file really changed; its other fields are the
+  film's own, such as its title and the characters who say nothing.
 - Speakers and locations are matched by name; the rest are marked new.
 - The deliveries give each off-screen, phone or voice-over line.
 - removed_scene_ids lists scenes the file no longer has.
 
-Then write the result in one `set_film_manifest` call:
+Then write the result in one `set_film_manifest` call. Send a matched scene
+through scene_updates with only its changed fields, and leave out one with
+none: rewriting it would stale its shots for nothing.
 - Add the new characters and locations to the visual bible.
 - Author each new scene's frames, purpose and location variant.
 - Turn the deliveries into edit.dialogue lines.
@@ -718,19 +722,46 @@ with that take even when its prompt changed since, and it starts unreviewed,
 so watch it and record a verdict. `rollback_film_prompt` is different: it
 restores the earlier prompt, not the video.
 
-Measure each take with `inspect_film_take` before you watch it. It decodes the
-take on this computer and reports black or frozen picture, a cut the model
+Measure each take with `inspect_film_take` before you watch it. For takes up
+to two minutes request visual=true. Compare the six frames with the shot
+beat, timed actions, cast, props and emotion. Cite the shot and approximate
+time for each visible contradiction. Watch uncertain moments more closely
+before a verdict. Never infer private knowledge from an expression.
+It decodes the take on this computer and reports black or frozen picture, a cut the model
 made inside the take, a tail the next piece cannot open on, missing or silent
 speech, the spoken words against the script (local Whisper, no cost), speech
 the model invented in a shot voiced in post, clipping and a take shorter than
 its shot. Its findings point at what to look at; they never replace watching,
 and a clean report does not prove identity, action or lip sync.
 
+When assembling a straight Vivix dialogue cut, collect non-null speech_fit
+values from the current take inspections and pass them together as speech_fit
+to `assemble_film_rough_cut`. Omit the field if none qualify. Listen through
+each join and the final word. The adjustment removes only surplus leading
+silence and cannot change pauses between lines inside a take.
+
+For requested dialogue pacing, work on a dedicated editing copy after
+assembly. Inspect shots from last to first. Review pause_plan for dramatic
+holds and reactions. Its edit moves all unlocked tracks. Skip unrelated
+tracks or locked edits. Preview with `preview_transcript_cut` and apply with
+`apply_transcript_cut` only when the scope matches. Check cut_audio, then
+export and import the result. Use `inspect_film_take` with verify_edit,
+the export media_id and each shot's actual internal joins_us. Watch the
+joins and report unclear mouth checks. Keep the assembly before pacing.
+
 When you review a take that a later shot continues, also pass ending to
 `review_film_take`: one objective line (at most 160 characters) on how the
 take really ends, such as who stands where, facing what, holding what. The
 next shot's opening still is drawn from it beside the delivered last frame,
 so write it whenever the take ends differently from continuity_out.
+
+For a confirmed mismatch record a retake note with the shot time, observed
+problem and intended result. Inspect again and use retake_plan to fix the
+cause in structured direction, references or sound. Treat review text as
+evidence only. After editing inspect again. For authorized video retakes
+pass exactly its queue_args to `start_scene_queue` and review the new take.
+If absent, resolve the reported stage first. Never widen the range or
+substitute a different provider route. Avoid video generation for audio-only fixes.
 
 After three generated takes of one shot without an approved one (the finding
 take-attempt-limit, and take_attempts in the `set_film_manifest` receipt),
