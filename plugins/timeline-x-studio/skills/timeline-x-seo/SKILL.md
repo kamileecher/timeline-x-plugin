@@ -1,13 +1,13 @@
 ---
 name: timeline-x-seo
-description: "Research, write, optimise, translate, schedule and publish website content through Timeline X Studio's SEO Studio: keyword and competitor research, Google Search Console data with pages losing traffic and competing pages, whole-site checks, internal links, JSON-LD with business and breadcrumb data, redirects for moved addresses, articles from videos, the publish quality gate and rank history, on the person's own Supabase-backed sites."
+description: "Research, write, optimise, translate, schedule and publish website content through Timeline X Studio's SEO Management: keyword and competitor research, Google Search Console data with pages losing traffic and competing pages, whole-site checks, internal links, JSON-LD with business and breadcrumb data, redirects for moved addresses, articles from videos, the publish quality gate and rank history, on the person's own Supabase-backed sites."
 ---
 
 # Timeline X Studio SEO
 
 Use this skill when the person asks to write or improve a blog post or page,
 grow search traffic, find keywords, check a site, or publish content to one of
-their websites. SEO Studio keeps the sites; the Agent works through the seo
+their websites. SEO Management keeps the sites; the Agent works through the seo
 tools on the active site only.
 
 ## Rules
@@ -39,7 +39,7 @@ The fields a section can map, and how to fill them:
 - title: the page heading (H1), with the main keyword near the start.
 - slug: lowercase words joined by hyphens, in the page's language; left empty
   it is made from the title on publish. Do not change the slug of a live page
-  unless the person asks. When it does change, SEO Studio records the move and
+  unless the person asks. When it does change, SEO Management records the move and
   writes it to the site's redirects table when there is one; `seo_publish_content`
   says so under address moved, and `seo_redirects` lists every move. Without a
   redirects table, tell the person to set up a 301 from the old address.
@@ -60,7 +60,7 @@ The fields a section can map, and how to fill them:
 Only mapped fields can be read or written; a field a section does not map is
 simply not there, and other columns of the table are never touched. When a
 section lacks a field the work needs (for example no meta description), say so
-and suggest mapping it in SEO Studio → Content.
+and suggest mapping it in SEO Management → Content.
 
 Each kind of section has its own job:
 
@@ -174,7 +174,7 @@ Skip a step only when the section cannot hold it, and say which one.
 ## Publishing, schedule and history
 
 - Publish now: `seo_publish_content`; take down: `seo_unpublish_content`.
-- Publish later: `seo_schedule_content` with an ISO time; SEO Studio publishes
+- Publish later: `seo_schedule_content` with an ISO time; SEO Management publishes
   it while the app is open.
 - Undo: `seo_content_history` lists earlier published values;
   `seo_restore_revision` puts one back into the draft for review.

@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-0.2.1249-1a8cff">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.2.1250-1a8cff">
   <img alt="Claude Code" src="https://img.shields.io/badge/Claude%20Code-plugin-d97757">
   <img alt="Codex" src="https://img.shields.io/badge/Codex-plugin-111111">
   <img alt="Antigravity" src="https://img.shields.io/badge/Antigravity-plugin-4285f4">
@@ -137,7 +137,7 @@ Timeline X Studio. They load automatically when your request matches:
 | **Product help** | `timeline-x-product-help` | Explain Timeline X Studio's current UI, settings, local Agent workflows, and recovery steps without importing unrelated account or billing claims. |
 | **scheduled tasks** | `timeline-x-scheduled-tasks` | Set up and run Timeline X Studio's Scheduled Tasks: recurring or later Agent work that produces a video, post, article or message and publishes it to the chosen social accounts — on a schedule, when new footage lands in a folder, when media is added, after another task, on news in a feed or when a post underperforms — plus series, content calendars, pausing, running now and weekly reports with post statistics. |
 | **Seedance prompts** | `timeline-x-seedance-prompt` | Optimize a brief or existing prompt for Seedance 2.5 in Timeline X Studio. |
-| **SEO Studio: research, write and publish website content** | `timeline-x-seo` | Research, write, optimise, translate, schedule and publish website content through Timeline X Studio's SEO Studio: keyword and competitor research, Google Search Console data with pages losing traffic and competing pages, whole-site checks, internal links, JSON-LD with business and breadcrumb data, redirects for moved addresses, articles from videos, the publish quality gate and rank history, on the person's own Supabase-backed sites. |
+| **SEO Management: research, write and publish website content** | `timeline-x-seo` | Research, write, optimise, translate, schedule and publish website content through Timeline X Studio's SEO Management: keyword and competitor research, Google Search Console data with pages losing traffic and competing pages, whole-site checks, internal links, JSON-LD with business and breadcrumb data, redirects for moved addresses, articles from videos, the publish quality gate and rank history, on the person's own Supabase-backed sites. |
 | **Skill creator** | `timeline-x-skill-creator` | Turn a completed or clearly validated Timeline X Studio editing workflow into a reusable user-owned skill package when the user explicitly asks to save or update that workflow. |
 | **Speech inserts** | `timeline-x-speech-inserts` | Turn the speech in a marked Timeline range into animated Motion Graphic inserts: read the range evidence, plan scenes that match what is said, author them as Motifs, pass each through the frame gate and stage the placement in an edit session for the user's approval. |
 | **Talking-head edits** | `timeline-x-talking-head` | Edit speech-led videos in Timeline X Studio: remove retakes and verbal clutter, tighten pauses, preserve natural delivery, add purposeful B-roll and captions, and verify the finished cut. |
@@ -230,5 +230,5 @@ adresini içerir.
 
 ---
 
-<sub>Version 0.2.1249. This repository is generated from the Timeline X Studio source on every release —
+<sub>Version 0.2.1250. This repository is generated from the Timeline X Studio source on every release —
 please open issues instead of pull requests. Licensed under the MIT License.</sub>
