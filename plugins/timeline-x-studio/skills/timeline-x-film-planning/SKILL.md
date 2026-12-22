@@ -427,16 +427,23 @@ film (the Film Studio Dialogue panel) and places each take on the saved track.
 For the first call pass track_id and the voices the user chose, by character
 id; never invent a voice. Once the user picks a character's voice, store it in
 visual_bible.characters[].voice (backend, voice_id, model, and language, speed
-or manner when they differ): every later dialogue call uses it, the Dialogue
-panel's saved voices and the call's voices override it, and setting it does
-not stale any shot. Keep stage directions such as (laughs) out of the spoken
+or manner when they differ): every later dialogue call uses it, and setting it
+does not stale any shot. A voice in the call wins. A saved voice wins only until
+the character's voice is changed. Read voices in the result: it names the voice
+used for each speaker and its source. Keep stage directions such as (laughs) out of the spoken
 text: put them in the line's parenthetical, or the voice reads them aloud. Every line needs explicit start and end seconds, and a
 take longer than its slot fails instead of being cut. By default the takes are
 then bound to the shot as reference speech, so a reference-speech video model
 lip-syncs to them; this changes the shot and may reopen approvals, so say so,
 and pass bind_reference_speech false when the user only wants the audio. Read
-the result's warnings (reference audio must be 2-15 seconds) and unbound reason,
-and listen before production.
+the result's warnings and the unbound reason, for example a take shorter than the
+model accepts, and listen before production.
+
+After lines are deleted, moved or rewritten, or a character gets another voice,
+call it again for the shots concerned. Takes follow their words, only new words
+or a new voice cost credits, and shots bound to an earlier take are bound to the
+new one (rebound_shot_ids). Tell the user about every entry in shot_warnings. If a line is refused because its take was edited by
+hand, ask the user to keep that take or delete it from the Timeline.
 
 Recorded takes are the route for the final film: they keep each character's
 voice the same in every shot. Only when the user asks for a quick spoken draft,
@@ -702,6 +709,14 @@ already asked for paid generation, and report which shots are approved and
 which still need a retake. `assemble_film_rough_cut` labels a retake clip red
 with the review note as a clip marker, and a stale take orange, so the rough
 cut shows what is left; its receipt lists them in retake_videos.
+
+When a retake came out worse than an earlier take, do not pay for another
+one. Read the shot's takes with `get_film_manifest` view=history, and make the
+better one current with `select_film_take`, passing its output_media_id.
+Nothing is generated and the plan does not change. The shot counts as done
+with that take even when its prompt changed since, and it starts unreviewed,
+so watch it and record a verdict. `rollback_film_prompt` is different: it
+restores the earlier prompt, not the video.
 
 Measure each take with `inspect_film_take` before you watch it. It decodes the
 take on this computer and reports black or frozen picture, a cut the model
