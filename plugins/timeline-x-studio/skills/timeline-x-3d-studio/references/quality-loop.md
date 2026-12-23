@@ -17,9 +17,9 @@ looked at from several angles is not done, however correct its data is.
    frame. Read the findings first: each names a thing that hangs above, sits
    inside or passes through something, how far, how many pixels that is in the
    shot, and the fix. Put every fault right, worst first; set holds the position
-   to type in. A look may be meant: a balloon, a lamp on a thin wire. Decide it
-   from the close look, and pass its id in accept when it is right, so it stays
-   quiet. A scattered set has one cause: the rule that gives each its
+   to type in. A look may be meant: a balloon, a post set in the ground, a porch
+   built into its house. Its fix says when it is right. Decide it from the close
+   look, and pass its id in accept when it is, so it stays quiet. A scattered set has one cause: the rule that gives each its
    height. Put the lowest point of each, after its own size and turn, on the
    surface that is drawn under it, and change that rule, not one rock. When
    a table stands at the wrong height, its fix says what on it is right

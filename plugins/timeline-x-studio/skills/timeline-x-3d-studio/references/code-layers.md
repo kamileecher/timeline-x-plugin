@@ -10,7 +10,7 @@ A code layer is a small Three.js program that lives on a group of a native scene
 4. Check the diagnostics: triangle count, lights, update time at the sampled frames. Keep update well under the per-frame limit.
 5. Look it over with `studio_scene_review`, which measures code layers like everything else: what floats, sinks or passes through something, and every side in one picture. Then judge the look with `studio_render` at several frames and follow the quality loop like any other scene.
 
-Put each separate object (a table, one person, a lamp) in its own Group and give that Group a name: findings, single-object views and anchors speak of objects by these names, and parts of one named object may overlap without being reported.
+Put each separate object (a table, one person, a lamp) in its own Group and give that Group a name: findings, single-object views and anchors speak of objects by these names, and parts of one named object may overlap without being reported. Call a water surface water, sea, lake, river, pond or pool, or boats and swimmers in it read as sunk. Draw the cable of what hangs, as a thin tube or a line that ends at it, or a lamp and the load of a crane read as floating.
 
 `studio_code_read` returns the stored program and runs it fresh, to continue work on an existing layer; its diagnostics list the declared props with their defaults.
 
@@ -22,7 +22,7 @@ The entry module exports build(ctx) and, when anything moves, update(T, ctx, par
 
 - build runs once. Create geometry, materials and lights, and return the root object, or { root, parts } with whatever update needs.
 - update receives the scene time T in seconds. It must be a pure function of T: each call starts again from the state build left, so compute every moving value from T (for example rotation equals T times speed), never by adding to last frame's value.
-- Changed geometry buffers must be rewritten in full every frame (positions, colors), and their needsUpdate set.
+- Changed geometry buffers must be rewritten in full every frame (positions, colors), and their needsUpdate set. They keep the size build gave them, so build a growing surface with all its vertices; its triangles may change in number: call geometry.setIndex(list) with those of the frame, or keep one index and use setDrawRange.
 - Do not add or remove objects in update; hide them with visible instead, or set an instanced mesh's count.
 - ctx carries THREE, props, seed, random (seeded), fps, duration, duration_frames, frame and time. Math.random is seeded per frame, so randomness is the same every time a frame is shown.
 - Declare the values a person should tune as props, for example export const props = { speed: { type: 'number', default: 1, min: 0, max: 5, step: 0.1, label: 'Speed' }, tint: { type: 'color', default: '#5ec8ff' } } (types number, color, boolean, vector, text). Their defaults fill ctx.props; the person sees them as controls in the Studio Code tab and can key number and color props on the timeline. Read every tunable value from ctx.props instead of a literal, and read keyable ones in update so keys move them.
