@@ -57,6 +57,18 @@ it, not only the opening one:
   dome_clouds coverage and density (0 coverage for a clear sky, 0.9 and above
   for overcast). These clouds are painted on the dome: they have no depth and
   cast no shafts.
+- **Give a wide shot real clouds.** render clouds ({ coverage }, 0.3–0.5 for
+  separate clouds, 0.8 and above for overcast) puts lit, drifting clouds with
+  depth behind the scene; the dome then paints none of its own. They take the
+  sun of the sky, or of the strongest directional light when a code layer
+  paints its own dome, so turn that dome's painted clouds off. thickness 400
+  gives flat fair-weather clouds and 3000 towers; try a few seeds for the
+  composition, and wind of 60 m/s and above for a time-lapse. They shade the
+  ground: shadows (0.7 by default, 0 for none) is how much of the strongest
+  directional light a cloud takes, so aim that light like the sky's sun. When
+  the subject falls in the shade, try another seed; to light it and darken the
+  hills behind it is a strong composition. Water marked userData.water mirrors
+  them, glass does not. Render output only, and not with an HDRI background.
 - **Colour the fill.** ambient_colors tints the hemisphere fill: sky from
   above, ground from below. Physical materials also reflect it, so a cool sky
   fill against a warm key or a coloured night fill reaches the highlights.
@@ -125,9 +137,15 @@ one to three frames, and modest, because a whole-frame white-out reads as a
 broken render. Emission intensity needs an authored material.emission, and
 opacity needs alpha mode blend.
 
-Fog is one even density. Light shafts, volumetric beams, and height or ground
-mist are not native; do not promise them, and keep fog low, because a thick even
-haze reads as CG.
+Fog is one even density; keep it low, because a thick even haze reads as CG. For
+depth in a landscape add render mist instead of more fog: it lies on the ground
+or on water, hides the foot of far things and leaves their tops clear. Give it
+the colour of the sky near the horizon, base at the water or ground level,
+density 0.005–0.02 per metre over a lake or valley (0.05–0.2 inside a small
+set) and height 3–10 m; patchiness makes drifting banks. Light shafts are
+render volumetric, and a local puff of smoke is a volume on a box or sphere (see
+the terrain and physics reference). All of them show in rendered output, not in
+the editor view.
 
 ## Devices: where each helps and hurts
 

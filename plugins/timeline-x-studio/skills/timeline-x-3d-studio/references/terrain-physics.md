@@ -30,8 +30,10 @@ A plain box or sphere takes a volume component (ADR 0161) to become smoke or mis
 (at most four per scene): density per metre (2-4 for thick smoke), noise and its
 scale in metres, softness for the edges (a sphere with softness 0.6+ reads as a
 puff), drift in m/s to make it roll or rise, and a color. Render output draws the
-medium lit and shadowed by directional and spot lights, also over path-traced
-frames; the editor shows a wireframe. Patch volume null to remove it.
+medium lit and shadowed by directional and spot lights, those of code layers
+included, also over path-traced frames; the editor shows a wireframe. Patch volume
+null to remove it. For mist over a whole lake, valley or street use render mist
+instead of a large box.
 
 For a cartoon or storyboard look (ADR 0168) set render toon: bands 2-6 flat
 shade tones (3 is classic cel), outline_width ink lines in pixels at 1080 lines

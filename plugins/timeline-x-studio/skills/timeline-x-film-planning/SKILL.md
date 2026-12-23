@@ -282,6 +282,31 @@ performances, pick a coverage plan and cut the rough edit. Plans read from a ref
 shot_plan_origin reference: the reference decides their coverage, so these
 checks only report there.
 
+### Direct the plan, then review it
+
+Pick a director profile from the story (natural, series, thriller, comedy,
+romance, action, art, social) and decide each shot from its dramatic purpose:
+
+- length: a line plus its reaction, an action, or a reveal. Do not give the
+  whole film one duration or split every shot into the same two beats;
+- camera, size and lens: change them where information, power or emotion
+  changes. A locked frame is a decision, not a default;
+- performance: write the body, the gaze and the reaction of this moment for
+  each character. Never copy one note through the film;
+- light: say how it meets the camera in this framing.
+
+Every `set_film_manifest` receipt carries direction_review when the plan reads
+as mechanical. Call `review_film_direction` before approving: it names the
+shots behind each warning and the seconds their lines and beats really need.
+slack-shot is the usual cause of a slow, robotic film; rushed-speech means the
+line does not fit. Fix the cause with shot_updates, or keep a repetition the
+story wants and tell the user why. Then call `apply_film_direction` with
+target plan and the chosen profile: it fits recorded lines, turns on story
+memory for a returning cast and fills only what nobody wrote. Keep
+replace_authored off unless the user asks to redo the direction. A story or
+screenplay that was only asked for in chat gets none of this: write it with
+the same care, and leave the project alone.
+
 ### Sound first
 
 Voice a dialogue scene before drawing its storyboard or generating its video:
@@ -417,6 +442,23 @@ shot as timing_ripple_shot_id to `set_film_manifest`; crossing or locked content
 rejects atomically until reconciled. The revision invalidates review gates and
 does not start paid work or grant approval. Review timing, retained dialogue,
 new boundaries and continuity before the usual approval and Scene Queue steps.
+
+## Story memory
+
+For a new story with recurring characters or props, use story_memory with
+automatic true and an events array on each relevant shot. Preserve existing
+choices on edits. Put each reveal in the beat where it happens. Resolve
+pronouns from the screenplay only when the referent is clear. Keep family
+ties, former owners and emotional causes explicit in action text. A character
+finding a letter does not tell every character what it says.
+
+After `set_film_manifest`, read `project://film-manifest` to reuse actual
+character and prop IDs. Check for missing names, locations and references.
+For implied events outside the local rules, add explicit learn, unaware,
+require, hold, give or emotion events via shot_updates. A give requires the
+current holder and to_id. Use the same fact wording throughout. Keep flashbacks
+in their own thread. Recheck continuity warnings before production and never
+invent a reference image, family relationship or speaker.
 
 ## Shot dialogue and lip-sync
 
@@ -722,6 +764,14 @@ with that take even when its prompt changed since, and it starts unreviewed,
 so watch it and record a verdict. `rollback_film_prompt` is different: it
 restores the earlier prompt, not the video.
 
+Desktop measures every delivered take on its own, free and on the user's
+computer. Read the result in `get_scene_queue` take_checks: waiting, checking,
+clean, look (only signals to judge by eye), problem (a measured fault with its
+seconds) or failed. While one is waiting or checking, read the queue again
+before you report. Watch a problem first and tell the user what was found; a
+clean check is not a verdict. A check never starts a retake: ask before paid
+regeneration as above.
+
 Measure each take with `inspect_film_take` before you watch it. For takes up
 to two minutes request visual=true. Compare the six frames with the shot
 beat, timed actions, cast, props and emotion. Cite the shot and approximate
@@ -734,13 +784,42 @@ the model invented in a shot voiced in post, clipping and a take shorter than
 its shot. Its findings point at what to look at; they never replace watching,
 and a clean report does not prove identity, action or lip sync.
 
+The same call follows every face through every frame. Read these findings with
+their seconds, look at the extra contact sheet that visual=true adds for them,
+and only then record a verdict:
+
+- take-wrong-speaker: another person's mouth follows this line's voice.
+  take-mouth-still: the speaker's mouth stays shut. take-lips-differ: the lips
+  do not form the Turkish words that are heard. take-lips-late and
+  take-lips-early: the lips move after or before the sound;
+- take-face-changes and take-face-drift: a face stops looking like itself for a
+  moment, or ends the take as somebody else. take-wrong-face: nobody looks like
+  the character's reference picture. take-clothes-change: the chest changes
+  colour; an arm or a prop in front looks the same to the measurement;
+- take-voice-differs: the words are there, but not as the bound recording.
+
+Characters are told apart by a reference picture that shows them alone, or by
+distinct places in the first frame. In a scene of three or more, bind such a
+picture for each speaker, or the check can only say which face spoke. A side
+view hides the lips: right_speaker then means the right person speaks and the
+timing was not read.
+
 When assembling a straight Vivix dialogue cut, collect non-null speech_fit
 values from the current take inspections and pass them together as speech_fit
 to `assemble_film_rough_cut`. Omit the field if none qualify. Listen through
 each join and the final word. The adjustment removes only surplus leading
 silence and cannot change pauses between lines inside a take.
 
-For requested dialogue pacing, work on a dedicated editing copy after
+When every shot is delivered and assembled, and before adding music or other
+media, pace the whole cut: call `review_film_direction` with measure_cut true,
+check that no trimmed wait is a pause the scene needs, then call
+`apply_film_direction` with target cut, the same profile and the returned
+cut_fingerprint. It trims waits at normal speed, keeps silent action and
+scripted holds, and moves the picture over the sound for J and L cuts; one
+undo restores the assembly. When cut.unavailable gives a reason, follow it
+instead of forcing the edit.
+
+For pauses inside one take, work on a dedicated editing copy after
 assembly. Inspect shots from last to first. Review pause_plan for dramatic
 holds and reactions. Its edit moves all unlocked tracks. Skip unrelated
 tracks or locked edits. Preview with `preview_transcript_cut` and apply with
