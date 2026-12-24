@@ -88,7 +88,9 @@ two or more independent parts (arena, stands, crowd, city, props, characters,
 lighting, cameras), even when the user does not ask for it (ADR 0157). Direct
 `studio_scene_edit` / `studio_apply_operations` writes each carry
 expected_revision, so concurrent direct writes reject each other as stale; do not
-work around that by packing the whole build into one large batch. Keep direct
+work around that by packing the whole build into one large batch. Code layers are
+the exception: agents may call `studio_code_write` for different object_ids of one
+scene at the same time, each with parent_id naming its own partition root. Keep direct
 edits for a single small fix, and for planner touch-ups made while workers run,
 re-read the revision first. When the client can start sub-agents, start one
 worker per partition at once; otherwise use `studio_build_dispatch`, and only
