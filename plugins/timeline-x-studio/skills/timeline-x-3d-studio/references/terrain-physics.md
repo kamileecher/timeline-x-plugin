@@ -240,7 +240,8 @@ with dry_run true, check method, words, visemes and warnings, then apply. auto u
 recognised words when WhisperX is installed, otherwise loudness. One line id owns its
 visemes; send the same id to replace it and remove true to delete it. Rendering stays
 silent and the viewport plays no audio: render the video, then `studio_video_deliver`
-places each overlapping line as dialogue-role audio aligned to the delivered frames.
+places each overlapping line as dialogue-role audio aligned to the delivered frames,
+and the steps and knocks of the scene as one sfx layer (argument sounds).
 Inspect mid-word frames for open mouths; spelling-based shapes are an approximation. A registered tool alone does not prove these capabilities.
 
 ## Liquids

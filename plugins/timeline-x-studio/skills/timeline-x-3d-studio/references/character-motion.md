@@ -203,7 +203,7 @@ undo/redo, save/reopen, PNG and video. Detachment resumes authored motion; it do
 not release a dynamic body or generate an impulse. Do not present these bindings
 as autonomous approach/pickup/drink/place activity planning.
 
-## Jumps, pushes, knockback and crushing
+## Jumps, shoves, knockback and crushing
 
 When the engine contract reports character_jump and character_reactions, extend
 the same locomotion value through `studio_character_edit` set_character. jumps is
@@ -214,13 +214,30 @@ observed one-shot clip. reactions {push,knockback,recovery,crush} is opt-in:
 without it moving platforms do not clear the capsule and dynamic bodies never
 displace it. Bodies must already be in controller.collider_ids. crush "flatten"
 permanently stops and flattens the character; "event" only reports.
+
+shoves is a list of {frame,from,how} with increasing frames, for a character that
+is pushed, hit or bumped. from is its own side the shove comes from (front,
+front-left, left, back-left, behind, back-right, right, front-right); how is how it
+ends: sway (keeps standing), step (one or two catching steps; three for some who
+walk and most who run), stagger (several, arms out) or fall (goes down limp, the way
+it was pushed, and stays there). On open ground the word always comes true.
+Afterwards the character stands or walks on from where it came to, so give its path
+about a metre and two seconds of room; after a fall its path no longer moves it.
+reactions.stagger makes the knock of a dynamic body do the same, as hard as the body
+hits, instead of sliding the character; a very hard one (60 kg at 12 m/s, 300 kg at
+8 m/s) brings it down. Real steps need the two foot chains in feet; without an idle
+clip the feet stay where they stood. For two characters, time the shove to the frame the one's hand
+arrives and turn from by which side of the other it comes from. Do not add ragdoll
+to such a character: a fall goes limp by itself.
 Read viewport metrics after seeking: locomotion_events lists jump, jump_missed,
-fall, land, pushed, crushed and knockback up to the displayed frame, and
+fall, land, pushed, crushed, knockback, stagger, recovered and knocked_down up to
+the displayed frame, and
 character_poses carries state, air_time and air_weight. A jump_missed event means
 the character was not grounded at that frame; move the jump rather than raising
-its height. Events are derived by replay and are not stored in the scene. There
-is no ragdoll, vertical knockback, character-to-character knockback or automatic
-platform avoidance.
+its height. Events are derived by replay and are not stored in the scene. Nobody
+gets up again after a fall; there is no vertical knockback or automatic platform
+avoidance. A staggering character passes its speed on only to one with shoves or
+reactions.stagger of its own; any other just stops it.
 
 ## Live character gait and planted feet
 
@@ -228,7 +245,9 @@ Use the existing `studio_character_edit` set_character operation with optional
 locomotion after inspecting the actual registered skinned asset and clip names.
 Preserve other channels. Required root_node is the observed skeleton root;
 walk owns an imported clip and metres per full cycle. Optional idle/run select
-observed clips; run adds stride and speed threshold. Do not invent a rig or gait
+observed clips; run adds stride and speed threshold: it walks below 0.8 of it, runs
+above 1.2, and in between plays both in step. Walk and run must each be one full
+cycle that starts as the left foot lands in front. Do not invent a rig or gait
 clip for a primitive character. Clear legacy model.clip/strips and retarget first;
 locomotion is exclusive with them. The model must be an upright, unit-scale scene
 root. Root X/Z track deltas request travel; after frame zero gravity controls Y.
