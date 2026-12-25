@@ -264,7 +264,9 @@ particle_radius between 0.01 and 0.03 m for cups and sinks. Dynamic bodies or
 live characters cannot be colliders, and colliders are one-way. To float, sink
 or bob an object, list it in fluid bodies [{id, density}] (an unkeyed,
 non-physical root box, sphere or cylinder; density kg/m3, water 1000: a wooden
-toy 500, a stone 2500); the bake drives its pose, so never key it. For spray
+toy 500, a stone 2500); the bake drives its pose, so never key it. After its frames
+the simulation goes on until the liquid is at rest, so set it to cover the pour,
+not the whole scene. For spray
 and foam set fluid whitewater {amount 0-1, color}; it never re-bakes. Finished
 bakes persist across reopenings. After applying, seek and read viewport metrics fluids: done,
 baked_frames and bounds; a frame that is not yet baked shows no liquid in the
