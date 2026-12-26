@@ -37,6 +37,13 @@ source text, target-language timing or final checks.
   inherit source style where supported, and atomically refresh existing
   translations rather than stacking duplicates. Read back language tracks and
   inspect long lines with `capture_canvas_frame`.
+- **Source captions changed after translating:** the translation already moved
+  with them, so do not retime it again. Read `caption.stale_lines` in
+  `project://current` and settle only those lines: rewrite a wrong one with
+  `update_caption`, fill a missing one with `add_caption_cue`, and count one
+  that still says the same thing as current with `update_caption_group`
+  (`confirm_translation` with `confirm_layer_ids`). Compare both texts before
+  confirming. Do not send the whole language again for a few lines.
 - **Audio dubbing:** review source meaning and the translated script, then use
   the voiceover skill with the saved Audio and Music Settings configuration.
   Preserve authorized names, facts, speakers and picture timing. Do not promise
