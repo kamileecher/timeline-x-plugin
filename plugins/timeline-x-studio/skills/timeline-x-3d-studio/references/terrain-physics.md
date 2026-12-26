@@ -151,14 +151,18 @@ required; out-of-bounds spline edges reject the edit. Edit with the existing
 scene delta tools; the shared renderer samples both edges on the terrain mesh.
 For a static route, use `studio_scene_inspect` section route, object_id=terrain
 and the advertised route schema (terrain-local endpoints, cell_size, radius,
-max_slope_degrees, height_offset and explicit blocked_ids). This read-only grid
-planner returns world-space waypoints, physics_active=false, visited/grid counts;
-it supports only static root box/sphere/cylinder blockers and rejects unsupported
-or animated geometry. Budgets: 16384 cells, 64 blockers, 256 waypoints. Validate
+max_slope_degrees, height_offset and explicit blocked_ids). This read-only query
+plans on a navigation mesh of the scene (planner=navmesh-recast-v1): every solid
+object counts, and blocked_ids forces one that would not. Ask from where the actor
+stands; its own body does not block the start. It returns world-space waypoints and
+physics_active=false. Where no mesh can be made it falls back to a terrain grid
+(planner=terrain-grid-v1), which sees only blocked_ids, static root
+box/sphere/cylinder blockers, and rejects unsupported or animated geometry. Budgets:
+16384 grid cells, 64 blockers, 256 waypoints. Validate
 and apply a set_track delta with full transforms and explicit replace flag to
 bake root movement; retain rotation/scale and every unrelated channel. Ground
 heights are waypoint samples, not foot IK or a collision controller. Use observed
-walk clips separately for gait. Navmesh and world-origin rebasing remain unavailable; reduce dense models with `studio_asset_simplify`.
+walk clips separately for gait. World-origin rebasing remains unavailable; reduce dense models with `studio_asset_simplify`.
 The bounded live character controller is a separate optional character program below.
 Road strips have no separate physics collider; use the underlying heightfield or
 separately authored fixed proxies. Do not submit road geometry as a unit plane
@@ -274,4 +278,4 @@ viewport, while PNG and video wait for the bake. By default liquid renders as
 droplet spheres; set fluid look "surface" for one smooth liquid surface per frame
 (slower to draw, never re-bakes), which the path-traced final lane also accepts.
 Bodies of one fluid collide with each other; bodies of different fluids do not.
-Do not promise oceans, rivers, rain or smoke.
+Do not promise rivers, rain or smoke from it; the open sea and lakes are library programs (see code layers).
