@@ -42,7 +42,8 @@ in flat bands in the editor and in output, and render output draws ink on
 silhouettes and creases. Toon surfaces are lit only by direct lights and the
 hemisphere ambient, not by an HDRI or the studio light, so give the scene a key
 light and raise ambient_intensity for the shadow band; saturated base colors and
-neutral tone mapping read best. The path-traced final lane refuses toon scenes.
+neutral tone mapping read best. Water from a code layer keeps its reflection,
+rings and foam in this look. The path-traced final lane refuses toon scenes.
 
 For hand-drawn 2D in a 3D scene (storyboards, 2D characters on cards, effects
 lines; ADR 0169) give a group a drawing component: layers with keyframes of
