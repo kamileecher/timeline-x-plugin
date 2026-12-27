@@ -343,7 +343,7 @@ people per capture, each from one continuous shot):
    at the start, middle and end; for people made in code use
    `studio_scene_review` and frames. Fingers are captured only when the pack's
    finger model is installed and move only on rigs with finger bones; the face
-   keeps its pose, and feet can still slide a little on a character whose
+   is captured by itself (Face from video), and feet can still slide a little on a character whose
    proportions differ from the captured person.
 6. If feet still slide, pin at the wrong moment or float, read the motion with
    `studio_motion_inspect` (contacts are the stance intervals per foot in
@@ -354,6 +354,31 @@ people per capture, each from one continuous shot):
    re-applies it at the same start frame; compare slide_before and slide_after,
    then verify again as in step 5.
 
+## Face from video (ADR 0565)
+
+People made in code (the human program and people of kit.js) wear what a face
+does in a video: expression, each lid, lips, tongue, gaze and the turn of the
+head. Models with a skeleton file cannot.
+
+1. Call `studio_motion_capture_start` with face true, the media_id and a range
+   of at most 60 s in one shot. It needs no model pack and works on macOS and
+   Windows. It takes the largest face; to pick another, pass person with frame
+   0 and the box of that face in the first frame of the range. Use only videos
+   of people who agreed to it.
+2. Poll `studio_motion_capture_get` until the job (kind face) is completed.
+   face_seen is the share of frames the face was seen in. A range without a
+   face, or with the face hidden or turned away for most of it, is refused:
+   choose another range.
+3. Read the sources again and call `studio_motion_apply` with the layer as
+   object_id, the asset_key, start_frame, and person as for motions. To move
+   body and face together, capture both from the same range and apply both at
+   the same start_frame; the head then follows the body. remove true with the
+   asset_key takes only the face off.
+4. While the face is worn, expression, blinking and talking rest, and it goes
+   over into their own face at both ends. The person keeps their own look. A
+   motion_not_performed warning means the layer holds an older human program.
+   Check close frames where the video winks, smiles and presses the lips.
+
 ## Measuring a take (ADR 0270)
 
 Before a video render or a paid generation from a Studio take, run
@@ -362,7 +387,10 @@ shots). It poses frames like a capture and returns foot_slide, floating,
 ground_sink, off_balance, airborne (info) and penetration findings with frame
 ranges, peak values and fix hints. Fix the worst error, reread the source hash
 and check again until the take passes or the remaining findings are intended (a
-jump, a hand meant to pass behind a hollow prop). A character whose bones carry
+jump, a hand meant to sink into a cushion). Name a code layer to check its
+people one by one (at most four in a call; left_out names the others) or one of
+them as `<layer>_body_0`; the stage and walls of the same layer count as ground
+and obstacles. A character whose bones carry
 no foot, ankle or toe names is reported as not checked; confirm it in rendered
 frames instead.
 

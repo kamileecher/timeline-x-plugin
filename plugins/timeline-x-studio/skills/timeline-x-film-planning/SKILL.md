@@ -557,6 +557,9 @@ blockout or its look should not reach the model: stills and clips then render as
 grey clay, and each shot prompt opens with the measured framing and camera move.
 Pass blur_motion_reference true to render each motion clip as a mosaic/blur
 reference that the shot prompt names as a degraded copy (ADR 0272).
+People made in code layers become characters too; read the warnings in the answer
+for a picture that is missing, a crowd or a layer that could not be measured, and
+act on it before the storyboard.
 
 Over MCP, build such a plan with `plan_film_from_studio` (document_id from
 `studio_read`; split at camera cuts or fixed seconds). To drive a film from any

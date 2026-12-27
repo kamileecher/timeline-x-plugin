@@ -287,15 +287,21 @@ follow the speaker (master at the open and close, a reaction shot inside long
 lines, no shot under a second) and notes each new shot's action. Style tension
 adds close-ups and ends on them; documentary makes the new cameras handheld.
 Cameras are placed at the first frame, so a character who walks away is not
-followed; check the warnings and the frames before planning the film.
+followed; read the notes of the receipt, which say whom the cameras lose, and
+check the frames before planning the film. People made in code are covered as
+well: name the layer, or one of them by the `<layer>_body_N` id of the shot
+reading.
 
 For a quick lighting setup, the set_light_rig edit of `studio_scene_edit`
 places a named rig (soft_daylight, golden_hour, overcast, soft_window, night,
 noir, neon, silhouette) around the subject as seen from the program camera at
 the given frame, and sets exposure, ambient and its fill colours, sky (with sun
-size, haze and dome clouds), fog and background to match.
+size, haze and dome clouds), fog and background to match. subject_id names a
+model, a code layer or one of its people (`<layer>_body_0`); without it the rig
+lights the middle of everybody.
 A new rig replaces the previous one; the scene's own unlocked lights are hidden
-unless keep_lights is true. Each rig is a starting point: render a frame and
+and the lights of code layers go out (code.lights_off) unless keep_lights is
+true; code sent with lights_off false turns them on again. Each rig is a starting point: render a frame and
 adjust the rig_ lights like any other light.
 
 For an AI video reference pack (ADR 0271), render the motion clip with
