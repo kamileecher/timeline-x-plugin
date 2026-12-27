@@ -327,8 +327,21 @@ people per capture, each from one continuous shot):
    each where its person stood. Pass camera_id (a scene camera without
    transform keys) on one of the applies to replay the filmed camera; spacing
    and depth between people are approximate.
+   People made in code perform it too: give their layer as object_id, and
+   person with the name they have for lines when several people are in it (see
+   code layers). Nothing is added to the scene; the motion is kept with the
+   layer. They stand until start_frame, perform it with their own build and
+   stand again where it ended; another capture later goes on from there, one
+   at the same time takes its place. People captured together keep their
+   places when they are in one layer or in layers at one transform (place
+   captured, the default for them); place here starts one of them where they
+   stand. remove true takes the motions of a person off again. A
+   motion_not_performed warning means nobody in the program performs it: the
+   layer holds an older human program (place the current one) or the program
+   does not hand its people ctx.
 5. Check the take with `studio_motion_check` and inspect `studio_render` frames
-   at the start, middle and end. Fingers are captured only when the pack's
+   at the start, middle and end; for people made in code use
+   `studio_scene_review` and frames. Fingers are captured only when the pack's
    finger model is installed and move only on rigs with finger bones; the face
    keeps its pose, and feet can still slide a little on a character whose
    proportions differ from the captured person.

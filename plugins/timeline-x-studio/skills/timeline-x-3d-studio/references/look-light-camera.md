@@ -218,6 +218,8 @@ them per scene with the reason, and the ones left off.
   parallax should show.
 - Whip pan and crash zoom move in the middle fifth of their interval and hold on
   either side; spend them where the story jumps.
+- A move starts and stops gently unless it is told otherwise: easing takes smooth,
+  ease_in, ease_out or linear. Use linear for a move that cuts into another one.
 - Handheld at a low amount gives presence: the camera sways and bobs at human
   rates and drifts between framings, without frame-to-frame jitter. A stronger
   amount is for running or an impact. Operation handheld adds a lighter float
@@ -235,7 +237,15 @@ places a camera from a size, view, side and level around one subject, and
 `studio_scene_inspect` section shot reads any frame back in the same terms
 with a prompt sentence. Reuse that sentence in video or image prompts so the
 generated shot keeps the Studio blocking; confirm unusual poses in a render,
-because the reading uses a standing proxy for imported models.
+because the reading uses a standing proxy for imported models. People and
+things a code layer builds are measured as they stand in that frame; subject_id
+takes the layer's id. A shot without the head of its person reads as a detail
+of the legs or the torso. Give each person's group a name: it is the name the
+shot prompt uses.
+Cameras take the same ids. Framing, aiming, tracking and focus on a code layer
+mean the person in it, and tracking and focus then go with their steps; where a
+layer has several people, use the `<layer>_body_N` ids of the shot reading.
+Send the camera edit after the call that made or changed the layer, not in it.
 
 When the user names a real camera or lens ("Alexa 35 with Cooke primes",
 "16mm documentary", "anamorphic"), give the camera optics with the
@@ -256,6 +266,12 @@ eye or high) or aim it at a character's eye, use the set_stand edit; on a
 camera with a path it keys the pose at that frame. For a one-click combination use set_optics with
 look (for example anamorphic_night or seventies_grit): it sets body, lens set
 and stop, and the scene's render.film_look period grade.
+
+When the user names what the camera is on (a tripod, dolly or track, crane or
+jib, drone), or asks for a shooting plan, show it with the set_support edit
+(tripod, dolly, crane, drone, null). It is drawn under the camera in the editor
+view only: it follows the way the camera already has, changes no move and never
+appears in a render or a camera report. Author the move itself as before.
 
 The prompt card in the camera inspector shows each shot's prompt exactly as
 plan_film_from_studio sends it: action, frame, cast, light, camera body, glass,

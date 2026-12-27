@@ -244,9 +244,10 @@ Spoken dialogue: put the voice line in the Library first (`synthesize_speech`,
 `produce_dialogue` or an imported recording). The speaker needs a mouth target; for a
 rigged import run `studio_asset_rig` with detect mouth first. Call `studio_dialogue_sync`
 with dry_run true, check method, words, visemes and warnings, then apply. auto uses
-recognised words when WhisperX is installed, otherwise loudness. One line id owns its
+recognised words when a speech model is installed, otherwise loudness. A person of a code
+layer speaks the same way (see Library in the code layers reference). One line id owns its
 visemes; send the same id to replace it and remove true to delete it. Rendering stays
-silent and the viewport plays no audio: render the video, then `studio_video_deliver`
+silent; the viewport plays the lines while the scene plays: render the video, then `studio_video_deliver`
 places each overlapping line as dialogue-role audio aligned to the delivered frames,
 and the steps and knocks of the scene as one sfx layer (argument sounds).
 Inspect mid-word frames for open mouths; spelling-based shapes are an approximation. A registered tool alone does not prove these capabilities.
