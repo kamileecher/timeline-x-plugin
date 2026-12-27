@@ -16,11 +16,13 @@ stylised treatment. Faceted, untextured low-poly is that dated look itself, not
 a style. Every visible surface needs material, every light a direction and
 falloff, and every frame a separation between near and far.
 
-Realistic faces and hands at close range are where native 3D fails, and
-`studio_character_generate` makes stylised fixed-rig sculpted figures (face, hair, clothes, hands) only. Show people
-as a stylised cast, silhouettes, figures at a distance, backs, or hands and
-objects, or combine the render with filmed or generated footage on the
-Timeline. Keep the user's subject: state the cost of a realistic route once and
+Realistic faces and hands at close range are where native 3D fails first.
+People made by the library's human program and by `studio_character_generate`
+have a body, face and hands measured from scans, which hold in a medium shot and
+in a short close-up under soft light; their skin and hair are generated, so a
+long, large close-up still shows it. Otherwise show people as silhouettes,
+figures at a distance, backs, or hands and objects, or combine the render with
+filmed or generated footage on the Timeline. Keep the user's subject: state the cost of a realistic route once and
 help fully if they choose it. Keyframed root travel must match the observed
 walk or run clip's stride, or the feet slide; as a sanity check, a walk covers
 about 0.65 times the character's height per second and a run about 1.8 times.
