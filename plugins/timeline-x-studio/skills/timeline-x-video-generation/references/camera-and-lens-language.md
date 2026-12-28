@@ -70,6 +70,10 @@ from key words. Most users know no camera by name, so do not ask which they
 want, and tell them what you chose by what it does to the picture. Keep what
 the user chose.
 
+Lighting names what lights the scene, so it has to be true to the place:
+soft-window needs a window, golden-hour and overcast a sky, room-lamp is for an
+interior lit by a lamp (a lift, a corridor, a kitchen in the evening).
+
 First the film, from its story and mood:
 
 | The film | camera_profile | lens_profile |

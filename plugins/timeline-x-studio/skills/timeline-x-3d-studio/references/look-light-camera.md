@@ -115,8 +115,10 @@ render and adjust from there.
 | --- | --- | --- |
 | Open, friendly, everyday, a sunny place | soft_daylight | leave it bright |
 | Warm, tender, an ending, a memory | golden_hour | keep the sun behind or beside the person |
+| Morning, waking up, a first step | golden_hour | the sun low and warm from the side; indoors through the window, with its patch on the floor |
 | Tired, sober, honest, bad news | overcast | low contrast, muted colours |
 | At home, at the doctor's, quiet work | soft_window | the window on the side the person looks to |
+| Inside without a window: a lift, a corridor, a kitchen in the evening | room_lamp | let the corners stay dim |
 | Lonely, waiting, late | night | one warm lamp near the person |
 | A secret, guilt, danger | noir | let half of the face stay dark |
 | Party, city, future, unrest | neon | two colours, no third |
@@ -384,7 +386,7 @@ well: name the layer, or one of them by the `<layer>_body_N` id of the shot
 reading.
 
 For a quick lighting setup, the set_light_rig edit of `studio_scene_edit`
-places a named rig (soft_daylight, golden_hour, overcast, soft_window, night,
+places a named rig (soft_daylight, golden_hour, overcast, soft_window, room_lamp, night,
 noir, neon, silhouette) around the subject as seen from the program camera at
 the given frame, and sets exposure, ambient and its fill colours, sky (with sun
 size, haze and dome clouds), fog and background to match. subject_id names a
@@ -429,13 +431,16 @@ or a push into darkness.
 
 - What belongs to the thing goes into the scene: the name of a part that turns
   or moves with it, a sign, a number on a door. Make such a label face the
-  camera, keep it from passing through things, and keep it sharp: no stop on
-  that camera, or a small one (t_stop 8 or more).
+  camera, keep it from passing through things, and keep it sharp: no stop at
+  all on that camera, because a label drawn over the picture takes the blur of what
+  lies behind it.
 - What speaks to the viewer goes on the Timeline after delivery: titles,
   captions, explanations, a logo, a call to action. There it can be corrected
   without a new render and moves with the voice.
-- Either way: capital letters at least 3 percent of the picture's height (4 in a
-  vertical one), 5 percent free at every edge, at most two labels at a time, and
+- Either way: capital letters at least 3 percent of the picture's height; in a
+  vertical one, which is watched on a phone, about 6, so a line holds some 12
+  letters: use few words and two lines. 5 percent free at every edge, at most two
+  labels at a time, and
   long enough to read twice, about one second plus a third of a second per word.
 
 ## A still before the video
