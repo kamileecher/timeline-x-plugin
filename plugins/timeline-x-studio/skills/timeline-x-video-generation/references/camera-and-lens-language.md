@@ -59,11 +59,52 @@ Lens character works when no single part is noticed: a soft focus fall-off,
 oval bokeh for an anamorphic feel, faint colour fringing toward the edges, a
 very slight barrel bend, and warm halation only around the brightest edges.
 
-A FilmManifest shot also carries structured cinematic setup choices (camera
-profile, lens profile, aperture, colour palette, and lighting presets) that the
-compiled shot prompt includes. Read the live manifest write contract for the
-exact fields. Leave them on auto unless the chosen direction needs one, and keep
-them consistent within a scene.
+### Choose the camera from the story
+
+A FilmManifest shot carries cinematic setup choices (camera_profile,
+lens_profile, aperture, color_palette, lighting, and optional era and genre)
+that the compiled shot prompt includes, beside its focal length, which you write
+in camera.lens in millimetres.
+Choose them for every shot you write; auto only leaves the choice to a guess
+from key words. Most users know no camera by name, so do not ask which they
+want, and tell them what you chose by what it does to the picture. Keep what
+the user chose.
+
+First the film, from its story and mood:
+
+| The film | camera_profile | lens_profile |
+| --- | --- | --- |
+| A product, an interface, medicine, how something is done | modern-digital | clean-sharp |
+| Everyday life, a phone or social video | modern-digital | clean-sharp |
+| Drama, faces, what people do not say | 35mm-film | warm-vintage |
+| Tension, crime, a threat | 35mm-film, or modern-digital for a cold present | vintage-anamorphic |
+| Large places, adventure, science fiction | modern-digital or 35mm-film | anamorphic |
+| Night with neon, wet streets or lamps in the picture | 35mm-film | halation-vintage |
+| A memory, a childhood, a home film | 8mm-film | warm-vintage |
+| Found footage, a security camera, an old home video | dv-camcorder | clean-sharp |
+
+Read the row for the mood, not for the topic. Shots that cut together share the
+camera and the lens; give others to another time or world, such as a flashback
+or a security camera. A film copied from a reference takes them from what the
+reference looks like; a plan read from a video starts on modern-digital and
+clean-sharp for you to correct.
+
+Then each shot, from what it has to do:
+
+| What the shot has to do | camera.lens | aperture |
+| --- | --- | --- |
+| Say where we are, how large, how alone | 18-28 mm | f11 |
+| Go along with somebody, show what they do | 35-50 mm | f4 |
+| Two people and what is between them | 50-65 mm | f4 |
+| A feeling, a pain, a decision | 75-100 mm | f1-4 |
+| The small thing that matters | 85-100 mm | f1-4, or f4 when its form has to be read |
+| Unease, danger | 24-28 mm close to the face | f4 |
+| Explain a step, show a crowd or readable text | 35-65 mm | f11 |
+
+As tension grows go closer, longer and more open; as it eases go back. One
+aperture and one focal length through a film whose framing changes is a choice
+nobody made. Set era and genre only where the story has them. A shot with a
+prompt written by hand does not read these fields: say them in that prompt.
 
 - **Rack focus:** sharpness shifts from one depth to another over 0.5–1.5 s,
   ease in-out, carrying attention between two things.

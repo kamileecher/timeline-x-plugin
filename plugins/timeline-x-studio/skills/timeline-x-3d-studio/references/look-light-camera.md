@@ -247,17 +247,78 @@ mean the person in it, and tracking and focus then go with their steps; where a
 layer has several people, use the `<layer>_body_N` ids of the shot reading.
 Send the camera edit after the call that made or changed the layer, not in it.
 
-When the user names a real camera or lens ("Alexa 35 with Cooke primes",
-"16mm documentary", "anamorphic"), give the camera optics with the
-`studio_camera_edit` set_optics edit (body, lens set, optional focal length)
-instead of guessing a FOV. The sensor is then cropped to the output frame,
-primes snap to their set and zoom moves need the Optimo zoom. The shot reading
-names the real lens and body and adds a lens character sentence for prompts.
+Choose the camera from the story, all of it: body, lens set, focal length,
+stop, focus, height, move and what carries it. Most users know no camera by
+name, so do not wait for one and do not ask which they want. Afterwards say in
+a plain sentence what you chose by what it does to the picture ("close and
+soft behind her, so we stay with her pain"), not by model. When the user does
+name a camera or lens ("Alexa 35 with Cooke primes", "16mm documentary",
+"anamorphic"), use exactly that, and keep what the user chose in the editor.
 
-For a shallow, lens-specific look set a stop on that camera (set_optics with
-optics.t_stop) and choose what it focuses on with set_focus; the shot reading
-then reports the measured near and far focus limits and says how soft the
-background is. A rack focus between two subjects is the rack_focus move
+First the film. Give every camera you make a real body and lens set with the
+`studio_camera_edit` set_optics edit (body, lens, optional t_stop and
+focal_mm). A camera without them is drawn as a camera of no make, so a film
+where nobody chose looks as if there were only one:
+
+| The scene | body | lens |
+| --- | --- | --- |
+| Precise and clean: a product, an interface, a medical explainer | venice_2 | master_prime |
+| Inside something small or technical, fast movement, hard detail | raptor_vv | master_prime |
+| People, warmth, a face that carries the shot | alexa_mini_lf, or alexa_65 for a grand portrait | cooke_s4 |
+| Night, tension, lamps in the picture | alexa_35 | panavision_c or cooke_anamorphic |
+| Dream, memory, one figure against leaves or lights | alexa_35 | helios_44 (58 mm only) |
+| Real life, a witness with a camera | film_s16 | super_speed |
+| The past, a period film | film_35 | k35, or kowa_prominar for neon and amber flares |
+| Vast land, sea, sky, space | imax_70 | master_prime |
+| Everyday, a phone or a vlog | full_frame | cooke_s4 |
+| Any shot whose angle changes while it runs | the body of the scene | optimo_24_290 |
+
+Read the row for the mood, not for the topic: a medical film about fear at
+night is the night row. Two films with different moods should not share a
+camera out of habit. Inside one scene keep one body for the shots that cut
+together and vary the focal length; a camera with another job may have another
+body, such as a flashback on film_35 or a drone on full_frame. The film bodies
+leave grain, halation and a slight weave on the picture, so do not use them
+where labels must stay clean.
+
+Then each shot, from what it has to do in the story. Focal lengths are in
+full-frame terms, with the fov a camera of a code layer needs for them:
+
+| What the shot has to do | focal length (fov) | t_stop | carried by |
+| --- | --- | --- | --- |
+| Say where we are, how large, how alone | 18-28 mm (67-46) | 8 | crane or drone, slowly; a tripod for calm |
+| Go along with somebody, show what they do | 35-50 mm (38-27) | 4 | dolly beside them, or a tripod |
+| Two people and what is between them | 50-65 mm (27-21) | 5.6 | tripod |
+| A feeling, a pain, a decision | 75-100 mm (18-14) | 2-2.8 | dolly in slowly, or a tripod |
+| The small thing that matters | 85-100 mm (16-14) | 5.6-8 | tripod, or a dolly closing in |
+| Unease, danger | 24-28 mm close to the face (53-46) | 2.8 | by hand, at a low amount |
+| Explain a part or a step | 50-85 mm (27-16) | 8-11 | tripod, or a slow dolly around it |
+
+- Read the whole story before the first shot and let the camera follow it: as
+  tension grows go closer, longer and wider open; as it eases go back, wider
+  and stopped down. A change of lens or stop without a change in the story
+  reads as a mistake, and so do ten shots with the same one.
+- Height speaks as well: at the eyes we are equal, from below somebody is
+  strong or a thing is huge, from above they are small or we see the plan.
+- Focus on what the shot is about with set_focus, or with focus in the rig of a
+  code layer. Move it with rack_focus when the attention goes to something else.
+- Leave t_stop out, which keeps everything sharp, where labels stand at several
+  depths or the user wants no blur. On imax_70 close the lens about two stops
+  more than the table says; film_s16 may be two stops more open.
+- Then read the shot back: near and far limits have to hold what must be sharp.
+  At 85 mm and T2 that is about ten centimetres: a face, not a body.
+
+Choose before you polish the framing: the sensor is cropped to the output
+frame (a 16:9 shot shows a little less above and below on most bodies) and
+primes snap to their set, so look at the frame afterwards. Zoom moves, and a
+camera of a code layer whose fov changes during a shot, need the Optimo zoom;
+primes would jump from one focal length to the next. The shot reading names the
+real lens and body and adds a lens character sentence for prompts.
+
+The stop is optics.t_stop of set_optics: it gives that camera its own depth of
+field and the rendering of its lens, in pictures and video, and overrides
+render.depth_of_field. The shot reading then reports the measured near and far
+focus limits and says how soft the background is. A rack focus between two subjects is the rack_focus move
 (amount = the new focus distance in metres), the vertigo effect is dolly_zoom
 (amount = metres of travel; the angle widens so the subject keeps its size; it
 needs a zoom set when optics are present), and operation handheld adds an
@@ -267,9 +328,11 @@ camera with a path it keys the pose at that frame. For a one-click combination u
 look (for example anamorphic_night or seventies_grit): it sets body, lens set
 and stop, and the scene's render.film_look period grade.
 
-When the user names what the camera is on (a tripod, dolly or track, crane or
-jib, drone), or asks for a shooting plan, show it with the set_support edit
-(tripod, dolly, crane, drone, null). It is drawn under the camera in the editor
+Show what carries each camera with the set_support edit (tripod, dolly, crane,
+drone, null): what the user names, else what the move suggests: a tripod for a
+shot that stands, pans or tilts, a dolly for a push, pull or track, a crane for
+a rise or a fall, a drone for a flight over the set; none for a handheld or an
+impossible move, such as one through a wall or inside a body. It is drawn under the camera in the editor
 view only: it follows the way the camera already has, changes no move and never
 appears in a render or a camera report. Author the move itself as before.
 

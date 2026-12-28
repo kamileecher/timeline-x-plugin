@@ -63,7 +63,8 @@ Show the user a frame only after a round whose list was empty or only cosmetic.
 
 - **Camera.** A longer lens (fov 20–35) and a low or high eye line read as
   photographed; fov 50+ at eye height reads as a game viewport. Give every
-  shot one subject and something soft in front of it.
+  shot one subject and something soft in front of it, and every camera a body,
+  lens and stop that suit the story.
 - **Light.** One strong motivated key, low ambient (0.1–0.5), a rim or
   backlight separating the subject, and shadows on. Even, shadowless light is
   the most common reason a render looks fake.

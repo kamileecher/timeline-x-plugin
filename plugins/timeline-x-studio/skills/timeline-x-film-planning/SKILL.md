@@ -290,7 +290,11 @@ romance, action, art, social) and decide each shot from its dramatic purpose:
 - length: a line plus its reaction, an action, or a reveal. Do not give the
   whole film one duration or split every shot into the same two beats;
 - camera, size and lens: change them where information, power or emotion
-  changes. A locked frame is a decision, not a default;
+  changes. A locked frame is a decision, not a default. Choose the camera and
+  lens profile from the story, and the focal length and aperture from what each
+  shot has to do, by the two tables of
+  [camera language](../timeline-x-video-generation/references/camera-and-lens-language.md),
+  without asking the user for camera names;
 - performance: write the body, the gaze and the reaction of this moment for
   each character. Never copy one note through the film;
 - light: say how it meets the camera in this framing.
