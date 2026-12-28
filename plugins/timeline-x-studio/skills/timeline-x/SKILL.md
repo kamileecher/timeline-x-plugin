@@ -46,8 +46,9 @@ and import supplied sources once when needed, including into an empty Project.
 Analyze the actual source. If the user wants a cut or assembly, place the media
 on the intended sequence, track and time range, then verify and save. Source
 analysis, planning and Library-only delivery do not imply Timeline placement.
-Scene Manager delivers to Library. Place verified shot outputs separately when
-the task calls for an edited result.
+Scene Manager delivers to Library. For a film call `assemble_film_rough_cut`;
+place the shots of another scene plan separately when the task calls for an
+edited result.
 
 ## User brain
 

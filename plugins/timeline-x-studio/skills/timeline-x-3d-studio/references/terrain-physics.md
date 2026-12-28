@@ -41,7 +41,9 @@ shade tones (3 is classic cel), outline_width ink lines in pixels at 1080 lines
 in flat bands in the editor and in output, and render output draws ink on
 silhouettes and creases. Toon surfaces are lit only by direct lights and the
 hemisphere ambient, not by an HDRI or the studio light, so give the scene a key
-light and raise ambient_intensity for the shadow band; saturated base colors and
+light and raise ambient_intensity for the shadow band (over a sky, whose low
+exposure is made for lit surfaces, exposure 1 and ambient_intensity 1.6; send
+toon before set_light_rig and it does so); saturated base colors and
 neutral tone mapping read best. Water from a code layer keeps its reflection,
 rings and foam in this look. The path-traced final lane refuses toon scenes.
 

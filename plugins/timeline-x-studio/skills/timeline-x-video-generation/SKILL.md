@@ -157,7 +157,7 @@ writing, a single clip, or a few manually reviewed variants.
    frame ranges. Each shot must carry a camera plan, self-contained
    `visual_prompt`, continuity input/output, real dependencies, inheritance,
    planned first/last/reference Image roles, optional storyboard candidates,
-   and one explicit generation strategy: text-to-video (no boundary Images),
+   and how it is made, generation_strategy { mode }: text-to-video (no boundary Images),
    single-frame (opening Image only), start-end-interpolation or selected
    storyboard-candidates (both Images), or motion-reference (selected Image,
    Video and/or Audio references, no boundary Images). Reference-video and
@@ -165,8 +165,8 @@ writing, a single clip, or a few manually reviewed variants.
    identity Images; never generate opening/closing frames for them. A primary
    motion_reference_media_id is required only when video guidance is selected;
    BytePlus accepts ordered additional_motion_reference_media_ids.
-   Pin model, resolution, provider
-   audio and optional seed; use only a route whose manifest validation exposes
+   The model, resolution, audio and seed come from Settings; name them only when
+   the user chose others for this film. Use only a route whose manifest validation exposes
    a supported provider input shape and duration. Keep unknown estimates
    unknown; the existing local accounting guard may block a route without an
    estimate. Public MCP's existing withoutAccounting path does not invent one.
@@ -204,15 +204,21 @@ writing, a single clip, or a few manually reviewed variants.
    Pass chain_opening_stills only after the user agrees to one paid image
    per continuing shot. If a shot is longer than its model allows, call
    `fit_film_shots_to_model` before starting the queue.
-6. Do not also call `generate_video`, `import_media`, or `add_video_layer` for
-   scenes submitted to the queue. The host generates into Library and places
-   each result at the scene plan's exact range. Settings → Agent controls the
+6. Do not also call `generate_video` or `import_media` for scenes submitted to
+   the queue: the host generates into Library and places nothing on the
+   Timeline. When a FilmManifest-backed queue is complete call
+   `assemble_film_rough_cut`, which places every take at its planned range; place
+   the takes of another scene plan with `add_video_layer` at the plan's exact
+   ranges. Settings → Agent controls the
    shared manual/queue concurrency ceiling, per-scene attempt limit, retry base
    delay, generation defaults, and total estimated-cost guard. Transient 429,
    timeout, network, and service errors use Retry-After-aware exponential
    backoff.
-7. Queue start is asynchronous. Report that it started rather than claiming
-   the film is complete. Use `get_scene_queue` when status is requested;
+7. Queue start is asynchronous and a started queue is no finished film. Keep
+   reading `get_scene_queue` with wait_ms and follow its next_call: when the
+   queue is complete, a film still needs `assemble_film_rough_cut`, its pacing
+   and its music (see the film planning skill). Only when the user asked for no
+   more than the start, or the turn has to end, report that it is running;
    `pause_scene_queue`, `resume_scene_queue`, and `cancel_scene_queue` control
    the batch. Use `retry_scene_queue_item` for one failed scene. Placement-only
    retry reuses its generated Library video instead of paying to generate it
@@ -223,8 +229,7 @@ writing, a single clip, or a few manually reviewed variants.
    it before revision, update and re-approve the manifest, then start a new
    exact incremental queue. The host uses canonical JSON+BLAKE3 dependencies,
    resolves fresh-parent continuity, delivers to Library, and appends
-   prompt/model/seed/input/output/job provenance. For an edited deliverable,
-   place verified shot outputs at the planned ranges in a separate editing step. Generic
+   prompt/model/seed/input/output/job provenance. Generic
    add/update/remove/reorder controls cannot override the approved manifest
    contract.
 

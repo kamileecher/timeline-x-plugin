@@ -4,10 +4,17 @@
 
 When the engine contract reports scene_retiming and acting_commands, stage blocking and
 timing with `studio_scene_edit` instead of computing keys yourself:
+- set_length {duration_frames} makes the scene longer or shorter (seconds x fps): what
+  lies past a shorter end goes, a longer one keeps all it has, and the cameras of code
+  layers are made anew. Read the notes of the answer: they name cameras or
+  cuts that stayed as they were. It is the way to "make it 30 seconds" and to make room for
+  a line that line_clipped names; a model or an object mouth then needs its line sent again.
 - insert_time {at_frame, frames} opens a pause: every keyed channel (transforms, layers,
   camera paths, joint, face and IK keys) holds its value at at_frame, later keys, cuts,
   clip strips, visemes, attachments, grasps, dialogue lines and component start/stop
-  frames move later, and the scene grows. Use it to make room for a spoken line. Strips
+  frames move later, and the scene grows. Use it to make room for a line spoken in the
+  middle of a scene of native objects. Everything made by a code layer goes on through the
+  pause while its cameras and cuts wait, so there put the pause into the program. Strips
   spanning the pause keep looping, so place pauses while characters stand; spline motions
   and physics replays do not freeze.
 - walk_to {object_id, to [x, z], start_frame, speed m/s, turn_frames} turns the actor in
@@ -30,7 +37,9 @@ end_frame. The scene is baked at the earliest start_frame: floors, terrain, mesh
 primitives and static models are walkable where they face up, and anything taller than
 agent step_height blocks, so characters go round tables and walls and climb stairs,
 ramps and terrain up to max_slope_degrees. Read sizes first and set agent radius and
-height from the character. Mark decor that should not count with `studio_scene_edit`
+height from the character. Code layers are not baked (warning
+code_layer_not_in_navmesh): people walk straight through furniture a program built, so
+put plain native boxes of the same size inside it, or walk code people in the program. Mark decor that should not count with `studio_scene_edit`
 update_object navigation ignore, and a low object that must not be stepped over with
 navigation obstacle. Each walker reports compiled or failed with a reason (no_path,
 start_off_mesh, goal_off_mesh, insufficient_time, track_exists); explain a failure

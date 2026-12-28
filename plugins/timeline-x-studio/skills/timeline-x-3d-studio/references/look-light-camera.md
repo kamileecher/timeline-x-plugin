@@ -27,10 +27,12 @@ help fully if they choose it. Keyframed root travel must match the observed
 walk or run clip's stride, or the feet slide; as a sanity check, a walk covers
 about 0.65 times the character's height per second and a run about 1.8 times.
 
-The native material model is physically based. Toon banding, ink outlines, and
-halftone are not native 3D shading, so a cel, paper, or ink look belongs to
-another medium (Motion Graphics or generated stills) or to a Timeline treatment
-after render. A stylised look is judged by its own craft, never by the realistic
+The native material model is physically based. A cartoon, cel or storyboard look
+is native too: render toon draws flat shade bands and ink outlines (see
+[terrain, appearance, physics and liquids](terrain-physics.md)), so do not send
+such a request to another medium. Paper texture and halftone are not native;
+they belong to Motion Graphics, generated stills or a Timeline treatment after
+render. A stylised look is judged by its own craft, never by the realistic
 standard below.
 
 ## The realistic-render standard
@@ -82,14 +84,19 @@ it, not only the opening one:
   objects that never move or change bounce light; characters and animated
   props receive it. The bounce comes from the scene's own lights, so a set lit
   only by the sky or an HDRI gains little. The soft_window rig turns it on.
+  It reads still native objects only: a room built in a code layer gets no
+  bounce from it (`studio_render` says probes_empty), so tint the fill with
+  ambient_colors or put a weak warm light in the layer; render_mode
+  final_raster_gi also brings bounce, but refuses toon, depth_of_field and a
+  camera with a t_stop.
 - **Light with a cause.** One motivated key, sky or HDRI fill, soft shadows,
   ambient occlusion for contact, and warm bounce or coloured fill where the
   ground or walls would give it.
 - **Film finish.** Keep tone mapping on: agx or aces for highlights that roll
   off, neutral when exact colours matter (brand, product, flat looks), none only
   for pixel-exact work. Bloom with a high threshold so only real light sources
-  glow. Grain is not a render setting; add it on the Timeline after delivery,
-  following the [finishing guide](../../timeline-x-effects-color/references/finishing-guide.md).
+  glow. Grain and vignette go on the Timeline after delivery, or in
+  render code_post at a low amount, not in both, following the [finishing guide](../../timeline-x-effects-color/references/finishing-guide.md).
 - **One material language** across the piece, with each scene built for itself.
 
 Material and light are cheap. Render time grows with motion blur and film samples,
@@ -98,6 +105,27 @@ shadow maps. Render the heaviest scene first; if a full video would be
 impractical, name the costly setting and lower that one rather than the look.
 
 ## Light: from the word to the scene
+
+Choose the light from the story, as you choose the camera; do not leave every
+scene in the same soft studio light. A set_light_rig edit of `studio_scene_edit`
+is the quick start (key, fill, sky, exposure and ground in one step); look at a
+render and adjust from there.
+
+| The scene feels | rig | then |
+| --- | --- | --- |
+| Open, friendly, everyday, a sunny place | soft_daylight | leave it bright |
+| Warm, tender, an ending, a memory | golden_hour | keep the sun behind or beside the person |
+| Tired, sober, honest, bad news | overcast | low contrast, muted colours |
+| At home, at the doctor's, quiet work | soft_window | the window on the side the person looks to |
+| Lonely, waiting, late | night | one warm lamp near the person |
+| A secret, guilt, danger | noir | let half of the face stay dark |
+| Party, city, future, unrest | neon | two colours, no third |
+| A riddle, parting, one figure against the sky | silhouette | read the outline first |
+
+Let the light change with the story: worry can go from soft_window to noir and
+relief back to soft_daylight. A clean explainer or a product keeps the neutral
+studio light of a new scene. For a scene lit in a code layer build the same idea
+there; a rig turns the lights of the layer off.
 
 Lights are light objects (directional, point, spot, or area) with colour,
 intensity, target, and shadows; render settings hold exposure, ambient, sky,
@@ -382,11 +410,33 @@ the rest are blurred, so the model keeps camera, cuts and timing without copying
 grey figures. Take the matching prompt from `studio_scene_inspect` section
 reference_prompt; keep reference clips at 30 s or less for Seedance 2.5.
 
+A vertical picture (9:16) is another composition, not a cropped wide one. Check
+the Project canvas before the first camera; a rig of a code layer reads
+ctx.aspect (width over height). The fov is vertical, so at the same fov the
+width is about a third of a 16:9 picture: stand back or widen until the person
+fits, stack things in depth and height instead of side by side, bring two
+people close together or one behind the other, and give each shot one person or
+thing. Keep faces and the action in the middle 80 percent of the width and out
+of the lowest fifth, where captions and the buttons of the apps lie.
+
 One continuous shot is one scene and one camera path whose three or four keys
 are the beats, eased so the camera never stops on a key. Track a moving subject,
 and place foreground objects to pass the lens at the closest moment. Over about
 a minute, hide joins inside the move: a whip, a pass behind a foreground object,
 or a push into darkness.
+
+## Words in the picture
+
+- What belongs to the thing goes into the scene: the name of a part that turns
+  or moves with it, a sign, a number on a door. Make such a label face the
+  camera, keep it from passing through things, and keep it sharp: no stop on
+  that camera, or a small one (t_stop 8 or more).
+- What speaks to the viewer goes on the Timeline after delivery: titles,
+  captions, explanations, a logo, a call to action. There it can be corrected
+  without a new render and moves with the voice.
+- Either way: capital letters at least 3 percent of the picture's height (4 in a
+  vertical one), 5 percent free at every edge, at most two labels at a time, and
+  long enough to read twice, about one second plus a third of a second per word.
 
 ## A still before the video
 

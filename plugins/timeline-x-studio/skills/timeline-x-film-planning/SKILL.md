@@ -46,10 +46,13 @@ Classify the request before using project tools:
    and storyboard gates yourself with `approve_film_manifest` as soon as each
    validates; never stop for a user approval or a cost confirmation. Between the
    first two gates, inspect the Library, establish identity descriptions, and
-   prepare the selected input mode and its required Storyboard panels.
+   prepare the selected input mode and the opening stills it needs.
    Every new shot must have stable `direction.action_timing.beats` covering its
    duration without gaps or overlaps. Write action, camera and audio for each
-   beat, with `image_media_id: null` while its separate clean Image is pending.
+   beat and leave image_media_id out: null announces a panel that is still to be
+   drawn, and the storyboard gate then waits for it. Draw beat panels only when
+   the user wants a storyboard; one opening still per frame-driven shot is enough
+   for the film, and every further still costs money. For a panel you do draw:
    Read the `project://film-manifest` resource's `storyboard_page.timed_panels` projection;
    bind each generated Image through `set_film_manifest` to its shot/beat id and
    copy that panel's `panel.plan_hash` into `beat.image_plan_hash`. Re-read after revision
@@ -60,11 +63,12 @@ Classify the request before using project tools:
    Deleted shots and beats disappear from the derived page automatically. Check
    that page yourself before expanding detailed reference images. Generate
    missing identity and panel images required by the selected mode or explicitly
-   requested by the user. An authored film needs a storyboard Image for every
-   shot, whatever its video mode: bind each timed panel's Image (or the shot's
-   opening frame) before approving storyboard; the gate refuses a shot without
-   one. Films planned from a reference video or 3D Studio scene, and
-   motion-reference shots, keep panels optional and null. Scene
+   requested by the user. A text-to-video, single-frame or start-end shot of an
+   authored film needs one picture before the storyboard gate passes: its opening
+   frame, or a panel for each beat. Films planned from a reference video or 3D
+   Studio scene, and motion-reference shots, need none. A shot in which a
+   person is seen speaking is always motion-reference: only that mode moves
+   lips to a recorded line (see Shot dialogue and lip-sync). Scene
    Manager must remain blocked until every required still resolves to a
    verified Library Image media id, any motion reference resolves to its
    verified Library Video, and the storyboard gate is approved.
@@ -314,13 +318,15 @@ the same care, and leave the project alone.
 ### Sound first
 
 Voice a dialogue scene before drawing its storyboard or generating its video:
-call `produce_film_dialogue` with scene_id (and the user's voices on the first
-call). It voices every timed line of the scene and of the scenes cross-cut with
+call `produce_film_dialogue` with scene_id (on the first call with a voice for
+each character, chosen as in Shot dialogue and lip-sync). It voices every timed line of the scene and of the scenes cross-cut with
 it, measures the takes, rewrites the line timing, the scene span and its shot
 boundaries from that radio cut, shifts later scenes, and moves the takes to
 their new starts without paying for them again. Read the result with
 `get_film_manifest`, listen to the radio cut on the Timeline, then draw the
-storyboard against it. Pass retime: false to only measure. It refuses to move
+storyboard against it. The takes are then bound to the
+shots in which their speaker is seen; read bound_shot_ids and not_bound. Pass
+retime: false to only measure. It refuses to move
 shots that already have video.
 
 ### Rough cut on the Timeline
@@ -363,7 +369,9 @@ dramatic logic in the screenplay.
 For still-image visualization, keep the selected deliverable literal. A
 storyboard prioritizes shot readability and continuity; polished scene stills
 prioritize the few major dramatic images; concept images lock recurring design;
-first/last frames define reviewed video endpoints. In the motion-reference
+first/last frames define reviewed video endpoints. Take single-frame with one
+opening still by default, and a closing still only where the end pose carries the
+shot: a forced end makes the movement stiffer and costs a second picture. In the motion-reference
 route these stills are optional editorial review inputs, not provider boundary inputs.
 Do not silently turn one mode into
 another, illustrate every screenplay line, or start video generation afterward.
@@ -376,7 +384,10 @@ default—to ordered `S01`, `S02`, and later `set_scene_plan` rows. Re-read
 generation was also authorized.
 
 For a full film, read `project://film-manifest` and write one complete draft
-with `set_film_manifest` and the current `expected_revision`. Give dramatic
+with `set_film_manifest` and the current `expected_revision`. Set
+visual_bible.output_style (live-action, animation or hybrid) from what the user
+asked for, and leave generation_strategy to { mode }: the video model comes from
+Settings unless the user chose one for this film. Give dramatic
 scenes and production shots exact, gap-free frame ranges. Every shot needs a
 camera plan, self-contained visual prompt, continuity input/output, real
 dependencies, inheritance, and planned Image roles. Then:
@@ -385,8 +396,8 @@ dependencies, inheritance, and planned Image roles. Then:
    (no user approval stop);
 2. inventory `project://media`, select the explicit generation mode, verify its
    required references and panels, and write their real media ids to the manifest;
-   text/reference recipes do not require opening/closing frames, but an authored
-   film still needs each shot's storyboard panel Images;
+   text/reference recipes send no opening/closing frames; a text-to-video shot of
+   an authored film still needs one storyboard picture, its opening frame or a panel;
 3. present the visual bible and approve visual-bible once it validates;
 4. validate adjacent-shot continuity and present the storyboard/frame contract,
    then approve storyboard once it validates. Do not stop for user approvals.
@@ -466,12 +477,33 @@ invent a reference image, family relationship or speaker.
 
 ## Shot dialogue and lip-sync
 
-When the user wants a shot's scripted lines spoken, call `produce_film_dialogue`
-with the shot_id instead of assembling `produce_dialogue` lines by hand. It
+The lines of a film are spoken unless the user wants it silent, and a mouth in
+the picture moves only to a recording its video model is sent. So give every shot
+in which a person is seen speaking generation_strategy.mode motion-reference,
+provider audio on, a model that takes speech references and the speakers'
+identity images in reference_image_media_ids. Start/end interpolation and
+storyboard candidates leave the speaker mute; keep them for shots without a
+visible line. `review_film_direction` names the shots that still cannot speak or
+have no recording as unvoiced-dialogue; clear it before the queue starts.
+
+Many models take no speech references (Kling and Veo among them). When the user
+chose one, say so and give only the speaking shots a model that does. Without a
+key for one, keep the model. If it makes sound itself, set
+direction.audio.native_speech and say that the voices differ from shot to shot;
+if it is silent, show the speaker from behind or off screen over the recorded
+lines and say that no lips move. A recording has a shortest length too (2 s for
+MiniMax and Seedance, 1 s for others): put a short reply in one shot with the same
+speaker's next line, or choose a model that takes it.
+
+Record the lines with `produce_film_dialogue`, by shot_id or by scene_id, instead
+of assembling `produce_dialogue` lines by hand. It
 reads the shot's direction.audio.lines, uses the voices already saved for this
 film (the Film Studio Dialogue panel) and places each take on the saved track.
-For the first call pass track_id and the voices the user chose, by character
-id; never invent a voice. Once the user picks a character's voice, store it in
+For the first call pass track_id and a voice for each character, by character
+id: the ones the user chose, and for the others one you find with
+`search_speech_voices` that fits the age, manner and language, a different one
+for each person. Use only voice ids that a search or the user gave, and say which
+voices you chose. Store a character's voice in
 visual_bible.characters[].voice (backend, voice_id, model, and language, speed
 or manner when they differ): every later dialogue call uses it, and setting it
 does not stale any shot. A voice in the call wins. A saved voice wins only until
@@ -485,18 +517,8 @@ and pass bind_reference_speech false when the user only wants the audio. Read
 the result's warnings and the unbound reason, for example a take shorter than the
 model accepts, and listen before production.
 
-After lines are deleted, moved or rewritten, or a character gets another voice,
-call it again for the shots concerned. Takes follow their words, only new words
-or a new voice cost credits, and shots bound to an earlier take are bound to the
-new one (rebound_shot_ids). Tell the user about every entry in shot_warnings. If a line is refused because its take was edited by
-hand, ask the user to keep that take or delete it from the Timeline.
-
-Recorded takes are the route for the final film: they keep each character's
-voice the same in every shot. Only when the user asks for a quick spoken draft,
-set direction.audio.native_speech true on the shot instead. The video model then
-voices the timed lines itself, with provider audio on and a start and end for
-every line, but each shot invents its own voices, so say it is a draft. Binding
-takes later replaces it.
+After lines or a voice change, and for a quick draft voiced by the model itself, read
+Dialogue takes in [manifest writing](references/manifest-writing.md).
 
 Who is seen speaking comes from edit.dialogue delivery (or the shot's blocking).
 The compiled prompt tells the model that the on-screen speaker moves their lips,
@@ -506,28 +528,8 @@ listeners keep their lips closed. Mark each timed line's delivery correctly.
 ## Reuse a saved film script
 
 A film script keeps a story outside any Project, so one story can start many
-films. Use `save_film_script` when the user asks to keep a story ready; without
-a document it saves the open Project's story and shot plan and leaves out Library
-media, frames and approvals. Mark it with `update_film_script`; ready is a
-library label, never production approval. Use `add_film_script_reference` when
-the user wants a Library file kept with the script, and
-`remove_film_script_reference` with a reference id from `get_film_script` when
-the user wants one dropped; media already copied into a Project stays there.
-
-To reuse one, find it with `list_film_scripts`, read it with `get_film_script`,
-open a new Project with the wanted canvas, then call `apply_film_script` once.
-Pass in reference_ids only the references the user wants to keep; omit it to
-keep all, or pass an empty list when all visuals are being renewed. Set
-use_shot_plan to false only if the user wants new coverage, and pick an episode
-when the story exceeds one manifest. Recasting goes in subject_overrides, which
-stays in this Project and never changes the script.
-
-Follow the returned rules. The story, dialogue and shot plan stay as saved
-unless the user asks to change them. visual_briefs lists subjects without an
-image: generate only what the user asked to renew, bind the results through
-`set_film_manifest`, and leave the rest pending. Applying grants no approval and
-starts no generation, and video output will differ between runs even from the
-same script. Then continue through the usual gates.
+films. Before `save_film_script`, `update_film_script` or `apply_film_script`,
+read [film scripts](references/film-scripts.md).
 
 ## Public MCP and local plugin production
 
@@ -597,8 +599,9 @@ After Desktop restart, resume the existing authorized public queue explicitly.
 Use its pause, resume, retry, cancel and item controls; do not reconstruct a
 second queue. Read failure_stage and reconcile uncertain submissions before retry.
 
-Only workflow_complete confirms current Library/Timeline evidence plus a saved
-Project. Still review composed frames before claiming visual quality. ChatGPT
+Only workflow_complete confirms current Library evidence plus a saved Project. It
+is not the end of the work: follow next_call, which for a film is
+`assemble_film_rough_cut`. Still review composed frames before claiming visual quality. ChatGPT
 and Claude control their own conversation loops; a tool response cannot force
 a suspended host chat to wake. If the host stops, report the queue_id and resume
 its status check on the next turn rather than claiming completion.
@@ -825,6 +828,13 @@ cut_fingerprint. It trims waits at normal speed, keeps silent action and
 scripted holds, and moves the picture over the sound for J and L cuts; one
 undo restores the assembly. When cut.unavailable gives a reason, follow it
 instead of forcing the edit.
+
+Then finish the sound. music_on_timeline false in the result of the assembly
+means the film has no music yet: unless the user wants none, generate one cue
+that follows its mood and length with `generate_elevenlabs_music`, place it on a
+track of its own under the whole film and duck it below speech with
+`apply_speech_ducking`. A film is finished when its takes, voices and music lie
+on the Timeline, not when the queue is complete.
 
 For pauses inside one take, work on a dedicated editing copy after
 assembly. Inspect shots from last to first. Review pause_plan for dramatic

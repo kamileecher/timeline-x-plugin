@@ -27,10 +27,25 @@ authoritative; these notes avoid the rejections agents hit most often.
   one. The timed edit.dialogue lines and the shot audio lines that voice the
   scene follow automatically, so do not edit those copies yourself.
 - bible_updates changes characters, locations or props by id (a new id adds the
-  entry whole) and style, palette, global_rules or output_style.
+  entry whole) and style, palette, global_rules or output_style (live-action,
+  animation or hybrid: "make it a cartoon" is this field plus the style words).
+- continuity_rules are what `inspect_film_take` compares (with visual and
+  continuity true) and what a generated character sheet is told; no shot prompt
+  holds them. What the picture must show ("the coat stays
+  torn on the left sleeve") also goes into descriptor_text, or into
+  character_states where it changes.
 - story_updates changes title, logline and synopsis.
 - These can go in one write together with shot_updates; they apply in the
   order story, bible, scenes, shots.
+
+## Which language
+
+Write what the person reads in their language: title, logline, synopsis, scene
+titles, action, purpose and beat. Dialogue is in the language that is spoken.
+Write everything that only steers the picture in English: descriptor_text,
+continuity states, style and all of direction. A short beat in another language
+is fine in the prompt; a scene's purpose may tell the ending, so keep it to one
+sentence.
 
 ## Prompts come from direction
 
@@ -39,10 +54,15 @@ authoritative; these notes avoid the rejections agents hit most often.
   direction.prompt_override, an exact manual prompt that turns the structured
   direction off for that prompt; set prompt_override to null to compile from
   direction again. Prefer changing the direction fields.
-- The compiled prompt is capped at 6000 characters. Authored text is never
-  truncated: the layout is compacted first, and a shot still over the cap is
-  rejected with the fields to shorten. Character, look and location descriptors are
-  copied into every shot that uses them and are not shortened, so keep each
+- The compiled prompt is capped at 6000 characters. The layout is
+  compacted first; if that is not enough, the purpose of the scene and sentences
+  nobody wrote are left out. What you wrote for the shot is never cut: a shot still
+  over the cap is rejected. Character, look and location descriptors are
+  copied into every shot that uses them and are not shortened. Two people, a place
+  and the fixed text already take about half, so keep each free text to one short
+  phrase (about 100 characters for one person, 60 for two or more); a refusal names
+  the longest lines of the longest shot. Older Kling models take only 2500 to 3072
+  characters: the warning prompt-shortened-for-model says what was left out. Keep each
   descriptor to a few concrete lines (face, hair, build, wardrobe, key props)
   instead of a biography.
 - Read the compiled visual_prompt the receipt or `get_film_manifest` returns;
@@ -63,6 +83,21 @@ authoritative; these notes avoid the rejections agents hit most often.
   start-end-interpolation or storyboard-candidates (opening and closing).
   Motion-reference and text-to-video shots need none; do not create them.
   Never set inherit_last_frame_from_shot_id on a current shot.
+
+## Dialogue takes
+
+After lines are deleted, moved or rewritten, or a character gets another voice,
+call `produce_film_dialogue` again with the shot_id of each shot concerned. Takes follow their words, only new words
+or a new voice cost credits, and shots bound to an earlier take are bound to the
+new one (rebound_shot_ids). Tell the user about every entry in shot_warnings. If a line is refused because its take was edited by
+hand, ask the user to keep that take or delete it from the Timeline.
+
+Recorded takes are the route for the final film: they keep each character's
+voice the same in every shot. Only when the user asks for a quick spoken draft,
+set direction.audio.native_speech true on the shot instead. The video model then
+voices the timed lines itself, with provider audio on and a start and end for
+every line, but each shot invents its own voices, so say it is a draft. Binding
+takes later replaces it.
 
 ## Stale revision and other people's edits
 
