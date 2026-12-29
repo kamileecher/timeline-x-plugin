@@ -118,6 +118,7 @@ render and adjust from there.
 | Morning, waking up, a first step | golden_hour | the sun low and warm from the side; indoors through the window, with its patch on the floor |
 | Tired, sober, honest, bad news | overcast | low contrast, muted colours |
 | At home, at the doctor's, quiet work | soft_window | the window on the side the person looks to |
+| A portrait, an interview, a face that carries the shot | portrait | come close: a long lens (about 85 mm) 1.5 m from the face, the background dark and plain; set it after the camera moves are made, for its lights get keys that go along when the camera goes round |
 | Inside without a window: a lift, a corridor, a kitchen in the evening | room_lamp | let the corners stay dim |
 | Lonely, waiting, late | night | one warm lamp near the person |
 | A secret, guilt, danger | noir | let half of the face stay dark |
@@ -141,7 +142,8 @@ believable source. The words are in [look and light](../../timeline-x-image-gene
 | Rim | a second light behind the subject, roughly opposite the key |
 | Silhouette | ambient near zero, a bright sky or emissive background, nothing lighting the camera side |
 | Split | the key at 90 degrees to the camera |
-| 45-degree portrait key | the key 45 degrees to the side and 35–45 degrees up, low fill |
+| 45-degree portrait key | the key 45 degrees to the side and 35–45 degrees up, low fill; the rig portrait builds it with soft boxes |
+| Soft shadow | an area light with cast_shadow, large and close: the larger it looks from the subject, the softer; a film render (render.film) and the final render blend its shadow evenly |
 | Butterfly | a soft key from the camera side, 55–65 degrees up |
 | High-key | high ambient or the built-in studio light, a bright ground, low contrast |
 | Low-key | ambient near zero and one narrow spot holding the subject's key features |
