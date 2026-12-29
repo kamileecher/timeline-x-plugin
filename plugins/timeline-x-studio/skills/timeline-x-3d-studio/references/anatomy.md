@@ -48,7 +48,10 @@ in parts, then drive them in update. Use at most 16 placements per layer.
 - Pathology. herniate(model,amount) drives a posterior bulge on disk geometry.
   a.fibers(startXYZ,endXYZ,radius) builds separate illustrative fibers for tear(handle,amount).
 - Effects. a.signal(pointsXYZ,radius,color) builds a tube for pulse(handle,phase).
-  a.inflammation(centerXYZ,radius,color) builds a halo for highlight(handle,amount).
+  Import anatomy and highlight, construct a = anatomy(ctx) in build, and call
+  a.inflammation(centerXYZ,radius,color) on that instance. Pass the halo in
+  parts and use highlight(parts.halo,amount) in update. The module has no
+  named export called inflammation.
   a.label(text,pointXYZ,width) creates a local XY label. Orient it toward the camera.
   a.annotate(record,width,text) places a label above bounds_m from ensure, defaulting to the returned name. Colors are numeric RGB.
 - Import the named functions used. Amounts are 0–1, phase repeats once per unit.
