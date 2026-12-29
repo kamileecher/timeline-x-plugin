@@ -447,8 +447,8 @@ or a push into darkness.
 
 ## A still before the video
 
-Before `studio_video_start` for anything longer than a test, render the piece's
-most important moment at final settings with `studio_render` and inspect the PNG:
+Before `studio_video_start`, inspect the key moment in the latest
+`studio_scene_review` shot tile. Reuse a current passing review.
 
 - Surface test: describe in words the texture covering the biggest surface; if
   the honest answer is nothing, plain colour, or bare low-poly, add material

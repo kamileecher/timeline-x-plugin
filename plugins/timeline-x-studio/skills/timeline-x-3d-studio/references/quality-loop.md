@@ -1,20 +1,21 @@
 # Look, critique, fix: the 3D Studio quality loop
 
 Read this before showing the first still of a scene that must look finished,
-and apply it to every hero object and every shot. A scene the agent has not
-looked at from several angles is not done, however correct its data is.
+and apply it to each shot. Start with the key pose using `studio_scene_review`
+with views ["shot"] and closeups 0. Include the pinned Library reference if provided.
+Inspect the actual image and creative_review when returned. A profile gives a maximum,
+never a quota. Stop at the first clean review per shot. Check motion separately.
+Never create Library images for diagnostics. Review the returned images yourself. Never invoke a second model or ask for a download.
+If the image is unavailable or the budget expires, report what remains unverified. Never repeat paid generation.
 
-## The loop (at least three rounds)
+## The loop
 
-1. **Render, do not imagine.** Capture the shot with `studio_render` and
-   preview true, and look at the returned image. Read the numbers beside it
-   too: warnings name what makes the frame flat, and exposure gives its
+1. **Inspect the shot.** Read the returned warnings and exposure. The median is the
    brightness as displayed (0–1). A lit daytime or studio frame usually has a
    median of 0.25–0.6, a p95 above 0.6 and almost nothing clipped; a night
    frame is darker but still needs a p95 above 0.3 for its subject. Compare
    the numbers between rounds instead of guessing whether it got brighter.
-2. **Look over it from every side.** Call `studio_scene_review` for the same
-   frame. Read the findings first: each names a thing that hangs above, sits
+2. **Check contact.** Use additional views only to diagnose a problem. Read the findings first: each names a thing that hangs above, sits
    inside or passes through something, how far, how many pixels that is in the
    shot, and the fix. Put every fault right, worst first; set holds the position
    to type in. A look may be meant: a balloon, a post set in the ground, a porch
@@ -34,8 +35,7 @@ looked at from several angles is not done, however correct its data is.
 3. **Turn the hero around.** Give `studio_scene_review` the main object as
    object_id (and as part the name the program gave it, its .name, for an
    animal or a character drawn by a code layer), and every view turns around
-   that one thing. When one of those sides has to be judged large, render it
-   with `studio_render` turntable.
+   that one thing. Inspect a single side with the views option when needed.
 4. **Hold it against the reference** when the scene follows a picture or a
    video. Pass its media id as reference: a whole frame gives the difference in
    brightness, colour and warmth, the main colours of both and the zones that
@@ -45,17 +45,15 @@ looked at from several angles is not done, however correct its data is.
    first with `remove_image_background`. Take the numbers as directions for
    the next round, look at the comparison picture yourself, and never call the
    result a match because a number is small.
-5. **Judge the post separately.** Render the same frame again with nopost
-   true. If the plain frame is weak, fix light and material first; bloom and
+5. **Check finishing effects.** If the frame is weak, fix light and material first; bloom and
    grade cannot rescue it. If post hides detail (crushed shadows, everything
    glowing), lower it.
 6. **Write the critique as a short list** before editing, worst first:
    silhouette, proportion and scale, light direction and contrast, material
    response, depth layers, motion. Name the object and the change for each
    line ("lamp glass reads as plastic: transmission 1, roughness 0.05").
-7. **Fix only that list,** render the same views again and compare with the
-   previous round. Stop after three rounds only if nothing on the list is
-   left; otherwise keep going.
+7. **Fix only that list,** review the corrected shot and compare with the
+   previous sheet. Recheck each shot on the final source.
 
 Show the user a frame only after a round whose list was empty or only cosmetic.
 

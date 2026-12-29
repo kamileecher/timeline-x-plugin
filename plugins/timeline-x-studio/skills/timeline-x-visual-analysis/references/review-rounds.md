@@ -6,6 +6,11 @@ coarse-to-fine inspection in the main skill. It adds no tool and authorizes no
 edit beyond the user's request; every approval gate of the workflow that owns
 the edit still applies.
 
+For Studio, separate measured contact errors, your own visual observations and
+Timeline checks. A still cannot prove motion or sound quality. Compare matching shot
+sizes against the saved reference and list visible differences. Check action before,
+during and after contact. Keep any technical score labelled with its scope.
+
 ## A quick independent look
 
 Run this on every draft before you present it, and show its findings beside
