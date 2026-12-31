@@ -388,7 +388,7 @@ generation was also authorized.
 For a full film, read `project://film-manifest` and write one complete draft
 with `set_film_manifest` and the current `expected_revision`. Set
 visual_bible.output_style (live-action, animation or hybrid) from what the user
-asked for, and leave generation_strategy to { mode }: the video model comes from
+asked for, or give the film a ready look as below, and leave generation_strategy to { mode }: the video model comes from
 Settings unless the user chose one for this film. Give dramatic
 scenes and production shots exact, gap-free frame ranges. Every shot needs a
 camera plan, self-contained visual prompt, continuity input/output, real
@@ -739,6 +739,31 @@ change. Read skipped: shots driven by a reference video, a Studio range,
 reference audio, storyboard candidates or a manual prompt are not split; plan
 those by hand. A new piece has no opening still; the scene queue draws it
 from the previous piece's real last frame right before that piece's video.
+
+## Give the film one look
+
+Film Studio offers sixteen ready looks, eight for real footage and eight drawn
+ones. film_look in `get_film_manifest` names the one the film has; null means
+an authored style. A look the person chose there stands: write every shot for it.
+
+Choose one yourself when the film has none and the story or the request asks
+for a kind of picture. Right after the plan is written call `set_film_manifest`
+with bible_updates { look }. It writes the medium, style, palette and rules, and
+the camera, lens, light and period of every shot, so do not write those by
+hand as well. Send what only this film has as style in the same call; it is
+added after the look and stays when the look changes later.
+
+- Everyday people, drama, series: cinematic-drama. Real events, interviews:
+  documentary. Something found or filmed by a character: phone-video.
+- Products and adverts: bright-commercial. City at night: neon-night. Crime
+  and secrets: film-noir. A story set back then: eighties, nineties.
+- Drawn: modern-anime, classic-anime, cartoon, comic-book, watercolour,
+  pencil-sketch, animated-3d, stop-motion.
+
+When none fits, or the person describes a look of their own, write style and
+palette yourself. Name the chosen look in one sentence. After delivered takes
+another look makes them stale, so change it only when asked. A shot with its
+own prompt text gets the words of the look but keeps its own camera and light.
 
 ## Put fast cutting into one video
 

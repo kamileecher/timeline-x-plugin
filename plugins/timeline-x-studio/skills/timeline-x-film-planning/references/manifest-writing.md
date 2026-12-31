@@ -28,7 +28,8 @@ authoritative; these notes avoid the rejections agents hit most often.
   scene follow automatically, so do not edit those copies yourself.
 - bible_updates changes characters, locations or props by id (a new id adds the
   entry whole) and style, palette, global_rules or output_style (live-action,
-  animation or hybrid: "make it a cartoon" is this field plus the style words).
+  animation or hybrid). "Make it a cartoon" is look: one ready look writes
+  medium, style, palette and rules together, and style sent with it is added.
 - continuity_rules are what `inspect_film_take` compares (with visual and
   continuity true) and what a generated character sheet is told; no shot prompt
   holds them. What the picture must show ("the coat stays
