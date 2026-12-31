@@ -42,7 +42,11 @@ it, not only the opening one:
 
 - **Material where it is seen.** No lit surface is flat: base colour, varied
   roughness, and a normal map; physical transmission, IOR, and clearcoat for
-  glass, liquid, lacquer, and wet surfaces. Prefer scanned textures and HDRI the
+  glass, liquid, lacquer, and wet surfaces. The optional shader block of a
+  native material adds sheen for velvet and cloth, iridescence for soap and oil
+  (its IOR must differ from the surface below), anisotropy for brushed metal
+  (needs UVs), dispersion for crystal (needs transmission) and
+  subsurface_radius in metres for wax. Prefer scanned textures and HDRI the
   user supplies, imported with `studio_surface_import` with their true
   origin; there is no in-app texture search. Where darkness,
   fog, or silhouette hides surfaces, texture adds nothing; work on the light
@@ -170,6 +174,14 @@ intensity and its globe's emission.intensity together. Keep a flash brief,
 one to three frames, and modest, because a whole-frame white-out reads as a
 broken render. Emission intensity needs an authored material.emission, and
 opacity needs alpha mode blend.
+
+A picture slides, turns or grows on its surface through the same edit:
+texture.offset_u and texture.offset_v in tiles, texture.rotation in degrees,
+texture.repeat_u and texture.repeat_v. Use them for a conveyor belt, running
+water, a scrolling screen or a turning dial instead of moving the object. A whole
+number of tiles over a cycle repeats without a jump. Maps placed in
+material.map_uv stay still, so a reflection or dirt map can rest while the colour
+runs.
 
 Fog is one even density; keep it low, because a thick even haze reads as CG. For
 depth in a landscape add render mist instead of more fog: it lies on the ground

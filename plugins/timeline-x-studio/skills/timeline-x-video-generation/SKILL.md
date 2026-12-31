@@ -203,7 +203,9 @@ writing, a single clip, or a few manually reviewed variants.
    video, so include that previous piece in the range or produce it first.
    Pass chain_opening_stills only after the user agrees to one paid image
    per continuing shot. If a shot is longer than its model allows, call
-   `fit_film_shots_to_model` before starting the queue.
+   `fit_film_shots_to_model` before starting the queue. Shots shorter than the
+   model's shortest video are joined the same way with join=true, or each is
+   made and paid as a full video.
 6. Do not also call `generate_video` or `import_media` for scenes submitted to
    the queue: the host generates into Library and places nothing on the
    Timeline. When a FilmManifest-backed queue is complete call

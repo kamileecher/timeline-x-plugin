@@ -19,7 +19,9 @@ Counts follow the runtime, never a fixed 30-second template.
 
 Pick an average shot length from the tempo and divide the runtime by it:
 about 4 s for energetic work, about 6 s for standard, 8–12 s for
-contemplative. State the chosen average with the beat list. Longer work can
+contemplative. A fight, a chase, a trailer or a music passage runs at 1–2 s;
+plan such a run as one film shot with cuts inside, not as many videos. Let the
+scene decide: one film mixes fast runs with held shots. State the chosen average with the beat list. Longer work can
 afford a slower average as long as it speeds up where the plot accelerates.
 The visual direction is chosen once whatever the length; only the coverage
 multiplies.

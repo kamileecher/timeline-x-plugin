@@ -307,7 +307,9 @@ Every `set_film_manifest` receipt carries direction_review when the plan reads
 as mechanical. Call `review_film_direction` before approving: it names the
 shots behind each warning and the seconds their lines and beats really need.
 slack-shot is the usual cause of a slow, robotic film; rushed-speech means the
-line does not fit. Fix the cause with shot_updates, or keep a repetition the
+line does not fit; short-shots-apart means quick shots that belong in one
+video are still planned as many, so join them before the storyboard approval.
+Fix the cause with shot_updates, or keep a repetition the
 story wants and tell the user why. Then call `apply_film_direction` with
 target plan and the chosen profile: it fits recorded lines, turns on story
 memory for a returning cast and fills only what nobody wrote. Keep
@@ -738,6 +740,53 @@ reference audio, storyboard candidates or a manual prompt are not split; plan
 those by hand. A new piece has no opening still; the scene queue draws it
 from the previous piece's real last frame right before that piece's video.
 
+## Put fast cutting into one video
+
+A model bills its shortest video, three to five seconds, even for a shot of
+one second. Plan quick shots of one scene as one film shot with cuts inside:
+set direction.format_mode.mode to hard-cuts and give every shot of it one
+timed action beat. The start of each beat but the first is a cut. Each beat
+needs its own camera words, size and angle first, because the camera notes of
+the film shot describe only the first one. Keep them at a second or more on
+average, half a second at least, up to about twenty in one video, and never
+repeat a size and angle across a cut. Bind a storyboard picture to a beat when
+the model takes reference images; the prompt then names it as that shot's
+framing. Write one line of dialogue per beat at most.
+
+`fit_film_shots_to_model` with join=true does this to a plan that already has
+short shots: neighbours too short for the model become one video. Name
+shot_ids to join exactly those. Tell the user what was joined and what
+not_joined says. Use separate film shots when the place, the time or somebody's
+look changes, for a dissolve, and for a long held moment.
+
+For a drawn film, a series or a fight read
+[drawn films and series](references/drawn-films-and-series.md) first.
+
+## Try cheap, finish well
+
+Generate the first takes on an inexpensive model or size, then judge them. The
+same prompt and seed do not repeat a picture, on no model, so never generate a
+good draft again in the hope of a larger copy. Two ways keep what was approved:
+
+- Finish on a better model: `fit_film_shots_to_model` with guide_by_takes=true,
+  that model and the approved shot_ids. The take goes along as the motion
+  reference, so cuts, staging, camera and timing carry over while people and
+  places come from their pictures. The model must take a reference video;
+  not_guided says when it does not. Then start the queue for those shots.
+- Keep the very picture and only enlarge it: `upscale_local_video` on its
+  Timeline clip.
+
+## Repair part of a take
+
+When a take is good but for one stretch, call `repair_film_take` instead of
+generating the shot again. In a take with cuts name the bad planned shots in
+shots; the new part runs from cut to cut. In a single take give the seconds.
+Put what was wrong into problem as a rule for the picture. Look at the plan
+with dry_run=true first, and afterwards at the result with
+`inspect_film_take` visual=true. After three tries of one stretch change the
+plan. Generate the whole shot again when more than about 40 percent of it is
+bad.
+
 ## Chain opening stills in production
 
 Within a scene, a shot's opening still drawn after the previous shot was
@@ -783,7 +832,10 @@ clean check is not a verdict. A check never starts a retake: ask before paid
 regeneration as above.
 
 Measure each take with `inspect_film_take` before you watch it. For takes up
-to two minutes request visual=true. Compare the six frames with the shot
+to two minutes request visual=true. In the pictures check every must_show rule
+of each character; a shot with cuts shows one picture for each planned shot.
+When faces says drawn, nobody measured faces, clothes or lips: you are the
+only check. Compare the six frames with the shot
 beat, timed actions, cast, props and emotion. Cite the shot and approximate
 time for each visible contradiction. Watch uncertain moments more closely
 before a verdict. Never infer private knowledge from an expression.

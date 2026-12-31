@@ -187,6 +187,36 @@ audible; voice them with speech tools and `studio_dialogue_sync`. The planner fo
 root track and static primitives only, so verify a locomotion character against
 its live capsule. Sitting needs a keyed (non-locomotion) actor.
 
+## Squash, stretch and lean
+
+Joints, joint keys and pose joints take scale [x,y,z] and shear [xy,xz,yz].
+Object transforms take shear next to scale, in keys as well.
+
+- Squash and stretch keeps the volume: with Y at 0.7, set X and Z near 1.2.
+- A cartoon object that starts fast leans back first. Key shear xy from 0 to
+  -0.3 in 4 frames, then to 0.15 and back to 0.
+- To scale a joint above IK, use the same value on all three axes. An uneven
+  squash needs a figure without IK, planted feet or rig constraints below it.
+- Shear is refused on cameras, lights, physics and walking characters. Put it on a
+  separate visible object.
+
+## Rig constraints
+
+`studio_character_edit` solves these on every frame, so prefer them to a key on
+each joint. Read joint indices with `studio_character_inspect` first.
+
+- A foot or hand that must keep its direction: add rotation [0,0,0] to its IK chain.
+- An arm that must reach a little farther: stretch 1.1 to 1.3. An elbow that
+  snaps as the arm straightens: soft 0.05 to 0.15.
+- A spine, tail, neck, rope or tentacle: upsert_constraint with kind chain,
+  root, end and a keyed target. Set joint limits first, or it can fold.
+- A character that watches something that moves: kind aim on the head with
+  joints 2 or 3, max_angle 70 to 90 and object_target.
+- A forearm that follows the roll of the wrist: kind copy, mode twist, weight 0.5.
+
+Rules run in list order. Put the spine chain before the head aim. Fade a rule in
+and out with weight keys, not with a sudden start.
+
 ## Timed prop attachment and hand reach
 
 Read the current engine contract and observed scene/rig metadata. Use
