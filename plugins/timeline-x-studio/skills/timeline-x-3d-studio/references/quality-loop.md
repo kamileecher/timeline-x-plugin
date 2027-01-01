@@ -8,6 +8,26 @@ never a quota. Stop at the first clean review per shot. Check motion separately.
 Never create Library images for diagnostics. Review the returned images yourself. Never invoke a second model or ask for a download.
 If the image is unavailable or the budget expires, report what remains unverified. Never repeat paid generation.
 
+## Measured shot trials
+
+Read composition_review on the actual shot. The nine contrast_grid entries
+run left to right, top to bottom. detail_cell is a zero-based detail maximum,
+not a subject label. Compare sharpness only at the same size and framing.
+Noise and text can raise it. Inspect the image before changing focus.
+For explicit exposure correction, use studio_qa_apply with project_id,
+expected_workspace_binding, document_id, expected_source_hash and
+exposure_search: {frames:[0,12],values:[0.8,1.2],target_p95:0.7,apply:false}.
+Optionally add object_id at the top level to meter visible samples from the
+posed object. Inspect composition_review.subject for edge_hits and share at
+the first, middle and last frames and around camera cuts. The 40 × 40 grid
+can miss thin details. Lighting requires at least 16 visible samples. Full-frame
+clipping checks remain active. Check captions and transparency in the image.
+Choose the target for the shot. Supply 1–3 increasing frames and 1–3 absolute
+exposures. The sheet shows the selected trial at the first frame. Check the
+other samples and the lighting intent. With apply:true the same search writes
+only an improving exposure through scene history. Use a fresh source hash.
+This changes the scene-wide exposure. Do not mix this mode with reference QA.
+
 ## The loop
 
 1. **Inspect the shot.** Read the returned warnings and exposure. The median is the

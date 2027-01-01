@@ -1,5 +1,27 @@
 # Character motion and interactions
 
+## Imported presenter scans
+
+For a static humanoid, try a dry run of `studio_asset_rig` with skeleton kind humanoid.
+Request speech in detect for mouth, brow and blink controls. Add fingers for approximate
+three-joint digits and upper_body for a cropped torso without walking clips. Check the
+estimated elbows and hands, the affected vertices, stress findings and the neutral and
+peak render before replacing a placed asset. Bone counts describe dominant influences.
+Use weight_edits to correct leakage. Fused hands need small angles. Keep the original
+when changing the skeleton. On an already skinned model use existing with mouth and eyes.
+
+Translate the requested motion to observed joints. For a nod use the head pitch, for a
+wave the wrist, for a finger curl the three digit joints. Use `studio_character_edit`
+with animate_gesture, node, object_id, axis, degrees, cycles, start_frame and end_frame
+(inclusive). Check local axes first. Use at least four frames per cycle. Batch the
+joints in one edit. The keys return to the underlying pose and protect interior keys.
+Check for IK overriding FK and render the extremes.
+
+For `studio_dialogue_sync` on a model or an object mouth, pass phonemes only when a
+timed transcription exists. Use disjoint, sorted intervals relative to the audio start
+with phone, start_frame and exclusive end_frame. Omit method. Never invent alignment.
+Report the method actually used. Check closures and the vowel peak against the recording.
+
 ## Pauses, walking and looking (ADR 0165)
 
 When the engine contract reports scene_retiming and acting_commands, stage blocking and
@@ -454,6 +476,26 @@ usually a lerped IK target) and arm_only (info: a fast hand stroke while the
 hips and head stay put, so the body does not lead the action). Blend or ease at
 a hitch, add a middle key that lifts the hand off the line, and start the hips
 and chest a few frames before a strike. These never fail the take either.
+
+On a human skeleton with the usual bone names (people from the library, Mixamo,
+Unreal, VRM, generated and captured bodies) the check also reads what a body
+cannot do (ADR 0607). These are warnings, so a take can pass with them: read the
+list, not only whether it passed, and look at a frame of each range.
+
+- joint_limit: a knee that bends backwards or a foot that points the wrong way,
+  a hand bent past the wrist, a head turned past the neck, a knee or elbow folded
+  into itself. In a pose set by hand this is nearly always a wrong sign or axis:
+  put it right before anything else.
+- forearm_twist: with the elbow bent, the thumb side of the hand points away from
+  the upper arm. Turn the hand back, or turn the arm at the shoulder. It needs
+  finger bones and says nothing about a nearly straight arm.
+- joint_snap (step 1-2): a knee or elbow that snaps straight and stops dead, or
+  opens faster than any kick or throw. Mostly an IK target out of reach.
+- wrong_fall: a jump of 0.25 s or more whose centre of mass does not fall at about
+  9.8 m/s2. Meant in slow motion, in water, on a wire, or when somebody or
+  something carries the body; otherwise space the hip heights as a parabola.
+- loop_jump (step 1-2): the body leaps back into the pose its cycle began with.
+  Sample more than one cycle to see it.
 
 Pass framing true to read the shot through the camera a capture of each frame
 uses, at the output size (default the Project canvas): head_out_of_frame

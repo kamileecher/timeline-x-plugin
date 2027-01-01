@@ -12,7 +12,7 @@ structure for a local view. Confirm coverage, especially for peripheral nerves.
 Use `studio_asset_ensure` with the returned id and workspace identity. For v4 omit
 parts, start at segment 0 and repeat with next_segment until null for a complete
 group. Place every segment at the same transform. For independent control, search
-a returned FJ id and ensure that element. Split layers after 16 placements. The optional look is natural, highlight, xray
+a returned FJ id and ensure that element. Split layers after 16 placements. The optional look is natural, detailed, highlight, xray
 (translucent, not radiography) or sagittal (open half mesh at the part's X midpoint).
 Use the returned bounds_m to frame it. Parts share metre coordinates, Y up, anterior +Z.
 Place adjacent parts together before scaling. Never independently center them.
@@ -74,6 +74,12 @@ zero-based segment. Unbound records are listed in rig.fixed. Do not assume they
 follow a joint. Overlapping groups are rejected. Use the manual joint helper
 above for additional pivots only when their placement is known.
 
+- For automatic clip control call poseTissues(rig,angles) once per frame
+  instead of pose and manual contract. Attached contraction clips respond to
+  shortening and strain clips to stretch. Optional third argument
+  {shortening:0.25,stretch:0.12} sets the positive fractional length changes
+  that reach full clip weight. These are illustrative controls, not measured
+  activation or force. Other clips still require explicit control.
 - Right and left shoulder, elbow, wrist, hip, knee and ankle use names such as
   right_elbow. Lumbar pivots run from l5_s1 to l1_l2. A scalar is flexion in
   degrees. A three-number array sets local XYZ Euler angles in degrees instead.
@@ -116,6 +122,48 @@ Object.keys(rig.joints) to discover the loaded chain including digit pivots.
   pathology use a separate variant with pathology(part,clip,t,start,end,peak).
 - exercise(rig,name,t,period) drives curl, squat, walk, raise, heel or extension
   in place. These are illustrative joint cycles without foot constraints.
+  For attached muscles use safePoseTissues(rig,angles,{steps:12,tolerance:0.002}).
+  It samples the sweep from rest, allows for contraction, and stops before
+  the first detected excess over resting penetration. Read fraction,
+  checked and limiting. If checked is false there were no proxies to test.
+  To inspect adjacent muscles first call validateMuscles(rig,pairs) at rest
+  and again in the target pose. Each pair yields 16 section combinations
+  with depth_m, tissue, other, section and otherSection. Use up to eight
+  pairs of distinct rig model keys with contraction clips and measured radii.
+  Pass musclePairs:[['FMA37684_0','FMA37686_0']] to safePoseTissues to
+  enforce the same rest-relative tolerance for those muscles. This is opt-in
+  because approximate sections can overestimate overlap and restrict travel.
+  The default atlas attachments for both biceps heads on either arm use 16
+  directional surface measurements per section at rest and full contraction.
+  Keep contact_profile from studio_asset_ensure on each single-part contraction
+  record to extend this method to other muscles. Both partners require profiles.
+  Missing profiles and custom attachments fall back to circular sections.
+  These measurements estimate contact and cannot certify mesh clearance.
+  maxDeflection shares the correction between both muscles. Inspect limiting.other
+  for a muscle obstruction and limiting.bone for a bone obstruction.
+  To share 17–32 records across two code layers, use bindAtlas(ctx,records,
+  {layer:0}) and {layer:1} respectively with identical ordered metadata,
+  root transforms, motion and pair options. Each renders its own block of 16
+  and solves the other block as landmarks only. rig.proxies lists those keys.
+  Do not place or animate them as separate assets. Keep the same eight-pair
+  budget across both layers. Inspect coverage.obstacles, coverage.unmeasured, coverage.span and
+  coverage.pairs. checked reports available proxies only. meshChecked remains
+  false because the sandbox cannot inspect GLB triangles.
+  For the default short biceps head and matching humerus on either side,
+  maxRouting:0.014 enables a proximal sliding guide during shortening.
+  Read routing by model key for the displacement in metres. This illustrative
+  path is separate from contact deflection and cannot combine with compression.
+  For local bending set maxDeflection in metres (0 by default, up to 0.005)
+  on a single-mesh atlas contraction clip. Read deflection by model key in
+  metres. Five transverse offsets shift sections away from bone proxies,
+  tapering to zero near the attachments. This approximates volume conservation
+  and still limits travel if contact persists. Do not combine with maxCompression.
+  For limited transverse narrowing before reducing the pose, set maxCompression
+  to a fraction from 0 (default) to 0.08. Only linked contraction clips with
+  measured proxy radii can narrow, including muscle pairs without bones. Read compression by model key for the final
+  pose. This scales the entire muscle width in both transverse directions,
+  preserves attachment positions and can reduce volume. Check the silhouette
+  at peak flexion. This is a visual approximation, not a soft-body solver.
   For custom angles safePose(rig,angles) returns the retained fraction. It
   compares four tissue sections with estimated thickness against 12 possible loaded long-bone capsules and
   reduces increased penetration relative to rest. validateRig(rig) reports
@@ -155,7 +203,13 @@ coverage gaps and require independent expert review before clinical use.
 
 Use library:anatomy version 6. Keep acquisition and motion selection in the
 agent. Search exact ids, check motions, then ensure with one motion per variant.
-Use natural for tissue colour and roughness. Build models with kit.part(record)
+Use natural for tissue colour and roughness. For BodyParts3D close-ups, detailed
+adds embedded procedural colour, normal and roughness maps. These illustrate
+surface texture and cannot establish anatomical or diagnostic findings.
+Detailed soft tissues also request screen-space light diffusion in the camera
+output. Review that output, since the unfiltered editor view omits this pass.
+Check surface_review for mapped primitive counts. Inspect a close-up in motion
+for projection seams before delivery. Build models with kit.part(record)
 and retain the returned objects. In update call physiology(models,t,{bpm:72,
 breaths:15,depth:1}) for heartbeat, pulsation and breathing clips only. This
 returns beat, inhale and cycle. Rates and amplitudes are illustrative.

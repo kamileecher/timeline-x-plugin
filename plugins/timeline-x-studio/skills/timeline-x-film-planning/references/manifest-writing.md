@@ -26,6 +26,10 @@ authoritative; these notes avoid the rejections agents hit most often.
   old line n; extra old lines are removed; new lines are timed after the last
   one. The timed edit.dialogue lines and the shot audio lines that voice the
   scene follow automatically, so do not edit those copies yourself.
+- A new id adds a scene. Send it whole, with start_frame at the cut where it goes
+  in, and its shots whole in shot_updates of the same write. Later scenes, shots
+  and timed lines move back and the film gets longer by themselves, so give no new
+  frames for them. A transition planned on that cut is dropped; plan it again.
 - bible_updates changes characters, locations or props by id (a new id adds the
   entry whole) and style, palette, global_rules or output_style (live-action,
   animation or hybrid). "Make it a cartoon" is look: one ready look writes

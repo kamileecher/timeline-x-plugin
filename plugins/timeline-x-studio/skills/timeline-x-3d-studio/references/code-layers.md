@@ -2,6 +2,24 @@
 
 A code layer is a small Three.js program that lives on a group of a native scene. Use it when keyframes and the native kinds cannot carry the idea: a jellyfish whose bell pulses and tentacles trail, a field of thousands of drifting particles, a procedural plant that grows, a shader for water, glow or a hologram, generative typography in 3D. The program's objects share the scene's camera, lights, shadows, post and render with every native object, so a code layer can sit next to characters, models and terrain.
 
+## Author editable objects
+
+- Give each editable mesh or group a unique name. For a mesh named Cap, declare `export const props = { capTint: { type: 'color', default: '#e8bc80', part: 'Cap', label: 'Finish' } }` and use ctx.props.capTint on that mesh. Selecting Cap narrows the Code controls. Preserve names and bindings on edits.
+- In build use `ctx.materials.create('brushed-metal', { color: ctx.props.capTint, detail: 0.6 })`. Other finishes are satin-gold, lacquer, rubber, ceramic and matte-paper. Detail from 0 to 1 adds seeded roughness and bump on UVs. Keep print on the colour map.
+- For many identical rigid objects use `surface.add(ctx.geo.scatter({ surface, object, count: 500, seed: 8, scale: [0.8, 1.2] }))` on a plain triangle mesh. The returned InstancedMesh samples local area and aligns local Y to face normals. The source mesh contributes its geometry, material, rotation and scale. For a different orientation pass alignToNormal false. Keep the result under the layer triangle budget.
+- For shadowed subjects enable scene shadows, mark the caster and receiver, then set `light.userData.studioShadow = true` on one or two key RectAreaLights. Other lights share the map budget. Add ambient occlusion for close contact. Inspect the actual frame because the raster approximation differs from traced reflections.
+- Review diagnostics.quality for repeated static mesh groups, instance counts and build buffer bytes. Bounds describe rigid static layers at build time. Confirm actual framing with rendered samples.
+
+## Choose an addon
+
+Use the exact static imports listed by `studio_code_write`. Prefer ordinary BufferGeometry and scene materials for objects that must share native lights and final renders.
+
+- For repeatable placement on a mesh, import { MeshSurfaceSampler } from 'three/addons/math/MeshSurfaceSampler.js'. In build, use `new MeshSurfaceSampler(mesh).setRandomGenerator(ctx.random).build()`, then sample(position, normal) and fill an InstancedMesh. Samples are in mesh-local space.
+- For a changing cross-section use LoftGeometry with equal-length rings of Vector3. For a mathematical sheet use ParametricGeometry with a callback that writes to the supplied target. For an organic volume use MarchingCubes at modest resolution and trim unused buffer capacity before returning a mesh.
+- For a label on a curved product use DecalGeometry and a registered image. For extruded vector artwork parse inline SVG text with SVGLoader, call toShapes() on each path and pass shapes to ExtrudeGeometry. Parse provided font JSON with FontLoader for TextGeometry. Never request a URL or local file.
+- For mesh edits use TessellateModifier before deformation or await SimplifyModifier.modify(geometry, count) in async build. Check triangle counts and inspect the result. For spatial tests use OBB, Capsule or Octree.
+- Use composer passes (OutlinePass, FilmPass, HalftonePass, LUTPass and others) and shader-driven Flow only inside a plate with its own renderer. Check several frames for consistency.
+
 ## Write and check
 
 1. Read the scene with `studio_read` for its sources hash, document revision, fps and duration. Apply set_length through `studio_scene_edit` before sampling a longer animation. Choose at most 16 diagnostic frames from 0 through duration_frames minus one.
