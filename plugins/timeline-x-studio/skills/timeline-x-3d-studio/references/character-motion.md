@@ -1,5 +1,29 @@
 # Character motion and interactions
 
+## A character the person brought
+
+When somebody asks for motion of their own model (Library GLB, FBX, VRM), move that
+model. Do not put a person of the human program in its place.
+1. Find it with `studio_asset_list` and read `studio_character_inspect`: joints, clips
+   and body. body says which bone is which part; null means its bones are not those of
+   a person by name, so use its own clips or joint keys.
+2. Joints but no fitting clip: call `studio_asset_rig` with skeleton kind existing and
+   motions, e.g. ["Idle","Walk","Run"] or ["Squat","PushUp"]. No joints: skeleton kind
+   humanoid, which brings Idle, Walk, Run, Wave, Cheer, Point, Sit, Crouch and Jump; name
+   exercises in motions. Never map another character's run by hand with retarget: rest
+   poses differ and the arms stand out.
+3. Place the returned asset_key and play the clip as a looping strip, in place. To cover
+   ground give set_character the returned locomotion and walk it there.
+4. For a move that is not ready, turn parts in a code layer over ctx.asset:
+   userData.asset.pose = { 'body:left_hip': [95, 5, 0], 'body:left_knee': [100, 0, 0] }.
+   Numbers are [bend, out, turn] in degrees against the part above, from standing with
+   hanging arms; bend always folds the way a body folds. Lower the group yourself and keep
+   planted feet with ik. For keys use animate_gesture with the axis body gives.
+   For exact form take the motion from a video (Motion from video).
+5. legs_cropped means the scan ends above the feet: say so, frame it from the waist up, or
+   ask for a full-body model. upper_arm_fused means a raised arm tears: keep arms still. motion_reach names a limb that is too short; look at it.
+6. Check with `studio_motion_check` and a render from the side.
+
 ## Imported presenter scans
 
 For a static humanoid, try a dry run of `studio_asset_rig` with skeleton kind humanoid.
