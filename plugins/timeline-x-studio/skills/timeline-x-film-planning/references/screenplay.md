@@ -194,6 +194,58 @@ needs them. Independent shots should remain independent so the queue can run in
 parallel. Never let a provider duration limit rewrite story causality, character
 identity, the chosen ending, or dialogue mode without user approval.
 
+## Single-agent review
+
+Use the same draft throughout. Keep the user's locked words, references,
+runtime and ending in view. Check the work in order, using scene or shot IDs
+and exact lines as evidence. Skip production details outside the deliverable.
+
+1. **Screenwriter.** Run the final revision pass below. Read the ending first
+   and trace the choices that earned it. Remove a scene in thought. If nothing
+   later changes, give it a consequence, combine it or cut it. Keep deliberate
+   pauses that change what the audience feels.
+2. **Director.** Trace tension, relief and unanswered questions across the
+   whole film. Find where two consecutive scenes repeat the same dramatic
+   turn. For each reveal compare what the audience knows with what the
+   viewpoint character knows. In a series distinguish a deferred payoff
+   from a dropped thread and name the episode where it returns.
+3. **Performance.** Read each exchange from both sides. Check the objective,
+   obstacle, change of tactic, gaze, gesture and listener response. If the
+   words say one thing and the body another, verify the intended subtext.
+4. **Camera and art.** Follow the action without dialogue. Check that framing
+   shows the clue at the right moment, the geography reads, and light,
+   costume, prop state and movement carry across the cut.
+5. **Dialogue and sound.** Read the lines without speaker labels. Check
+   distinct voices, necessary exposition, breathing room and long speeches.
+   Compare planned slots with measured takes when available. Preserve locked
+   wording by adjusting coverage and timing.
+6. **Editor.** Play the planned cut in order. Verify that the viewer has time
+   to notice each cause before its effect and that reactions survive the
+   transition. Reconcile the actual end time with the requested duration.
+7. **Continuity.** Check knowledge, ownership, chronology and each setup's
+   payoff. Trace every changed fact forward through its thread, including
+   later episodes in scope. Never turn a future reveal into present knowledge.
+
+### Close the review
+
+For each material issue identify the evidence, consequence and smallest
+repair. For example, if the audience sees the key before the intended reveal,
+change the earlier framing and verify the later reaction still has a cause.
+Do not invent a fault to justify a rewrite. Keep deliberate exceptions with
+their dramatic reason.
+
+After repairs, reread the changed passage, its joins and all affected later
+scenes. Check the ending and total runtime again. Compare against the same
+criteria. If an issue recurs unchanged, stop repeating that edit and diagnose
+the cause. Report any unresolved conflict with a locked choice. Keep affected
+production on hold until blocking conflicts are resolved. Continue independent
+work. Existing validation and automatic approvals still apply.
+
+For a complete plan, finish with a short account of material repairs and any
+remaining uncertainty, citing scene IDs or timings. Distinguish estimates from
+measured results. If the user requested only screenplay pages, keep the checks
+internal and return only those pages.
+
 ## Final revision pass
 
 Check, in order:
@@ -208,3 +260,88 @@ Check, in order:
 8. for a real subject, each statement appears in the claims table with its source;
 9. the delivered format is exactly what the user asked for—not an unsolicited
    shot list, Scene Manager plan, generation prompt set, or finished film.
+
+## Season continuity and timed breakdown
+
+- Establish the requested units, runtime and language. For a series, map the
+  season and carry changes across episodes. If scope is open, state a working
+  episode count and runtime, map the season and detail the pilot first. Label
+  remaining outlines clearly. When multiple episodes are requested in full,
+  complete each in order. Never count an outline as a finished script.
+- Deliver the full screenplay for each detailed unit, including every spoken
+  word, action and silence. Then link scene and shot numbers to a timed
+  director's breakdown with performance, blocking, camera, sound and the
+  reason for each cut. Use the acting and editing reference below. In chat
+  these are planning notes only. Keep production calls within the requested
+  deliverable above.
+- Check the cut end to end. Every line is heard once in order, every look or
+  reveal has picture time, and picture spans cover the runtime. Count parallel
+  action once. Report planned versus requested duration per episode and flag
+  any estimated speech timing still awaiting a recording.
+
+For a series, define the recurring conflict, what changes by the finale and
+what each character knows at the start. Give each episode a goal, reversal,
+decision, consequence and runtime. Track promises and their payoff episodes.
+Carry the closing state into the next opening, including relationships,
+secrets, injuries, props, costume and voice. Explain any change during a time
+jump. Keep story dates separate from elapsed screen time.
+
+For each detailed episode or standalone film:
+
+1. Give each scene an ID, in/out time, place, story time, viewpoint and change
+   from entry to exit. Write the playable scene before dividing it into shots.
+2. Give each role a distinct voice, register and pace. For each exchange mark
+   the objective, what goes unsaid, the word or gesture that changes tactics,
+   and what the listener does before answering. Keep notes outside spoken text.
+3. Time the actual words in the performance language. Budget breaths, hesitation,
+   interruptions and the response. Estimate by reading at the intended pace
+   until measured audio is available. Treat the speech-rate limit as a ceiling.
+4. For each shot give its scene, in/out, size, angle, lens intent, movement or
+   hold, actor positions, eyelines, action, line cues, ambience and cut cue.
+   For animation specify key poses, holds and the beat that triggers movement.
+   Check screen direction and match the outgoing action to the next opening.
+
+### A long line across cuts
+
+Keep the full sentence in the script. A picture cut need not interrupt sound.
+For example, at 24 fps with exclusive ends, a scene lasts 288 frames:
+
+- 0–48: wide two-shot. Ada hides the key. Efe looks down.
+- 48–192: close on Ada. At 60 she starts “Anahtarı dün gece kapının altında
+  buldum. Sana söylemedim çünkü o kapıyı bir daha açmayacağına söz vermiştin.”
+  She takes a breath after “buldum” and opens her hand on “çünkü”.
+- 192–288: reverse to Efe following her hand. Ada finishes at 252 over his
+  silent reaction. Hold 36 frames before the next scene.
+
+The planned speech spans 60–252 (8 seconds), including a 60-frame L-cut.
+Keep one scene cue. For recording paths that require shot-local lines, split
+at a natural breath within the available windows or move the cut. Never send
+an overlong take to a short slot or repeat the sentence on the reaction.
+If the measured take needs another second, use available slack or extend the
+scene and shift downstream cues. Preserve meaningful pauses. With a fixed
+runtime, recover time elsewhere or flag the conflict before changing locked
+words. Recheck the final line, reaction, cut and episode end after retiming.
+
+### Check a scene before and after production
+
+Before committing a production plan, run `review_film_direction`. For each
+shot read `get_film_context` with view=story through the last page. Use the
+same shot target and revision for picture, voice, performance and editing.
+After an edit, refresh the affected shots and review_later_shots. Those IDs
+are leads for review, never knowledge to give a character early.
+
+- Compare each speaker's exact words with what that person has learned in
+  this thread. Mark a prerequisite with require and its earlier reveal with
+  learn. Use unaware for deliberate ignorance. Quote the source line or
+  action. A question, bluff or lie is not proof that a person knows a fact.
+- Check who holds a prop, how it changed hands and what the opening and
+  closing frames should show. Check scene purpose, blocking, reaction and
+  sound across both sides of each cut. A soundtrack entry can belong to
+  another scene in a phone call. Do not animate the listener speaking it.
+- Resolve story_review conflicts at the source. Never remove constraints
+  just to pass. For ambiguity that changes the plot, describe the conflicting
+  passages and ask which reading to keep. Preserve intentional flashbacks.
+- Compare `inspect_film_take` visual_review.screenplay with the actual take,
+  including the line crossing a cut, its speaker and the actor's reaction.
+  Record concrete discrepancies. A plan or a clean automatic check alone
+  cannot establish that an actor delivered the intended meaning.

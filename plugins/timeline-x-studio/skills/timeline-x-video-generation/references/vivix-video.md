@@ -1,3 +1,11 @@
+# Vivix A1 Avatar
+
+Use `generate_video` with model vivix-a1, one Library image in reference_image_media_ids and exactly one audio in reference_audio_media_ids (1–15 seconds). Alternatively pass vivix_options with dialogue and voiceId and omit the audio. Choose 720p or 480p and 16:9 or 9:16 to match the image. Speech drives duration. For Film use motion-reference with one portrait and one recording covering the shot. No last frame, video, seed or prompt enhancement. A1 video pricing is unknown. Do not bypass spending limits.
+
+## Live controls
+
+Only on an explicit paid live-session request use `manage_vivix_live`. Pass request.model vivix-a1-stream (persona, Library portrait in image_media_id or Vivix upload URL in image, optional voice) or vivix-w1-stream (private beta, story and optional opening image). Use action start with text and seconds (4–120, default 30). Use send with text, status for replies or the finished World video URL, and stop to close. There is one session per model per account. World playback is available in Settings after a status refresh. A1 live replies are text only. No timeline clip is created. Never retry an uncertain start automatically.
+
 # Direct Vivix W1.2
 
 Select `vivix-w1-2`, `vivix-w1-2-auto`, `vivix-w1-2-fast` or

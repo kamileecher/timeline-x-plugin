@@ -14,7 +14,7 @@ Set output_style to animation. When the user shows frames they like, describe
 what those share; do not copy a show's cast or a studio's designs.
 
 Do not change style, palette or global_rules inside a series. Another time of
-day is a location variant, not another look. Save the story with its bible and
+day is a location variant, not another look. When saving is requested, save the story with its bible and
 character pictures through `save_film_script` and
 `add_film_script_reference`, so each episode starts from the same people.
 
@@ -39,8 +39,10 @@ Make one character sheet each and keep it. Another sheet is another person.
 - Jump between far and near; two shots of one size in a row look like a fault.
 - Hold a quiet moment right before the hardest hit.
 - Speed is speed lines, flying snow or dust and held poses, not motion blur.
-- Few lines, each one turning something. One line to a shot, on the face of the
-  one who speaks, and a silent look of the listener after it.
+- For a quick exchange, hold the speaking pose through the stressed word,
+  then let the listener react. For sustained speech, follow the timed breakdown
+  in [screenplay development](screenplay.md). Cut on a change of thought or
+  pose and keep the listener’s mouth still.
 - What breaks stays broken in every later shot: carry it in prop_states and
   character looks.
 - End a video on a readable picture when the next one starts from it.

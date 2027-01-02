@@ -34,7 +34,7 @@ For direct **HeyGen**, read [HeyGen rules](references/heygen-video.md). Its
 models are `heygen-video-1` (scene with its own sound) and `heygen-avatar-6` /
 `heygen-avatar-6-turbo` (one photo plus one speech audio → talking video).
 
-For direct **Vivix W1.2**, read [Vivix rules](references/vivix-video.md). Its
+For **Vivix A1 Avatar**, live sessions and **Vivix W1.2**, read [Vivix rules](references/vivix-video.md). For A1 use a portrait with driving audio or dialogue and voice ID. Live sessions require an explicit request. W1.2
 models are `vivix-w1-2`, `vivix-w1-2-auto`, `vivix-w1-2-fast` and
 `vivix-w1-2-ultrafast` (text, first/last frame or image/audio/video references).
 
